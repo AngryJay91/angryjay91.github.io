@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>이탈리아 16박 17일 가족 여행 · 2027</title>
+<meta name="description" content="2027년 1월 13일–29일, 이탈리아 16박 17일 가족 여행. A · 풀리아 3박, B · 북부 2박, C · 북부·남부. 일자별 여정과 권역별 여행지 참고 링크.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ============================================================
+   ITALIA 2027 · 16 NOTTI
+   White canvas · 1px rule · 2px baseline · single deep-navy accent
+   ============================================================ */
+:root{
+  --ink:#111827;
+  --ink-2:#4B5563;
+  --rule:#E5E7EB;
+  --navy:#16324F;
+  --paper:#FFFFFF;
+  --sans:"Pretendard Variable",Pretendard,Inter,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif;
+  --num:Inter,"Pretendard Variable",Pretendard,sans-serif;
+}
+*{box-sizing:border-box;border-radius:0;box-shadow:none}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:14px;line-height:1.6;letter-spacing:-0.012em;
+  word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+::selection{background:rgba(22,50,79,.14)}
+.n{font-family:var(--num);letter-spacing:-0.02em;font-feature-settings:"tnum" 1}
+
+/* ---------------- layout ---------------- */
+.split{display:flex;align-items:stretch}
+.left{width:53%;flex:0 0 53%;min-width:0;display:flex;flex-direction:column}
+.mapcol{
+  width:47%;flex:0 0 47%;
+  position:sticky;top:0;height:100vh;align-self:flex-start;
+  border-left:1px solid var(--rule);background:#F3F4F6;
+}
+.mast{padding:34px 44px 0;background:var(--paper)}
+.bar{position:sticky;top:0;z-index:30;background:var(--paper)}
+.body{padding:0 44px 40px}
+.foot{padding:0 44px 34px}
+.sec{scroll-margin-top:58px}
+
+/* ---------------- masthead ---------------- */
+.kick{font-family:var(--num);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+h1{font-size:clamp(27px,2.55vw,38px);line-height:1.16;letter-spacing:-0.045em;margin-top:10px}
+h1 .n{font-size:.94em}
+.meta{margin-top:12px;font-size:13px;color:var(--ink-2);letter-spacing:0}
+.meta b{color:var(--ink);font-weight:600}
+.meta .sep{padding:0 7px;color:#9CA3AF}
+.meta2{margin-top:3px;font-size:12.5px;color:var(--ink-2);letter-spacing:0}
+.lede{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.9;color:var(--ink-2);max-width:56ch}
+.lede b{color:var(--ink);font-weight:600}
+.rule-strong{height:2px;background:var(--ink);margin-top:18px}
+
+/* ---------------- tab bar ---------------- */
+.bar{border-bottom:1px solid var(--rule)}
+.bar-in{display:flex;align-items:flex-end;gap:26px;padding:0 44px;flex-wrap:wrap}
+.tabs{display:flex;align-items:flex-end;gap:26px}
+.tab{
+  appearance:none;background:none;border:0;padding:13px 0 11px;cursor:pointer;
+  display:flex;align-items:baseline;gap:7px;font-size:13.5px;color:var(--ink-2);
+  letter-spacing:-0.01em;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.tab b{font-family:var(--num);font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab[aria-selected="true"] b{color:var(--navy);font-weight:700}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:16px;padding-bottom:10px}
+.ov{appearance:none;background:none;border:0;padding:3px 0;cursor:pointer;font-size:12.5px;color:var(--ink-2);letter-spacing:-0.01em;border-bottom:2px solid transparent}
+.ov:hover{color:var(--ink)}
+.ov[aria-pressed="true"]{color:var(--navy);font-weight:600;border-bottom-color:var(--navy)}
+
+/* ---------------- section ---------------- */
+.sec{margin-top:34px}
+.sec:first-of-type{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;gap:11px;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.sec-h .no{font-family:var(--num);font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:.06em;width:20px;flex:none}
+.sec-h h2{font-size:14.5px;letter-spacing:-0.02em}
+.sec-h .aside{margin-left:auto;font-size:12px;color:var(--ink-2);letter-spacing:0;text-align:right}
+.expand-all{appearance:none;background:none;border:0;padding:2px 0;margin-left:auto;cursor:pointer;font-size:12px;color:var(--ink-2);border-bottom:1px solid var(--rule);white-space:nowrap}
+.expand-all:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------------- comparison table ---------------- */
+.table-wrap{overflow-x:auto;margin-top:2px}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;min-width:600px;font-feature-settings:"tnum" 1}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:0}
+.cmp thead th{padding:11px 12px 9px 0;border-bottom:1px solid var(--rule);font-weight:400}
+.cmp thead th+th{padding-left:0}
+.cmp thead th.rowh{width:104px}
+.cmp thead .h{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--ink-2);letter-spacing:0}
+.cmp thead .h em{font-family:var(--num);font-style:normal;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.cmp thead th.on .h{color:var(--ink);font-weight:600}
+.cmp thead th.on .h em{color:var(--navy)}
+.cmp thead th.on{padding-bottom:7px;border-bottom:2px solid var(--ink)}
+.cmp tbody th{font-size:11.5px;font-weight:500;color:var(--ink-2);letter-spacing:0;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);width:104px}
+.cmp tbody td{font-size:12.5px;line-height:1.65;color:var(--ink-2);padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp tbody td b{color:var(--ink);font-weight:600}
+.cmp tbody td.num{font-family:var(--num);font-size:14px;font-weight:500;color:var(--ink);letter-spacing:0}
+.cmp tbody td.on{color:var(--ink)}
+.cmp tbody td.dim{color:#6B7280}
+.table-note{margin-top:9px;font-size:11px;line-height:1.7;color:var(--ink-2)}
+
+/* ---------------- day list ---------------- */
+.tl{display:none}
+.tl.on{display:block}
+.tl-h{display:none}
+.list{margin-top:2px;border-top:1px solid var(--ink)}
+.day{border-bottom:1px solid var(--rule);scroll-margin-top:56px}
+.day-h{
+  width:100%;appearance:none;background:none;border:0;cursor:pointer;text-align:left;
+  display:flex;align-items:baseline;gap:12px;padding:13px 0 12px;
+  transition:background .15s;
+}
+.day-h:hover{background:#FAFAFA}
+.d-no{font-family:var(--num);font-size:11.5px;font-weight:500;color:var(--ink-2);width:22px;flex:none;letter-spacing:.03em}
+.d-date{font-family:var(--num);font-size:11.5px;color:var(--ink-2);width:62px;flex:none;letter-spacing:0}
+.d-title{flex:1 1 auto;font-size:15px;letter-spacing:-0.025em;color:var(--ink)}
+.d-stay{font-size:11.5px;color:var(--ink-2);flex:0 1 auto;text-align:right;letter-spacing:0;max-width:38%}
+.d-ic{font-family:var(--num);font-size:14px;line-height:1;color:var(--ink-2);width:14px;flex:none;text-align:center;font-weight:400}
+.day.is-open .d-no{color:var(--navy);font-weight:600}
+.day.is-open .d-title{font-weight:600;letter-spacing:-0.03em}
+.day.is-open .d-ic{color:var(--navy)}
+
+.day-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.4,0,.2,1)}
+.day.is-open .day-body{grid-template-rows:1fr}
+.day-body>.di{overflow:hidden}
+.day-in{padding:2px 0 18px 34px}
+
+.d-move{font-size:12.5px;color:var(--ink);letter-spacing:-0.01em;padding:2px 0 10px;display:flex;gap:10px;align-items:baseline}
+.d-move .k{font-size:10.5px;color:var(--ink-2);letter-spacing:.08em;flex:none;width:34px}
+.legs{border-top:1px solid var(--rule)}
+.legs li{display:flex;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.legs .t{font-family:var(--num);font-size:11.5px;font-weight:500;color:var(--ink);width:44px;flex:none;letter-spacing:0}
+.legs .t.empty{color:transparent}
+.legs .p{flex:1 1 auto;font-size:13px;line-height:1.6;color:var(--ink);letter-spacing:-0.015em}
+.legs .m{font-family:var(--num);font-size:11.5px;color:var(--ink-2);flex:none;text-align:right;letter-spacing:0}
+.d-stayline{display:flex;gap:10px;align-items:baseline;padding:8px 0 0;font-size:12px;color:var(--ink-2)}
+.d-stayline .k{font-size:10.5px;letter-spacing:.08em;flex:none;width:34px}
+.d-stayline b{color:var(--ink);font-weight:600}
+.d-refs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-top:10px}
+.d-refs .rk{font-size:10.5px;letter-spacing:.08em;color:var(--ink-2);flex:none;width:34px}
+.rlink{font-size:12px;color:var(--navy);border-bottom:1px solid rgba(22,50,79,.32);padding-bottom:1px;letter-spacing:0}
+.rlink:hover{border-bottom-color:var(--navy)}
+.rlink i{font-style:normal;font-size:10px;opacity:.8;margin-left:3px}
+.rlink .opt{font-size:10px;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.d-note{font-size:11px;color:var(--ink-2);padding-top:8px;line-height:1.65}
+
+/* ---------------- dossier ---------------- */
+.region{margin-bottom:18px;break-inside:avoid}
+.region-h{display:flex;align-items:baseline;gap:8px;padding:10px 0 7px;border-bottom:1px solid var(--ink)}
+.region-h .ko{font-size:12.5px;font-weight:600;letter-spacing:-0.02em}
+.region-h .it{font-size:10.5px;color:var(--ink-2);letter-spacing:.02em}
+.region-h .ct{margin-left:auto;font-family:var(--num);font-size:10.5px;color:var(--ink-2);letter-spacing:.04em}
+.pl{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.pl-b{flex:1 1 auto;min-width:0}
+a.pl:hover .pl-n{color:var(--navy)}
+.pl-n{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--ink);letter-spacing:-0.015em}
+.pl-d{display:block;margin-top:1px;font-size:11.5px;line-height:1.6;color:var(--ink-2);letter-spacing:0}
+.pl .tag{font-size:9.5px;font-weight:600;letter-spacing:.04em;color:var(--navy);line-height:1.3}
+.pl .tag.opt{color:var(--ink-2);font-weight:500}
+.pl .go{font-size:10px;color:var(--ink-2);flex:none;margin-top:2px}
+.pl.plain .pl-n{color:var(--ink-2)}
+.pl.sub{padding-left:12px}
+.pl.sub .pl-n{font-size:12.5px}
+.region-note{font-size:11px;color:var(--ink-2);line-height:1.65;padding-top:7px}
+.dossier{margin-top:2px}
+.doss-note{margin-top:6px;font-size:11px;line-height:1.7;color:var(--ink-2)}
+
+/* ---------------- map ---------------- */
+.mapcap{
+  position:absolute;left:14px;top:14px;z-index:500;
+  background:#fff;border:1px solid var(--rule);padding:9px 12px 10px;max-width:min(300px,calc(100% - 28px));
+}
+.mc-k{font-family:var(--num);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.mc-t{font-size:13px;font-weight:600;letter-spacing:-0.02em;margin-top:3px;line-height:1.4}
+.mc-s{font-size:11.5px;color:var(--ink-2);margin-top:2px;letter-spacing:0;line-height:1.5}
+.mc-b{appearance:none;background:none;border:0;padding:4px 0 0;cursor:pointer;font-size:11px;color:var(--navy);border-bottom:1px solid rgba(22,50,79,.35);margin-top:4px}
+.maplegend{
+  position:absolute;left:14px;bottom:14px;z-index:500;
+  background:#fff;border:1px solid var(--rule);padding:8px 11px 9px;display:flex;flex-direction:column;gap:5px;
+}
+.lg{display:none;align-items:center;font-size:10.5px;color:var(--ink-2);letter-spacing:0;white-space:nowrap}
+.lg.show{display:flex}
+.lg.is-on{color:var(--ink);font-weight:600}
+.ln{display:inline-block;width:20px;border-top:2px solid var(--navy);margin-right:7px;flex:none}
+.ln.dash{border-top-style:dashed}
+.ln.dot{border-top-style:dotted;border-top-width:3px}
+.ln.gray{border-top-color:#6B7280;border-top-width:2px}
+#map{position:absolute;inset:0;background:#F3F4F6}
+.leaflet-container{font-family:var(--num);background:#F3F4F6;outline:none}
+.leaflet-container a{color:var(--ink-2)}
+.leaflet-control-attribution{font-size:9px !important;background:rgba(255,255,255,.9) !important;color:#4B5563 !important;padding:1px 5px !important}
+.leaflet-control-attribution a{color:#4B5563 !important}
+.leaflet-control-zoom{border:1px solid var(--rule) !important;box-shadow:none !important}
+.leaflet-control-zoom a{
+  width:26px !important;height:26px !important;line-height:25px !important;border-radius:0 !important;
+  background:#fff !important;color:var(--ink) !important;border-bottom:1px solid var(--rule) !important;
+  font-family:var(--num) !important;font-size:15px !important;box-shadow:none !important;
+}
+.leaflet-control-zoom a:last-child{border-bottom:0 !important}
+.leaflet-control-zoom a:hover{background:#F9FAFB !important}
+.dpin{
+  display:block;width:16px;height:16px;background:#111827;color:#fff;
+  font:600 9px/16px var(--num);text-align:center;box-shadow:0 0 0 2px #fff;
+}
+.dpin.on{background:var(--navy);width:20px;height:20px;font:700 10.5px/20px var(--num);box-shadow:0 0 0 2.5px #fff}
+.dpin.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 0 0 1px #fff}
+.citytip{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;font:500 10.5px var(--sans) !important;color:var(--ink) !important;letter-spacing:-0.01em}
+.citytip::before{display:none !important}
+.citytip span,.citytip{text-shadow:0 0 2px #fff,0 0 3px #fff}
+.mlbl{background:#FFFFFF !important;border:0 !important;box-shadow:none !important;padding:1px 5px 2px !important;font:600 10.5px/1.35 var(--sans) !important;color:var(--ink) !important;white-space:nowrap;letter-spacing:-0.01em;opacity:1 !important}
+.mlbl::before{display:none !important}
+.svgmap{width:100%;height:100%;display:block;background:#E9EBEF}
+
+/* ---------------- footer ---------------- */
+.foot{border-top:1px solid var(--rule);padding-top:12px;margin-top:34px;font-size:10.5px;line-height:1.7;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap;letter-spacing:0}
+
+/* ---------------- desktop density ---------------- */
+@media (min-width:1280px){
+  .mast{padding-top:40px}
+  .body,.bar-in,.foot{padding-left:52px;padding-right:52px}
+  .mast{padding-left:52px;padding-right:52px}
+}
+@media (min-width:1600px){
+  .body,.bar-in,.foot,.mast{padding-left:64px;padding-right:64px}
+}
+
+/* ---------------- mobile / tablet ---------------- */
+@media screen and (max-width:1023px){
+  .split{display:flex;flex-direction:column;align-items:stretch}
+  .left{display:contents}
+  .mast{padding:22px 20px 0;order:1}
+  .mapcol{position:relative;top:auto;height:300px;width:100%;flex:0 0 300px;border-left:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);order:2;align-self:auto}
+  .bar{position:sticky;top:0;order:3}
+  .bar-in{padding:0 20px;gap:14px}
+  .tabs{gap:20px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 0 10px;font-size:13px}
+  .bar-r{padding-bottom:9px;gap:10px}
+  .body{order:4;padding:0 20px 34px}
+  .foot{order:5;padding:0 20px 26px}
+  h1{font-size:26px}
+  .lede{font-size:13px;line-height:1.85}
+  .sec{margin-top:28px}
+  .sec-h{flex-wrap:wrap;gap:8px 11px}
+  .sec-h h2{font-size:14px}
+  .sec-h .aside{width:100%;text-align:left;margin-left:31px}
+  .cmp{display:block;min-width:0;table-layout:auto}
+  .cmp thead{display:none}
+  .cmp tbody,.cmp tr{display:block}
+  .cmp tbody tr{padding:0 0 10px;border-bottom:1px solid var(--rule)}
+  .cmp tbody tr:last-child{border-bottom:0;padding-bottom:0}
+  .cmp tbody th{display:block;width:auto;padding:11px 0 4px;border-bottom:0;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+  .cmp tbody td{display:block;position:relative;padding:2px 0 2px 16px;border-bottom:0;font-size:12px;line-height:1.62}
+  .cmp tbody td::before{content:attr(data-plan);position:absolute;left:0;top:1px;font-family:var(--num);font-weight:600;font-size:11px;color:var(--ink-2);line-height:1.62}
+  .cmp tbody td.on{color:var(--ink)}
+  .cmp tbody td.on::before{color:var(--navy);font-weight:700}
+  .cmp tbody td.num{font-size:13px}
+  .day-h{display:grid;grid-template-columns:18px 54px minmax(0,1fr) 14px;column-gap:9px;row-gap:3px;padding:15px 0 14px;align-items:baseline}
+  .d-no{grid-column:1;grid-row:1;width:auto;font-size:11px}
+  .d-date{grid-column:2;grid-row:1;width:auto;font-size:11px}
+  .d-title{grid-column:3;grid-row:1;font-size:14.5px;min-width:0}
+  .d-ic{grid-column:4;grid-row:1;justify-self:end;align-self:start;width:auto;padding:0}
+  .d-stay{grid-column:3 / span 2;grid-row:2;display:block;width:auto;max-width:none;text-align:left;font-size:11px;color:var(--ink-2);margin:0}
+  .day-in{padding:2px 0 18px 0}
+  .legs .p{font-size:12.5px}
+  .mapcap{left:10px;top:10px;padding:7px 9px 8px;max-width:calc(100% - 20px)}
+  .mc-k{font-size:9px}
+  .mc-t{font-size:11.5px}
+  .mc-s{font-size:10.5px}
+  .maplegend{left:10px;bottom:10px;padding:6px 9px 7px;gap:4px}
+  .lg{font-size:9.5px}
+  .ln{width:16px;margin-right:5px}
+  .dossier{columns:1 !important}
+}
+@media screen and (max-width:520px){
+  .bar-r{margin-left:auto;padding-bottom:9px}
+  .ov-long{display:none}
+  .tabs{gap:16px}
+  .tab{font-size:12.5px;gap:5px}
+}
+@media (min-width:1024px){
+  .dossier{columns:2;column-gap:34px}
+}
+
+/* ---------------- print ---------------- */
+@media print{
+  @page{size:A4;margin:13mm 12mm}
+  html,body{background:#fff;overflow:visible}
+  .split,.left{display:block;width:auto;flex:none}
+  .mapcol,.bar,.expand-all,.foot .np{display:none !important}
+  .mast{padding:0 0 0}
+  h1{font-size:25pt;letter-spacing:-0.03em}
+  .lede{max-width:none;font-size:9pt;line-height:1.75;margin-top:10pt;padding-top:8pt}
+  .body,.foot{padding:0}
+  .rule-strong{height:1.2pt;background:#111827}
+  .sec{margin-top:16pt}
+  .sec-h{border-bottom:.9pt solid #111827}
+  .day-body{grid-template-rows:1fr !important}
+  .day-h{pointer-events:none;padding:5pt 0 4pt}
+  .day{border-bottom:.4pt solid #D1D5DB;break-inside:avoid}
+  .d-ic{display:none}
+  .day-in{padding:0 0 7pt 26pt}
+  .legs li{padding:2.5pt 0}
+  .tl{display:block !important}
+  .tl+.tl{break-before:page}
+  .tl-h{display:flex !important;align-items:baseline;gap:10px;padding:0 0 6pt;border-bottom:1.2pt solid #111827;margin-bottom:0;font-size:12pt;font-weight:700}
+  .tl-h span{margin-left:auto;font-size:8pt;font-weight:400;color:#4B5563}
+  .list{border-top:0}
+  .cmp{min-width:0;font-size:8pt}
+  .cmp thead th,.cmp tbody th{width:70pt}
+  .cmp tbody td,.cmp tbody th{font-size:8.6pt;padding:8pt 9pt 8pt 0;line-height:1.55}
+  .cmp thead th{padding:10pt 9pt 7pt 0}
+  .cmp thead .h{font-size:8.6pt}
+  .cmp tbody td.num{font-size:9.4pt}
+  .cmp thead th.on{border-bottom:1pt solid #111827}
+  #places{break-before:page}
+  .dossier{columns:2;column-gap:14pt}
+  .region{break-inside:auto;margin-bottom:9pt}
+  .region-h{border-bottom:.8pt solid #111827}
+  .pl{border-bottom:.3pt solid #E5E7EB}
+  .pl-n{font-size:8.5pt}
+  .pl-d{font-size:7.5pt}
+  a{border-bottom:0 !important;color:#111827 !important}
+  .rlink{border-bottom:0;color:#111827}
+  .maplegend,.mapcap{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="split">
+
+  <div class="left">
+
+  <header class="mast">
+    <p class="kick">Italia · Inverno 2027</p>
+    <h1>이탈리아 <span class="n">16</span>박 <span class="n">17</span>일 가족 여행</h1>
+    <p class="meta"><b>2027.01.13(수) – 01.29(금)</b><span class="sep">·</span>성인 4, 만 4세 1<span class="sep">·</span>푸조 3008</p>
+    <p class="meta2">1/13 09:30 FCO 입국 · 1/29 11:30 출국 · 로마 인 / 아웃 · 5인승 SUV 1대</p>
+    <p class="lede">1월 13일 아홉 시 반, 피우미치노에 내려 푸조 3008 한 대에 다섯이 오른다. 1월 29일 열한 시 반, 같은 활주로에서 돌아온다. 그 사이 열여섯 밤을 어디에 두고 무엇을 비울지 적었다.</p>
+    <div class="rule-strong"></div>
+  </header>
+
+  <div class="bar">
+    <div class="bar-in">
+      <div class="tabs" role="tablist" aria-label="경로 선택">
+        <button class="tab" type="button" role="tab" data-plan="A" aria-selected="true"><b>A</b> · 풀리아 3박</button>
+        <button class="tab" type="button" role="tab" data-plan="B" aria-selected="false"><b>B</b> · 북부 2박</button>
+        <button class="tab" type="button" role="tab" data-plan="C" aria-selected="false"><b>C</b> · 북부·남부</button>
+      </div>
+      <div class="bar-r">
+        <button class="ov" type="button" id="ovBtn" aria-pressed="false"><span class="ov-long">전체 경로 </span>겹쳐보기</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="body">
+
+    <section class="sec" id="compare">
+      <div class="sec-h">
+        <span class="no">01</span>
+        <h2>여정 비교</h2>
+        <span class="aside">숙박 구성과 이동 부하</span>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp" id="cmpTable">
+          <thead>
+            <tr>
+              <th class="rowh"></th>
+              <th data-plan="A"><span class="h"><em>A</em>풀리아 3박</span></th>
+              <th data-plan="B"><span class="h"><em>B</em>북부 2박</span></th>
+              <th data-plan="C"><span class="h"><em>C</em>북부·남부</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>숙박 구성</th>
+              <td data-plan="A">토스카나 1 · 피렌체 4 · 술모나 1 · <b>오스투니 3</b> · 살레르노 2 · 나폴리 2 · 로마 3</td>
+              <td data-plan="B">토스카나 1 · 피렌체 4 · <b>모데나 2</b> · 술모나 2 · 살레르노 2 · 나폴리 2 · 로마 3</td>
+              <td data-plan="C">토스카나 1 · 피렌체 4 · <b>모데나 2</b> · 술모나 1 · <b>오스투니 2</b> · 살레르노 1 · 나폴리 2 · 로마 3</td>
+            </tr>
+            <tr>
+              <th>거점</th>
+              <td data-plan="A" class="num">7곳</td>
+              <td data-plan="B" class="num">7곳</td>
+              <td data-plan="C" class="num">8곳</td>
+            </tr>
+            <tr>
+              <th>숙소 이동</th>
+              <td data-plan="A" class="num">6회</td>
+              <td data-plan="B" class="num">6회</td>
+              <td data-plan="C" class="num">7회</td>
+            </tr>
+            <tr>
+              <th>1박 숙소</th>
+              <td data-plan="A"><b>2곳</b> — 토스카나 · 술모나</td>
+              <td data-plan="B"><b>1곳</b> — 토스카나</td>
+              <td data-plan="C"><b>3곳</b> — 토스카나 · 술모나 · 살레르노</td>
+            </tr>
+            <tr>
+              <th>가장 긴 이동일</th>
+              <td data-plan="A"><b>5시간</b> — 1/18 피렌체 → 페루자 → 술모나</td>
+              <td data-plan="B"><b>5시간 30분</b> — 1/20 모데나 → 라벤나 → 술모나</td>
+              <td data-plan="C"><b>5시간 30분</b> — 1/20 모데나 → 라벤나 → 술모나</td>
+            </tr>
+            <tr>
+              <th>4시간 이상 이동</th>
+              <td data-plan="A"><b>3일</b> — 1/18 · 1/19 · 1/22</td>
+              <td data-plan="B"><b>1일</b> — 1/20</td>
+              <td data-plan="C"><b>3일</b> — 1/20 · 1/21 · 1/23</td>
+            </tr>
+            <tr>
+              <th>비우는 것</th>
+              <td data-plan="A">모데나 · 가르다 · 성지 · 베로나</td>
+              <td data-plan="B">풀리아 전체 — 오스투니 · 레체 · 오트란토 · 알베로벨로</td>
+              <td data-plan="C">여유 — 1/20 · 21 · 23 사흘 연속 장거리</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">이동 시간은 원안에 적힌 값 그대로다. 1/19(성지)와 1/20 · 21 · 23의 시내·근교 이동처럼 원안에 시간이 적히지 않은 구간은 합산에서 빠져 있다.</p>
+    </section>
+
+    <section class="sec" id="days">
+      <div class="sec-h">
+        <span class="no">02</span>
+        <h2>일자별 여정</h2>
+        <button class="expand-all" type="button" id="expandAll">모두 펼치기</button>
+      </div>
+      <div id="timelines"></div>
+    </section>
+
+    <section class="sec" id="places">
+      <div class="sec-h">
+        <span class="no">03</span>
+        <h2>권역별 여행지 참고 모음</h2>
+        <span class="aside">8권역 38곳 · 누르면 블로그가 열린다</span>
+      </div>
+      <div class="dossier" id="dossier"></div>
+      <p class="doss-note">설명과 링크는 미리 정리해 둔 네이버 블로그 원문 그대로다. <b>일정 포함</b>은 어느 경로든 일정표에 오른 곳, <b>옵션</b>은 원문에 그렇게 적힌 곳이다. 후보지 색인에 없는 일정지 — 가르다 호수 · 브렌티노 · 스피아찌 · 마돈나 델라 코로나 · 그로타 델 벤토 · 카세르타 · 베로나 — 는 설명·링크 없이 일정표에만 실었다. 베로나는 B 원안에서 ‘보류’로 적혀 있다.</p>
+    </section>
+
+    <footer class="foot">
+      <span>이탈리아 2027 · 16박 17일 · 5인 · 푸조 3008 1대</span>
+      <span>지도 © Esri, HERE, Garmin, OpenStreetMap contributors</span>
+      <span class="np">자료 원문 보존 · 2026.12</span>
+    </footer>
+
+  </main>
+
+  </div>
+
+  <aside class="mapcol" aria-label="여행 지도">
+    <div id="map" role="application" aria-label="이탈리아 여행 지도"></div>
+    <div class="mapcap">
+      <div class="mc-k" id="mcK">La Mappa</div>
+      <div class="mc-t" id="mcT">A · 풀리아 3박</div>
+      <div class="mc-s" id="mcS">전체 경로 · 16박 17일</div>
+      <button class="mc-b" type="button" id="mcReset" hidden>전체 여정 보기</button>
+    </div>
+    <div class="maplegend" id="mapLegend">
+      <span class="lg" data-p="A"><i class="ln"></i>A · 풀리아 3박</span>
+      <span class="lg" data-p="B"><i class="ln dash"></i>B · 북부 2박</span>
+      <span class="lg" data-p="C"><i class="ln dot"></i>C · 북부·남부</span>
+      <span class="lg" data-p="common"><i class="ln gray"></i>1/13 – 1/17 공통</span>
+    </div>
+  </aside>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ============================================================
+   0. PLACES (WGS84)
+   ============================================================ */
+const PLACE = {
+  fco:        {n:'로마 FCO', it:'Fiumicino', c:[41.8003,12.2389]},
+  orvieto:    {n:'오르비에토', it:'Orvieto', c:[42.7186,12.1107]},
+  bagni:      {n:'바니 산 필리포', it:'Bagni San Filippo', c:[42.9300,11.7014]},
+  montalcino: {n:'몬탈치노', it:'Montalcino', c:[43.0576,11.4903]},
+  montepulciano:{n:'몬테풀차노', it:'Montepulciano', c:[43.0945,11.7827]},
+  siena:      {n:'시에나', it:'Siena', c:[43.3186,11.3306]},
+  sangimignano:{n:'산지미냐노', it:'San Gimignano', c:[43.4678,11.0432]},
+  firenze:    {n:'피렌체', it:'Firenze', c:[43.7696,11.2558]},
+  grotta:     {n:'그로타 델 벤토', it:'Grotta del Vento', c:[44.0342,10.3576]},
+  perugia:    {n:'페루자', it:'Perugia', c:[43.1107,12.3908]},
+  sulmona:    {n:'술모나', it:'Sulmona', c:[42.0474,13.9270]},
+  pacentro:   {n:'파첸트로', it:'Pacentro', c:[42.0572,14.0311]},
+  modena:     {n:'모데나', it:'Modena', c:[44.6469,10.9256]},
+  ravenna:    {n:'라벤나', it:'Ravenna', c:[44.4161,12.2017]},
+  brentino:   {n:'브렌티노', it:'Brentino Belluno', c:[45.6679,10.8814]},
+  spiazzi:    {n:'스피아찌', it:'Spiazzi', c:[45.6478,10.8524]},
+  corona:     {n:'마돈나 델라 코로나', it:'Santuario Madonna della Corona', c:[45.6496,10.8562]},
+  garda:      {n:'가르다 호수', it:'Lago di Garda', c:[45.7650,10.8103]},
+  verona:     {n:'베로나', it:'Verona', c:[45.4425,10.9857]},
+  monopoli:   {n:'모노폴리', it:'Monopoli', c:[40.9525,17.2969]},
+  polignano:  {n:'폴리냐노 아 마레', it:'Polignano a Mare', c:[40.9962,17.2181]},
+  ostuni:     {n:'오스투니', it:'Ostuni', c:[40.7290,17.5776]},
+  alberobello:{n:'알베로벨로', it:'Alberobello', c:[40.7845,17.2372]},
+  lecce:      {n:'레체', it:'Lecce', c:[40.3500,18.1667]},
+  otranto:    {n:'오트란토', it:'Otranto', c:[40.1459,18.4920]},
+  matera:     {n:'마테라', it:'Matera', c:[40.6664,16.6043]},
+  salerno:    {n:'살레르노', it:'Salerno', c:[40.6806,14.7594]},
+  amalfi:     {n:'아말피', it:'Amalfi', c:[40.6337,14.6026]},
+  positano:   {n:'포지타노', it:'Positano', c:[40.6287,14.4855]},
+  sorrento:   {n:'소렌토', it:'Sorrento', c:[40.6249,14.3748]},
+  pompei:     {n:'폼페이', it:'Pompei', c:[40.7497,14.5006]},
+  ercolano:   {n:'에르콜라노', it:'Ercolano', c:[40.8059,14.3480]},
+  caserta:    {n:'카세르타 궁전', it:'Reggia di Caserta', c:[41.0733,14.3264]},
+  napoli:     {n:'나폴리', it:'Napoli', c:[40.8518,14.2681]},
+  roma:       {n:'로마', it:'Roma', c:[41.9028,12.4964]},
+  vaticano:   {n:'바티칸', it:'Città del Vaticano', c:[41.9029,12.4534]}
+};
+
+/* 참고 링크 (원문 그대로) */
+const REF = {
+  orvieto:{n:'오르비에토', d:'절벽 위 도시, 회색 황토색 돌집, 대피용 지하도시', u:'https://blog.naver.com/njmin006/221362857027'},
+  bagni:{n:'바니 산 필리포', d:'라디코파니 근처 무료 노천온천', u:'https://blog.naver.com/lov2eek/223765434867'},
+  montalcino:{n:'몬탈치노', d:'약간 언덕도시, 토스카나 풍경이 좋음, 돌집, 와이인이 유명', u:'https://blog.naver.com/njmin006/221360606610', tag:'옵션'},
+  montepulciano:{n:'몬테풀차노', d:'언덕도시, 노란색 돌집, 주변 토스카나 평원 뷰가 좋음, 와인이 유명', u:'https://blog.naver.com/njmin006/221362050199', tag:'옵션'},
+  siena:{n:'시에나', d:'갈색 돌집, 큰 도시, 성당이 화려함', u:'https://blog.naver.com/njmin006/221360048787'},
+  sangimignano:{n:'산지미냐노', d:'탑의 도시, 갈색 돌집+탑, 탑에서 도시 전경이 좋음, 성당 프레스코화', u:'https://blog.naver.com/njmin006/221357963187', tag:'옵션'},
+  perugia:{n:'페루자', d:'돌집, 아시시보다 좀 더 알록달록?', u:'https://blog.naver.com/uwilmsme/224351298082'},
+  modena:{n:'모데나', d:'페라리 마세라티의 고장, 페라리 박물관 유명, 에밀리아 로마냐 지역이 음식으로 유명', u:'https://blog.naver.com/njmin006/221207554562'},
+  ravenna:{n:'라벤나', d:'로마의 마지막 수도, 모자이크화가 유명', u:'https://blog.naver.com/njmin006/221206695720'},
+  monopoli:{n:'모노폴리', d:'노란돌집, 항구도시, 근처에 해변이 많음', u:'https://blog.naver.com/ramrami__/224420396991'},
+  polignano:{n:'폴리냐노 아 마레', d:'바닷가 절벽 마을', u:'https://blog.naver.com/kid_river/224421373443'},
+  ostuni:{n:'오스투니', d:'하얀도시, 평야와 멀리 바다 뷰가 있는 도시', u:'https://blog.naver.com/didi35894/224476666213'},
+  alberobello:{n:'알베로벨로', d:'하얀집에 회색 돌지붕 트룰로가 독특', u:'https://blog.naver.com/njmin006/221391222159'},
+  lecce:{n:'레체', d:'노란돌집, 바리에 비해 한가함', u:'https://blog.naver.com/kid_river/224431493107'},
+  otranto:{n:'오트란토', d:'항구 도시, 이탈리아 가장 동쪽', u:'https://blog.naver.com/travel_zzang/224329489785'},
+  matera:{n:'마테라', d:'돌집, 고대 예루살렘을 연상시키는 모습으로 많은 영화 촬영지.', u:'https://blog.naver.com/njmin006/221390706699'},
+  salerno:{n:'살레르노', d:'해안도시, 포지타노 아말피 등에 비해 숙박이 저렴.', u:'https://blog.naver.com/idgvv/224489333939'},
+  positano:{n:'포지타노', d:'절벽 해안도시', u:'https://blog.naver.com/njmin006/221370694285'},
+  sorrento:{n:'소렌토', d:'절벽 위 바닷가 도시', u:'https://blog.naver.com/njmin006/221370694285'},
+  amalfi:{n:'아말피', d:'해안마을, 과거 무역으로 비잔틴, 이슬람 영향을 받은 건축물', u:'https://blog.naver.com/njmin006/221372041298'},
+  napoli:{n:'나폴리', d:'항구도시, 큰 도시', u:'https://blog.naver.com/njmin006/221369060555'},
+  pompei:{n:'폼페이', d:'유적지', u:'https://blog.naver.com/njmin006/221370109030'},
+  ercolano:{n:'에르콜라노', d:'유적지, 폼페이보다 작지만 훨씬 생생하게 남아있음', u:'https://blog.naver.com/rudalsl73/224495405342'}
+};
+
+/* ============================================================
+   1. DAY DATA — 원문 그대로
+   ============================================================ */
+const D1 = {n:1,md:'1/13',dw:'수',title:'활주로에서 평원까지, 세 시간',move:'FCO → 오르비에토 → 바니 산 필리포',stay:'토스카나 아그리투리스모 · 1박 (발도르차 평원 뷰)',route:['fco','orvieto','bagni'],
+  lines:['09:30 로마 FCO 입국 · 푸조 3008 5인승 SUV 렌트','로마 공항 → 오르비에토 (1시간 40분)','오르비에토 → 바니 산 필리포 주변 아그리투리스모 or 호텔 (1시간 20분)']};
+const D2 = {n:2,md:'1/14',dw:'목',title:'새벽 온천, 발도르차를 가로지르는 하루',move:'바니 산 필리포 → 몬탈치노 or 몬테풀차노 → 시에나 → 피렌체',stay:'피렌체 · 4박 시작',route:['bagni','montepulciano','siena','firenze'],
+  spur:[{p:['bagni','montalcino'],l:'몬탈치노 (대안)'},{p:['siena','sangimignano','firenze'],l:'산지미냐노 옵션'}],
+  lines:['(조식 & 체크아웃 전) 바니 산 필리포에서 새벽 노천온천','몬탈치노 or 몬테풀차노 (1시간)','시에나 (1시간)','산지미냐노 옵션','피렌체 (1시간 20분) 저녁 도착']};
+const D3 = {n:3,md:'1/15',dw:'금',title:'피렌체, 첫 번째 온전한 하루',move:'피렌체',stay:'피렌체 · 4박 중',route:['firenze'],lines:['피렌체']};
+
+function day4(v){ return {n:4,md:'1/16',dw:'토',title:'동굴 속의 겨울',move:'피렌체 → Grotta del Vento → 피렌체',stay:'피렌체 · 4박 중',route:['firenze','grotta'],
+  lines: v==='A' ? ['피렌체 (호건이랑 Grotta del Vento 동굴 다녀오기)'] : ['피렌체','호건이랑 Grotta del Vento 동굴']}; }
+function day5(v){ return {n:5,md:'1/17',dw:'일',title: v==='A' ? '피렌체, 마지막 아침' : '피렌체 근처, 와이너리',move: v==='A' ? '피렌체' : '피렌체 · 와이너리 투어',stay:'피렌체 · 4박 중',route:['firenze'],
+  lines: v==='A' ? ['피렌체'] : ['피렌체','피렌체 근처 와이너리 투어']}; }
+
+const MATERA_LINK = {t:'마테라 트래킹 참고 링크', u:'https://blog.naver.com/strider__/223844020955'};
+
+const A_DAYS = [D1,D2,D3,day4('A'),day5('A'),
+  {n:6,md:'1/18',dw:'월',title:'아펜니노를 넘어 산악도시로',move:'피렌체 → 페루자 → 술모나',stay:'중간 도시 술모나 · 1박 (산악도시 뷰)',route:['firenze','perugia','sulmona'],
+   lines:['피렌체 → 페루자 (2시간)','페루자 → 술모나 (3시간)']},
+  {n:7,md:'1/19',dw:'화',title:'하얀 도시까지 4시간 30분',move:'술모나 → 오스투니',stay:'오스투니 · 3박 시작',route:['sulmona','ostuni'],
+   lines:['술모나 → 오스투니 (4시간 30분)']},
+  {n:8,md:'1/20',dw:'수',title:'트룰리와 하얀 골목',move:'오스투니 → 알베로벨로 → 모노폴리 → 폴리냐노 아 마레',stay:'오스투니 · 3박 중',route:['ostuni','alberobello','monopoli','polignano','ostuni'],
+   lines:['알베로벨로','모노폴리','폴리냐노 아 마레']},
+  {n:9,md:'1/21',dw:'목',title:'레체와 오트란토',move:'오스투니 → 레체 → 오트란토',stay:'오스투니 · 3박 중',route:['ostuni','lecce','otranto'],
+   lines:['레체','오트란토']},
+  {n:10,md:'1/22',dw:'금',title:'돌도시 마테라, 그리고 살레르노',move:'오스투니 → 마테라 → 살레르노',stay:'살레르노 · 2박 시작',route:['ostuni','matera','salerno'],link:MATERA_LINK,
+   lines:['오스투니 → 마테라 (2시간)','마테라 트래킹','마테라 → 살레르노 (2시간 30분)']},
+  {n:11,md:'1/23',dw:'토',title:'아말피 해안의 하루',move:'살레르노 → 포지타노 → 소렌토 → 아말피',stay:'살레르노 · 2박 중',route:['salerno','positano','sorrento','amalfi'],
+   lines:['포지타노','소렌토','아말피']},
+  {n:12,md:'1/24',dw:'일',title:'폼페이의 재, 나폴리로',move:'살레르노 → 폼페이 → 에르콜라노 → 나폴리',stay:'나폴리 · 2박 시작',route:['salerno','pompei','ercolano','napoli'],
+   lines:['살레르노 → 폼페이','폼페이 → 에르콜라노','에르콜라노 → 나폴리']},
+  {n:13,md:'1/25',dw:'월',title:'카세르타 궁전',move:'나폴리 → 카세르타 → 나폴리',stay:'나폴리 · 2박 중',route:['napoli','caserta'],
+   lines:['카세르타 궁전','나폴리']},
+  {n:14,md:'1/26',dw:'화',title:'로마로 돌아와 원을 닫는다',move:'나폴리 → 로마',stay:'로마 · 3박 시작',route:['napoli','roma'],
+   lines:['나폴리 → 로마 (2시간)','로마']},
+  {n:15,md:'1/27',dw:'수',title:'바티칸',move:'로마 · 바티칸',stay:'로마 · 3박 중',route:['roma','vaticano'],
+   lines:['바티칸 투어','로마']},
+  {n:16,md:'1/28',dw:'목',title:'로마, 마지막 온전한 하루',move:'로마',stay:'로마 · 3박 중',route:['roma'],lines:['로마']},
+  {n:17,md:'1/29',dw:'금',title:'11:30, 출국',move:'로마 → FCO',stay:'—',route:['roma','fco'],lines:['11:30 출국']}
+];
+
+const B_DAYS = [D1,D2,D3,day4('B'),day5('B'),
+  {n:6,md:'1/18',dw:'월',title:'에밀리아로 북상',move:'피렌체 → 모데나',stay:'모데나 · 2박 시작',route:['firenze','modena'],
+   lines:['피렌체 → 모데나 (2시간)','모데나']},
+  {n:7,md:'1/19',dw:'화',title:'절벽 위의 성지, 호건이와 걷는 길',move:'모데나 → 브렌티노 → 스피아찌 → 가르다 호수',stay:'모데나 · 2박 중',route:['modena','brentino','spiazzi','corona','garda'],
+   spur:[{p:['garda','verona'],l:'베로나 (보류)'}],
+   lines:['Santuario Madonna della Corona + 트래킹','가르다 호수','베로나 보류','부모님을 브렌티노(Brentino)에 내려드리고 트래킹 → 호건이는 차로 스피아찌(Spiazzi)로 이동 → 호건이와 짧은 길로 성지까지 걸어가 합류, 가르다호에서 점심']},
+  {n:8,md:'1/20',dw:'수',title:'라벤나를 지나 아브루초로',move:'모데나 → 라벤나 → 술모나',stay:'술모나 · 2박 시작',route:['modena','ravenna','sulmona'],
+   lines:['모데나 → 라벤나 (1시간 30분)','라벤나 → 술모나 (4시간)']},
+  {n:9,md:'1/21',dw:'목',title:'술모나와 파첸트로',move:'술모나 · 파첸트로',stay:'술모나 · 2박 중',route:['sulmona','pacentro'],
+   lines:['술모나','파첸트로']},
+  {n:10,md:'1/22',dw:'금',title:'해안으로 내려와 살레르노',move:'술모나 → 살레르노',stay:'살레르노 · 2박 시작',route:['sulmona','salerno'],
+   lines:['술모나 → 살레르노 (3시간)','살레르노']},
+  {n:11,md:'1/23',dw:'토',title:'아말피 해안의 하루',move:'살레르노 → 포지타노 → 소렌토 → 아말피',stay:'살레르노 · 2박 중',route:['salerno','positano','sorrento','amalfi'],
+   lines:['포지타노','소렌토','아말피']},
+  {n:12,md:'1/24',dw:'일',title:'폼페이의 재, 나폴리로',move:'살레르노 → 폼페이 → 에르콜라노 → 나폴리',stay:'나폴리 · 2박 시작',route:['salerno','pompei','ercolano','napoli'],
+   lines:['살레르노 → 폼페이','폼페이 → 에르콜라노','에르콜라노 → 나폴리']},
+  {n:13,md:'1/25',dw:'월',title:'카세르타 궁전',move:'나폴리 → 카세르타 → 나폴리',stay:'나폴리 · 2박 중',route:['napoli','caserta'],
+   lines:['카세르타 궁전','나폴리']},
+  {n:14,md:'1/26',dw:'화',title:'로마로 돌아와 원을 닫는다',move:'나폴리 → 로마',stay:'로마 · 3박 시작',route:['napoli','roma'],
+   lines:['나폴리 → 로마 (2시간)','로마']},
+  {n:15,md:'1/27',dw:'수',title:'바티칸',move:'로마 · 바티칸',stay:'로마 · 3박 중',route:['roma','vaticano'],
+   lines:['바티칸 투어','로마']},
+  {n:16,md:'1/28',dw:'목',title:'로마, 마지막 온전한 하루',move:'로마',stay:'로마 · 3박 중',route:['roma'],lines:['로마']},
+  {n:17,md:'1/29',dw:'금',title:'11:30, 출국',move:'로마 → FCO',stay:'—',route:['roma','fco'],lines:['11:30 출국']}
+];
+
+const C_DAYS = [D1,D2,D3,day4('C'),day5('C'),
+  {n:6,md:'1/18',dw:'월',title:'에밀리아로 북상',move:'피렌체 → 모데나',stay:'모데나 · 2박 시작',route:['firenze','modena'],
+   lines:['피렌체 → 모데나 (2시간)','모데나']},
+  {n:7,md:'1/19',dw:'화',title:'절벽 위의 성지, 호건이와 걷는 길',move:'모데나 → 브렌티노 → 스피아찌 → 가르다 호수',stay:'모데나 · 2박 중',route:['modena','brentino','spiazzi','corona','garda'],
+   spur:[{p:['garda','verona'],l:'베로나 (보류)'}],
+   lines:['Santuario Madonna della Corona + 트래킹','가르다 호수','베로나 보류','부모님을 브렌티노(Brentino)에 내려드리고 트래킹 → 호건이는 차로 스피아찌(Spiazzi)로 이동 → 호건이와 짧은 길로 성지까지 걸어가 합류, 가르다호에서 점심']},
+  {n:8,md:'1/20',dw:'수',title:'라벤나를 지나, 아브루초 하룻밤',move:'모데나 → 라벤나 → 술모나',stay:'술모나 · 1박',route:['modena','ravenna','sulmona'],
+   lines:['모데나 → 라벤나 (1시간 30분)','라벤나 → 술모나 (4시간)']},
+  {n:9,md:'1/21',dw:'목',title:'아브루초에서 하얀 도시로',move:'술모나 → 모노폴리 or 폴리냐노 아 마레 → 오스투니',stay:'오스투니 · 2박 시작',route:['sulmona','polignano','ostuni'],
+   spur:[{p:['sulmona','monopoli','ostuni'],l:'모노폴리 (대안)'}],
+   lines:['술모나 → 모노폴리 or 폴리냐노 아 마레 (4시간)','→ 오스투니 (40분)']},
+  {n:10,md:'1/22',dw:'금',title:'레체와 오트란토',move:'오스투니 → 레체 → 오트란토',stay:'오스투니 · 2박 중',route:['ostuni','lecce','otranto'],
+   lines:['레체','오트란토']},
+  {n:11,md:'1/23',dw:'토',title:'알베로벨로와 마테라를 지나 살레르노로',move:'오스투니 → 알베로벨로 → 마테라 → 살레르노',stay:'살레르노 · 1박',route:['ostuni','alberobello','matera','salerno'],
+   lines:['오스투니 → 알베로벨로 (50분)','알베로벨로 → 마테라 (1시간 10분)','마테라 → 살레르노 (2시간 30분)']},
+  {n:12,md:'1/24',dw:'일',title:'아말피 해안을 지나 나폴리로',move:'살레르노 → 아말피 → 포지타노 → 나폴리',stay:'나폴리 · 2박 시작',route:['salerno','amalfi','positano','napoli'],
+   lines:['살레르노 → 아말피 (1시간)','아말피 → 포지타노 (40분)','포지타노 → 나폴리 (30분)']},
+  {n:13,md:'1/25',dw:'월',title:'카세르타 궁전과 에르콜라노',move:'나폴리 → 카세르타 → 에르콜라노',stay:'나폴리 · 2박 중',route:['napoli','caserta','ercolano'],
+   lines:['카세르타 궁전','에르콜라노']},
+  {n:14,md:'1/26',dw:'화',title:'폼페이를 지나 로마로',move:'나폴리 → 폼페이 → 로마',stay:'로마 · 3박 시작',route:['napoli','pompei','roma'],
+   lines:['나폴리 오후에 출발','나폴리 → 폼페이 (30분)','폼페이 → 로마 (3시간)','로마 저녁 도착']},
+  {n:15,md:'1/27',dw:'수',title:'바티칸',move:'로마 · 바티칸',stay:'로마 · 3박 중',route:['roma','vaticano'],
+   lines:['바티칸 투어','로마']},
+  {n:16,md:'1/28',dw:'목',title:'로마, 마지막 온전한 하루',move:'로마',stay:'로마 · 3박 중',route:['roma'],lines:['로마']},
+  {n:17,md:'1/29',dw:'금',title:'11:30, 출국',move:'로마 → FCO',stay:'—',route:['roma','fco'],lines:['11:30 출국']}
+];
+
+const PLANS = {
+  A:{label:'A · 풀리아 3박', days:A_DAYS},
+  B:{label:'B · 북부 2박',   days:B_DAYS},
+  C:{label:'C · 북부·남부',  days:C_DAYS}
+};
+
+/* ============================================================
+   2. REGIONS — 8권역 38곳 (원문 그대로)
+   ============================================================ */
+const REGIONS = [
+  {ko:'라치오', it:'Lazio', items:[
+    {n:'로마', inc:true},
+    {n:'비테르보', d:'중세 도시, 회색 돌집', u:'https://blog.naver.com/njmin006/221365685866'},
+    {n:'시비타 반뇨레쪼', d:'다리를 건너야만 갈 수 있는 절벽마을, 유령마을, 황토색 돌집', u:'https://blog.naver.com/njmin006/221363414561'}
+  ]},
+  {ko:'움브리아', it:'Umbria', items:[
+    {n:'오르비에토', d:'절벽 위 도시, 회색 황토색 돌집, 대피용 지하도시', u:'https://blog.naver.com/njmin006/221362857027', inc:true},
+    {n:'페루자', d:'돌집, 아시시보다 좀 더 알록달록?', u:'https://blog.naver.com/uwilmsme/224351298082', inc:true},
+    {n:'아시시', d:'성 프란체스코의 도시, 돌집', u:'https://blog.naver.com/njmin006/221206095034'}
+  ]},
+  {ko:'토스카나', it:'Toscana', items:[
+    {n:'피렌체', inc:true},
+    {n:'피틸리아노', d:'절벽도시, 토스카나의 작은 예루살렘 별명', u:'https://blog.naver.com/sh63641/223082540194'},
+    {n:'사투르니아', d:'37도 무료 노천 온천', u:'https://blog.naver.com/leehaduk/224475465591'},
+    {n:'라디코파니', d:'작은 중세도시, 돌집', u:'https://m.blog.naver.com/fesseln/224479340712',
+      note:'아바디아산살바토레가 바니 산 필리포와 더 가까움',
+      sub:[
+        {n:'바니 산 필리포', d:'라디코파니 근처 무료 노천온천', u:'https://blog.naver.com/lov2eek/223765434867', inc:true},
+        {n:'바니 산 페트리올로', d:'무료 노천온천'}
+      ]},
+    {n:'몬탈치노', d:'약간 언덕도시, 토스카나 풍경이 좋음, 돌집, 와인이 유명', u:'https://blog.naver.com/njmin006/221360606610', inc:true, opt:true},
+    {n:'피엔차', d:'언덕도시, 도시전체가 유네스코 문화유산, 노란색 돌집, 발도르차 평원 뷰가 좋음', u:'https://blog.naver.com/njmin006/221361430885'},
+    {n:'몬테풀차노', d:'언덕도시, 노란색 돌집, 주변 토스카나 평원 뷰가 좋음, 와인이 유명', u:'https://blog.naver.com/njmin006/221362050199', inc:true, opt:true},
+    {n:'시에나', d:'갈색 돌집, 큰 도시, 성당이 화려함', u:'https://blog.naver.com/njmin006/221360048787', inc:true},
+    {n:'산지미냐노', d:'탑의 도시, 갈색 돌집+탑, 탑에서 도시 전경이 좋음, 성당 프레스코화', u:'https://blog.naver.com/njmin006/221357963187', inc:true, opt:true}
+  ]},
+  {ko:'마르케', it:'Marche', note:'어느 경로에도 들어가지 않은 후보지다.', items:[
+    {n:'아스콜리 피체노', d:'노란 돌집, 론다를 연상시키는 다리와 강이 흐름', u:'https://blog.naver.com/berryterre/224027382638'}
+  ]},
+  {ko:'풀리아', it:'Puglia', items:[
+    {n:'레체', d:'노란돌집, 바리에 비해 한가함', u:'https://blog.naver.com/kid_river/224431493107', inc:true},
+    {n:'바리', d:'하얀 돌집, 한적한 니스와 비슷한 느낌', u:'https://blog.naver.com/kid_river/224406448983'},
+    {n:'폴리냐노 아 마레', d:'바닷가 절벽 마을', u:'https://blog.naver.com/kid_river/224421373443', inc:true},
+    {n:'오스투니', d:'하얀도시, 평야와 멀리 바다 뷰가 있는 도시', u:'https://blog.naver.com/didi35894/224476666213', inc:true},
+    {n:'모노폴리', d:'노란돌집, 항구도시, 근처에 해변이 많음', u:'https://blog.naver.com/ramrami__/224420396991', inc:true},
+    {n:'로코로톤도', d:'하얀 돌집, 오스투니 하위버전 느낌', u:'https://blog.naver.com/ramrami__/224303234056'},
+    {n:'알베로벨로', d:'하얀집에 회색 돌지붕 트룰로가 독특', u:'https://blog.naver.com/njmin006/221391222159', inc:true},
+    {n:'오트란토', d:'항구 도시, 이탈리아 가장 동쪽', u:'https://blog.naver.com/travel_zzang/224329489785', inc:true}
+  ]},
+  {ko:'바실리카타', it:'Basilicata', note:'A는 1/22, C는 1/23에 마테라를 지나며 트래킹한다.', items:[
+    {n:'마테라', d:'돌집, 고대 예루살렘을 연상시키는 모습으로 많은 영화 촬영지.', u:'https://blog.naver.com/njmin006/221390706699', inc:true}
+  ]},
+  {ko:'캄파니아', it:'Campania', items:[
+    {n:'살레르노', d:'해안도시, 포지타노 아말피 등에 비해 숙박이 저렴.', u:'https://blog.naver.com/idgvv/224489333939', inc:true},
+    {n:'포지타노', d:'절벽 해안도시', u:'https://blog.naver.com/njmin006/221370694285', inc:true},
+    {n:'소렌토', d:'절벽 위 바닷가 도시', u:'https://blog.naver.com/njmin006/221370694285', inc:true},
+    {n:'아말피', d:'해안마을, 과거 무역으로 비잔틴, 이슬람 영향을 받은 건축물', u:'https://blog.naver.com/njmin006/221372041298', inc:true},
+    {n:'라벨로', d:'아말피 근처의 산악 마을', u:'https://blog.naver.com/njmin006/221371327811'},
+    {n:'나폴리', d:'항구도시, 큰 도시', u:'https://blog.naver.com/njmin006/221369060555', inc:true},
+    {n:'폼페이', d:'유적지', u:'https://blog.naver.com/njmin006/221370109030', inc:true},
+    {n:'에르콜라노', d:'유적지, 폼페이보다 작지만 훨씬 생생하게 남아있음', u:'https://blog.naver.com/rudalsl73/224495405342', inc:true},
+    {n:'파에스툼', d:'고대 그리스 유적지', u:'https://blog.naver.com/njmin006/221372719517'}
+  ]},
+  {ko:'에밀리아 로마냐', it:'Emilia-Romagna', note:'볼로냐 · 파르마는 원문에 이름만 있고 설명 · 링크가 없다.', items:[
+    {n:'모데나', d:'페라리 마세라티의 고장, 페라리 박물관 유명, 에밀리아 로마냐 지역이 음식으로 유명', u:'https://blog.naver.com/njmin006/221207554562', inc:true},
+    {n:'볼로냐'},
+    {n:'파르마'},
+    {n:'라벤나', d:'로마의 마지막 수도, 모자이크화가 유명', u:'https://blog.naver.com/njmin006/221206695720', inc:true}
+  ]}
+];
+
+/* ============================================================
+   3. RENDER — day list
+   ============================================================ */
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function shortStay(s){
+  if(!s || s==='—'){ return '—'; }
+  const head = s.split(' · ')[0].replace(/\s*\(.*\)$/,'').trim();
+  const m = s.match(/(\d+박[^·()]*)/);
+  const nights = m ? m[1].replace(/\s+/g,' ').trim() : '';
+  return nights ? head + ' · ' + nights : head;
+}
+
+function parseLeg(s){
+  let x = String(s), t = '', d = '';
+  const mt = x.match(/^(\d{1,2}:\d{2})\s+/);
+  if (mt){ t = mt[1]; x = x.slice(mt[0].length); }
+  const md = x.match(/\s*\(([^()]*\d시간[^()]*|[^()]*\d분)\)\s*$/);
+  if (md){ d = md[1]; x = x.slice(0, md.index).trim(); }
+  return {t, d, x};
+}
+
+function dayHTML(d, planId){
+  const sameAsMove = d.lines.length===1 && d.lines[0]===d.move;
+  const legs = sameAsMove ? '' : d.lines.map(l=>{
+    const p = parseLeg(l);
+    return `<li><span class="t${p.t?'':' empty'}">${p.t||'—'}</span><span class="p">${p.x}</span><span class="m">${p.d}</span></li>`;
+  }).join('');
+
+  const seen = [];
+  d.route.concat((d.spur||[]).flatMap(s=>s.p)).forEach(k=>{
+    if (REF[k] && !seen.includes(k)){ seen.push(k); }
+  });
+  let refs = '';
+  if (seen.length){
+    refs = `<div class="d-refs"><span class="rk">참고</span>` + seen.map(k=>{
+      const r = REF[k];
+      return `<a class="rlink" href="${r.u}" target="_blank" rel="noopener" title="${r.n} — ${r.d}">${r.n}<i>↗</i>${r.tag?`<span class="opt">${r.tag}</span>`:''}</a>`;
+    }).join('') + `</div>`;
+  }
+  const extra = d.link ? `<div class="d-refs"><span class="rk"></span><a class="rlink" href="${d.link.u}" target="_blank" rel="noopener">${d.link.t}<i>↗</i></a></div>` : '';
+
+  return `<article class="day" data-plan="${planId}" data-day="${d.n}">
+    <button class="day-h" type="button" aria-expanded="false">
+      <span class="d-no">${pad(d.n)}</span>
+      <span class="d-date">${d.md} ${d.dw}</span>
+      <span class="d-title">${d.title}</span>
+      <span class="d-stay">${shortStay(d.stay)}</span>
+      <span class="d-ic" aria-hidden="true">+</span>
+    </button>
+    <div class="day-body"><div class="di"><div class="day-in">
+      <div class="d-move"><span class="k">이동</span><span>${d.move}</span></div>
+      ${legs?`<ul class="legs">${legs}</ul>`:''}
+      ${d.stay && d.stay!=='—' ? `<div class="d-stayline"><span class="k">숙박</span><span><b>${d.stay}</b></span></div>` : ''}
+      ${refs}${extra}
+    </div></div></div>
+  </article>`;
+}
+
+function renderTimelines(){
+  const host = document.getElementById('timelines');
+  let html = '';
+  ['A','B','C'].forEach(id=>{
+    html += `<div class="tl${id==='A'?' on':''}" data-plan="${id}" id="tl-${id}">
+      <div class="tl-h">${PLANS[id].label}<span>2027.01.13 – 01.29 · 16박 17일 · 5인</span></div>
+      <div class="list">${PLANS[id].days.map(d=>dayHTML(d,id)).join('')}</div>
+    </div>`;
+  });
+  host.innerHTML = html;
+}
+
+/* ============================================================
+   4. RENDER — dossier
+   ============================================================ */
+function placeHTML(p, sub){
+  const tags = (p.inc?`<span class="tag">일정 포함</span>`:'') + (p.opt?`<span class="tag opt">옵션</span>`:'');
+  const inner = `<span class="pl-b"><span class="pl-n">${p.n}${tags}</span>${p.d?`<span class="pl-d">${p.d}</span>`:''}</span>`;
+  const cls = 'pl' + (sub?' sub':'') + (p.u?'':' plain');
+  if (p.u){
+    return `<a class="${cls}" href="${p.u}" target="_blank" rel="noopener">${inner}<span class="go">↗</span></a>`;
+  }
+  return `<div class="${cls}">${inner}</div>`;
+}
+
+function renderDossier(){
+  const host = document.getElementById('dossier');
+  host.innerHTML = REGIONS.map(r=>{
+    const items = r.items.map(p=>{
+      let s = placeHTML(p,false);
+      if (p.sub){
+        s += p.sub.map(x=>placeHTML(x,true)).join('');
+      }
+      if (p.note){ s += `<div class="region-note">${p.note}</div>`; }
+      return s;
+    }).join('');
+    return `<article class="region">
+      <div class="region-h"><span class="ko">${r.ko}</span><span class="it">${r.it}</span><span class="ct">${r.items.length}</span></div>
+      ${items}
+      ${r.note?`<div class="region-note">${r.note}</div>`:''}
+    </article>`;
+  }).join('');
+}
+
+/* ============================================================
+   5. MAP
+   ============================================================ */
+const TILE_URL='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+const TILE_ATTR='Esri, HERE, Garmin, OpenStreetMap contributors';
+const NAVY='#16324F';
+
+let map=null, tileLayer=null, svgMode=false;
+let currentPlan='A', currentDay=null, overlay=false;
+let layerRoute=null, layerDays=null, layerSeg=null, layerLabels=null;
+let lastBounds=null, tileLoaded=false, tileErrs=0;
+
+function isMobile(){ return window.innerWidth < 1024; }
+
+function needSvg(){ return svgMode || typeof L === 'undefined'; }
+
+function tilesVisible(){
+  const c = document.getElementById('map');
+  return !!c && c.querySelectorAll('img.leaflet-tile-loaded').length > 0;
+}
+
+function pts(keys){ return keys.map(k=>PLACE[k].c); }
+
+function fullRoute(days){
+  let out=[];
+  days.forEach(d=>{
+    pts(d.route).forEach(c=>{
+      if(!out.length){ out.push(c); return; }
+      const prev=out[out.length-1];
+      if(prev[0]!==c[0] || prev[1]!==c[1]){ out.push(c); }
+    });
+  });
+  return out;
+}
+
+function fitOpts(){
+  return isMobile()
+    ? {paddingTopLeft:[30,40],paddingBottomRight:[24,24],maxZoom:9}
+    : {paddingTopLeft:[46,96],paddingBottomRight:[46,54],maxZoom:9};
+}
+
+function dayIcon(n, cls, dx, dy){
+  const iso = cls==='on';
+  const s = iso?20:16;
+  dx = dx||0; dy = dy||0;
+  return L.divIcon({
+    className:'',
+    html:`<span class="dpin${iso?' on':''}">${n}</span>`,
+    iconSize:[s,s],
+    iconAnchor:[s/2-dx, s/2-dy]
+  });
+}
+
+function labelIcon(txt){
+  return L.divIcon({className:'',html:`<span>${txt}</span>`,iconSize:[0,0]});
+}
+
+function initMap(){
+  map = L.map('map',{
+    zoomControl:false, attributionControl:true, scrollWheelZoom:false,
+    dragging:!isMobile(), touchZoom:true, doubleClickZoom:true, boxZoom:false,
+    keyboard:true, minZoom:4, maxZoom:13, zoomSnap:.5, zoomDelta:.5, worldCopyJump:true
+  }).setView([42.6,14.2],6);
+
+  tileLayer = L.tileLayer(TILE_URL,{maxZoom:16, detectRetina:false, attribution:TILE_ATTR});
+  tileLayer.on('tileload', ()=>{ tileLoaded = true; });
+  tileLayer.on('tileerror', ()=>{
+    tileErrs++;
+    if(!tileLoaded && tileErrs>=8 && !tilesVisible() && !svgMode){ fallbackToSvg(); }
+  });
+  tileLayer.addTo(map);
+  L.control.zoom({position:'bottomright'}).addTo(map);
+
+  layerRoute = L.featureGroup().addTo(map);
+  layerDays  = L.layerGroup().addTo(map);
+  layerSeg   = L.layerGroup().addTo(map);
+  layerLabels= L.layerGroup().addTo(map);
+
+  setTimeout(()=>{ if(!tilesVisible() && !svgMode){ fallbackToSvg(); } }, 9000);
+
+  setTimeout(()=>{ if(map){ map.invalidateSize(); } }, 120);
+  drawPlan('A');
+}
+
+function fallbackToSvg(){
+  if(svgMode){ return; }
+  svgMode = true;
+  if(map){ try{ map.remove(); }catch(e){} map=null; }
+  renderSvgMap(overlay?'overlay':'plan', currentPlan, currentDay);
+}
+
+function clearAll(){
+  [layerRoute,layerDays,layerSeg,layerLabels].forEach(l=>{ if(l){ l.clearLayers(); } });
+}
+
+function drawPlan(id){
+  currentPlan = id; currentDay = null; overlay = false;
+  if(needSvg()){ renderSvgMap('plan', id, null); updateCaption(); return; }
+  if(!map){ updateCaption(); return; }
+  clearAll();
+  const plan = PLANS[id];
+  const line = fullRoute(plan.days);
+
+  L.polyline(line,{color:'#FFFFFF',weight:6,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerRoute);
+  L.polyline(line,{color:NAVY,weight:2.4,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerRoute);
+
+  plan.days.forEach(d=>{
+    (d.spur||[]).forEach(s=>{
+      L.polyline(pts(s.p),{color:NAVY,weight:1.4,opacity:.5,dashArray:'3 6',lineCap:'round',interactive:false}).addTo(layerRoute);
+    });
+  });
+
+  const seen = {};
+  plan.days.forEach(d=>{
+    const c = PLACE[d.route[0]].c;
+    const key = c[0].toFixed(3)+','+c[1].toFixed(3);
+    const k = (seen[key] = (seen[key]===undefined?0:seen[key]+1));
+    const ring=[[0,0],[0,-16],[0,16],[0,-32],[0,32],[0,-48]];
+    const off = ring[Math.min(k, ring.length-1)];
+    const mk = L.marker(c,{
+      icon:dayIcon(d.n,'',off[0],off[1]), title:`${d.n}일차 · ${d.md} · ${d.title}`, riseOnHover:true
+    }).addTo(layerDays);
+    mk.bindTooltip(`D${pad(d.n)} · ${d.md} ${d.dw} · ${d.title}`,{direction:'top',offset:[0,-10],className:'citytip',opacity:1});
+    mk.on('click', ()=>openDay(d.n,true));
+  });
+
+  lastBounds = L.latLngBounds(line);
+  map.flyToBounds(lastBounds, Object.assign({duration:.7}, fitOpts()));
+  updateCaption();
+}
+
+function focusDay(n){
+  currentDay = n;
+  if(overlay){ overlay=false; syncOverlayBtn(); }
+  const plan = PLANS[currentPlan], d = plan.days[n-1];
+  if(needSvg()){ renderSvgMap('day', currentPlan, n); updateCaption(); return; }
+  if(!map){ updateCaption(); return; }
+
+  layerSeg.clearLayers(); layerLabels.clearLayers();
+  if(layerRoute){ layerRoute.setStyle({opacity:.13}); }
+
+  if(d.route.length>1){
+    const seg = pts(d.route);
+    L.polyline(seg,{color:'#FFFFFF',weight:7,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerSeg);
+    L.polyline(seg,{color:NAVY,weight:3,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerSeg);
+  }
+
+  const labeled = new Set();
+  const placed = [];
+  const farEnough = (c)=>{
+    for (const q of placed){
+      if (Math.abs(q[0]-c[0]) < 0.05 && Math.abs(q[1]-c[1]) < 0.05){ return false; }
+    }
+    return true;
+  };
+  d.route.forEach((k,i)=>{
+    const p = PLACE[k];
+    const mk = L.marker(p.c,{icon:dayIcon(i+1,'on'), title:p.n, zIndexOffset:300}).addTo(layerSeg);
+    mk.bindTooltip(p.n,{direction:'top',offset:[0,-11],className:'citytip',opacity:1});
+    if(!labeled.has(k)){
+      labeled.add(k);
+      if(farEnough(p.c)){
+        placed.push(p.c);
+        L.marker(p.c,{icon:L.divIcon({className:'',html:'',iconSize:[0,0]}),interactive:false,opacity:1})
+          .addTo(layerLabels).bindTooltip(p.n,{permanent:true,direction:'top',offset:[0,-14],className:'mlbl'});
+      }
+    }
+  });
+
+  (d.spur||[]).forEach(s=>{
+    s.p.slice(1,-1).forEach(k=>{
+      if(d.route.includes(k) || labeled.has(k)){ return; }
+      labeled.add(k);
+      const p = PLACE[k];
+      L.polyline(pts(s.p),{color:NAVY,weight:1.4,opacity:.55,dashArray:'3 6',interactive:false}).addTo(layerSeg);
+      const mk = L.marker(p.c,{icon:L.divIcon({className:'',html:'<span class="dpin ghost">·</span>',iconSize:[14,14],iconAnchor:[7,7]}),opacity:.95}).addTo(layerLabels);
+      if(farEnough(p.c)){
+        placed.push(p.c);
+        mk.bindTooltip(p.n + ' · ' + s.l,{permanent:true,direction:'top',offset:[0,-12],className:'mlbl'});
+      } else {
+        mk.bindTooltip(p.n + ' · ' + s.l,{direction:'top',offset:[0,-8],className:'citytip',opacity:1});
+      }
+    });
+  });
+
+  const keys = d.route.concat((d.spur||[]).flatMap(s=>s.p));
+  const b = L.latLngBounds(keys.map(k=>PLACE[k].c));
+  lastBounds = b;
+  if(keys.length===1){ map.flyTo(PLACE[keys[0]].c, 10.5, {duration:.8}); }
+  else { map.flyToBounds(b, Object.assign({duration:.8}, fitOpts())); }
+  updateCaption();
+}
+
+function drawOverlay(){
+  overlay = true; currentDay = null;
+  if(needSvg()){ renderSvgMap('overlay', currentPlan, null); updateCaption(); return; }
+  if(!map){ updateCaption(); return; }
+  clearAll();
+  if(layerRoute){ layerRoute.setStyle({opacity:1}); }
+
+  const common = fullRoute(PLANS.A.days.slice(0,5));
+  const seps = {};
+  ['A','B','C'].forEach(id=>{ seps[id] = fullRoute(PLANS[id].days.slice(5)); });
+
+  L.polyline(common,{color:'#FFFFFF',weight:5.5,opacity:.9,lineCap:'round',interactive:false}).addTo(layerRoute);
+  L.polyline(common,{color:'#6B7280',weight:2.2,opacity:.9,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerRoute);
+
+  ['C','B','A'].forEach(id=>{
+    L.polyline(seps[id],{color:'#FFFFFF',weight:5.5,opacity:.85,lineCap:'round',interactive:false}).addTo(layerRoute);
+  });
+  L.polyline(seps['C'],{color:NAVY,weight:2.6,opacity:.95,dashArray:'1 5',lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerRoute);
+  L.polyline(seps['B'],{color:NAVY,weight:2.4,opacity:.9,dashArray:'11 6',lineCap:'butt',lineJoin:'round',interactive:false}).addTo(layerRoute);
+  L.polyline(seps['A'],{color:NAVY,weight:2.4,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(layerRoute);
+
+  const all = common.concat(seps['A'],seps['B'],seps['C']);
+  lastBounds = L.latLngBounds(all);
+  map.flyToBounds(lastBounds, Object.assign({duration:.8}, fitOpts()));
+  updateCaption();
+}
+
+function updateCaption(){
+  const k = document.getElementById('mcK');
+  const t = document.getElementById('mcT');
+  const s = document.getElementById('mcS');
+  const reset = document.getElementById('mcReset');
+  if(!k) return;
+  if(overlay){
+    k.textContent='Tutte le rotte';
+    t.textContent='전체 경로 겹쳐보기';
+    s.textContent='1/13 – 1/17 공통 · 1/18부터 갈린다';
+    reset.hidden = true;
+  } else if(currentDay){
+    const d = PLANS[currentPlan].days[currentDay-1];
+    k.textContent = `Giorno ${pad(currentDay)}`;
+    t.textContent = `${d.md} ${d.dw} · ${d.title}`;
+    s.textContent = d.move;
+    reset.hidden = false;
+  } else {
+    k.textContent = 'La Rotta';
+    t.textContent = PLANS[currentPlan].label;
+    s.textContent = '전체 경로 · 16박 17일';
+    reset.hidden = true;
+  }
+  updateLegend();
+}
+
+function updateLegend(){
+  const box = document.getElementById('mapLegend');
+  if(!box) return;
+  box.querySelectorAll('.lg').forEach(el=>{
+    const p = el.dataset.p;
+    if(overlay){ el.classList.add('show'); el.classList.toggle('is-on', p==='common'); }
+    else { el.classList.toggle('show', p===currentPlan); el.classList.add('is-on'); }
+  });
+}
+
+/* ============================================================
+   6. SVG FALLBACK (offline vector map, Web-Mercator)
+   ============================================================ */
+/* 이탈리아 해안선 (Natural Earth 1:50m, 단순화) */
+const LAND = [
+  [[45.926,7.021],[45.88,7.129],[45.912,7.328],[45.978,7.539],[45.922,7.788],[46.016,7.993],[46.161,8.125],[46.188,8.127],[46.256,8.082],[46.271,8.096],[46.341,8.232],[46.445,8.371],[46.446,8.423],[46.403,8.443],[46.283,8.438],[46.246,8.458],[46.111,8.642],[46.077,8.819],[46.061,8.827],[45.996,8.778],[45.919,8.885],[45.862,8.904],[45.83,8.954],[45.846,9.024],[45.876,9.047],[45.983,8.999],[46.015,9.003],[46.287,9.251],[46.475,9.26],[46.496,9.304],[46.482,9.428],[46.349,9.481],[46.306,9.529],[46.296,9.639],[46.368,9.884],[46.362,9.939],[46.238,10.041],[46.228,10.081],[46.254,10.145],[46.363,10.11],[46.483,10.038],[46.6,10.087],[46.621,10.195],[46.565,10.272],[46.55,10.431],[46.619,10.438],[46.665,10.398],[46.865,10.453],[46.846,10.689],[46.793,10.76],[46.775,10.829],[46.777,10.993],[46.936,11.134],[46.976,11.244],[46.997,11.527],[46.986,11.776],[47.082,12.169],[47.061,12.201],[46.985,12.131],[46.935,12.154],[46.703,12.388],[46.672,12.479],[46.573,13.169],[46.556,13.49],[46.52,13.7],[46.463,13.68],[46.318,13.399],[46.262,13.378],[46.212,13.421],[46.217,13.492],[46.177,13.633],[46.133,13.617],[46.04,13.486],[45.987,13.488],[45.98,13.601],[45.962,13.614],[45.834,13.57],[45.812,13.583],[45.761,13.722],[45.68,13.831],[45.615,13.875],[45.593,13.845],[45.588,13.72],[45.627,13.783],[45.771,13.628],[45.771,13.558],[45.71,13.465],[45.771,13.206],[45.638,13.03],[45.611,12.903],[45.544,12.761],[45.462,12.498],[45.468,12.432],[45.545,12.536],[45.546,12.492],[45.446,12.274],[45.242,12.226],[45.208,12.286],[45.04,12.393],[44.968,12.523],[44.845,12.464],[44.798,12.384],[44.833,12.319],[44.832,12.279],[44.722,12.248],[44.429,12.305],[44.224,12.396],[44.134,12.487],[43.995,12.691],[43.921,12.907],[43.686,13.295],[43.612,13.508],[43.571,13.564],[43.39,13.693],[43.18,13.805],[42.852,13.925],[42.69,14.01],[42.506,14.183],[42.244,14.541],[42.053,14.866],[41.934,15.169],[41.913,15.405],[41.94,15.964],[41.896,16.165],[41.814,16.189],[41.758,16.151],[41.621,15.914],[41.512,15.9],[41.435,16.013],[41.232,16.552],[41.062,17.103],[40.975,17.275],[40.841,17.474],[40.655,17.955],[40.565,18.036],[40.371,18.328],[40.221,18.461],[40.105,18.486],[39.904,18.393],[39.821,18.344],[39.852,18.219],[39.937,18.078],[40.28,17.865],[40.315,17.476],[40.34,17.396],[40.399,17.258],[40.486,17.215],[40.503,17.18],[40.514,17.031],[40.458,16.928],[40.137,16.67],[39.86,16.53],[39.748,16.522],[39.639,16.598],[39.578,16.824],[39.482,16.999],[39.381,17.115],[39.137,17.123],[38.998,17.175],[38.919,17.099],[38.94,16.951],[38.89,16.756],[38.8,16.617],[38.715,16.559],[38.494,16.574],[38.409,16.546],[38.25,16.282],[38.086,16.144],[37.942,16.057],[37.939,15.725],[38.034,15.646],[38.175,15.643],[38.262,15.7],[38.303,15.822],[38.483,15.905],[38.614,15.879],[38.672,15.927],[38.713,15.972],[38.759,16.197],[38.941,16.21],[39.024,16.107],[39.354,16.024],[39.627,15.854],[39.87,15.764],[39.99,15.693],[40.053,15.585],[40.052,15.391],[40.07,15.294],[40.239,14.951],[40.265,14.927],[40.31,14.929],[40.377,14.986],[40.469,14.948],[40.556,14.907],[40.63,14.84],[40.668,14.766],[40.626,14.557],[40.633,14.459],[40.599,14.34],[40.729,14.46],[40.813,14.309],[40.827,14.102],[40.794,14.076],[40.812,14.044],[40.87,14.048],[41.13,13.86],[41.236,13.733],[41.255,13.67],[41.232,13.555],[41.289,13.247],[41.244,13.089],[41.409,12.849],[41.47,12.631],[41.813,12.206],[41.941,12.075],[42.082,11.807],[42.288,11.637],[42.363,11.498],[42.423,11.296],[42.39,11.141],[42.417,11.103],[42.457,11.185],[42.535,11.168],[42.739,10.938],[42.804,10.803],[42.936,10.708],[42.968,10.515],[43.14,10.532],[43.204,10.521],[43.371,10.448],[43.513,10.32],[43.852,10.246],[43.947,10.188],[44.02,10.048],[44.101,9.731],[44.319,9.289],[44.323,9.196],[44.408,8.93],[44.422,8.766],[44.346,8.552],[44.136,8.292],[43.919,8.082],[43.877,8.005],[43.803,7.733],[43.767,7.493],[43.865,7.482],[44.034,7.652],[44.083,7.677],[44.165,7.637],[44.127,7.371],[44.138,7.319],[44.28,6.967],[44.336,6.9],[44.392,6.875],[44.428,6.894],[44.511,6.843],[44.677,6.96],[44.689,7.008],[44.717,7.031],[44.827,6.993],[44.859,6.94],[44.883,6.801],[44.921,6.738],[45.023,6.691],[45.068,6.635],[45.118,6.628],[45.144,6.692],[45.136,6.842],[45.216,6.981],[45.24,7.078],[45.349,7.117],[45.382,7.146],[45.401,7.153],[45.501,7.014],[45.67,6.881],[45.71,6.806],[45.741,6.791],[45.815,6.804],[45.868,6.941],[45.926,7.021]],
+  [[38.22,15.577],[38.063,15.476],[37.785,15.235],[37.459,15.1],[37.335,15.117],[37.244,15.23],[37.209,15.174],[37.097,15.289],[37.055,15.296],[37.013,15.294],[36.935,15.185],[36.839,15.116],[36.688,15.113],[36.724,14.89],[36.71,14.776],[36.799,14.502],[36.973,14.367],[37.046,14.259],[37.104,14.143],[37.101,13.905],[37.136,13.801],[37.254,13.587],[37.349,13.361],[37.479,13.17],[37.507,13.04],[37.571,12.924],[37.572,12.699],[37.594,12.64],[37.669,12.527],[37.82,12.435],[38.053,12.548],[38.108,12.664],[38.183,12.734],[38.064,12.851],[38.035,12.903],[38.084,13.049],[38.131,13.057],[38.19,13.16],[38.191,13.291],[38.181,13.352],[38.127,13.383],[38.103,13.491],[38.001,13.681],[37.981,13.789],[38.041,14.05],[38.017,14.288],[38.045,14.506],[38.085,14.637],[38.167,14.79],[38.153,15.119],[38.168,15.176],[38.211,15.224],[38.23,15.28],[38.217,15.341],[38.291,15.499],[38.296,15.568],[38.268,15.635],[38.22,15.577]],
+  [[40.882,9.632],[40.818,9.682],[40.5,9.805],[40.4,9.754],[40.268,9.643],[40.159,9.659],[40.092,9.701],[40.017,9.707],[39.354,9.617],[39.166,9.562],[39.14,9.486],[39.217,9.264],[39.197,9.149],[39.239,9.056],[39.043,9.023],[38.964,8.967],[38.913,8.881],[38.927,8.649],[38.964,8.595],[39.206,8.418],[39.482,8.399],[39.563,8.447],[39.722,8.451],[39.748,8.471],[39.722,8.511],[39.732,8.54],[39.839,8.548],[39.898,8.496],[39.917,8.408],[40.038,8.409],[40.078,8.455],[40.131,8.471],[40.293,8.471],[40.352,8.409],[40.501,8.353],[40.652,8.19],[40.771,8.181],[40.913,8.224],[40.858,8.31],[40.846,8.363],[40.834,8.469],[40.85,8.572],[40.95,8.821],[41.11,8.998],[41.143,9.107],[41.185,9.163],[41.242,9.182],[41.257,9.228],[41.202,9.283],[41.196,9.351],[41.15,9.455],[41.054,9.539],[41.017,9.615],[41.005,9.621],[40.992,9.59],[40.932,9.554],[40.882,9.632]],
+  [[42.858,10.395],[42.797,10.432],[42.771,10.41],[42.713,10.419],[42.761,10.336],[42.737,10.209],[42.742,10.131],[42.785,10.11],[42.81,10.127],[42.822,10.359],[42.858,10.395]]
+];
+
+function merc(lat,lon){
+  return [ lon, Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360)) * 180/Math.PI ];
+}
+
+let PROJ = null;   /* (lat,lon) -> [x,y] for the current svg frame */
+
+function makeProj(targets, W, H, pad){
+  const mp = targets.map(c=>merc(c[0],c[1]));
+  let minx=Infinity,maxx=-Infinity,miny=Infinity,maxy=-Infinity;
+  mp.forEach(([x,y])=>{
+    minx=Math.min(minx,x); maxx=Math.max(maxx,x);
+    miny=Math.min(miny,y); maxy=Math.max(maxy,y);
+  });
+  const mx = (maxx-minx)*0.08 || 0.4, my = (maxy-miny)*0.08 || 0.4;
+  minx-=mx; maxx+=mx; miny-=my; maxy+=my;
+  const s = Math.min((W-pad*2)/(maxx-minx), (H-pad*2)/(maxy-miny));
+  const ox = (W-(maxx-minx)*s)/2, oy = (H-(maxy-miny)*s)/2;
+  return (lat,lon)=>{
+    const [x,y] = merc(lat,lon);
+    return [ Number((ox+(x-minx)*s).toFixed(1)), Number((oy+(maxy-y)*s).toFixed(1)) ];
+  };
+}
+
+function projXY(c){ return PROJ(c[0], c[1]); }
+function polyStr(a){ return a.map(c=>projXY(c).join(',')).join(' '); }
+
+function svgTargets(mode, planId, dayNum){
+  if(mode==='overlay'){
+    let out = fullRoute(PLANS.A.days.slice(0,5));
+    ['A','B','C'].forEach(id=>{ out = out.concat(fullRoute(PLANS[id].days.slice(5))); });
+    return out;
+  }
+  const p = PLANS[planId];
+  if(dayNum){ return p.days[dayNum-1].route.map(k=>PLACE[k].c); }
+  return fullRoute(p.days);
+}
+
+function renderSvgMap(mode, planId, dayNum){
+  svgMode = true;
+  const box = document.getElementById('map');
+  if(!box) return;
+  const W = Math.max(260, Math.round(box.clientWidth || 520));
+  const H = Math.max(220, Math.round(box.clientHeight || 660));
+  PROJ = makeProj(svgTargets(mode, planId, dayNum), W, H, 26);
+
+  let paths='', pins='';
+  if(mode==='overlay'){
+    const common = fullRoute(PLANS.A.days.slice(0,5)).map(c=>projXY(c).join(',')).join(' ');
+    paths += `<polyline points="${common}" fill="none" stroke="#6B7280" stroke-width="2.4" opacity=".9" stroke-linejoin="round"/>`;
+    paths += `<polyline points="${fullRoute(PLANS.C.days.slice(4)).map(c=>projXY(c).join(',')).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="2.6" stroke-dasharray="1 5" opacity=".95" stroke-linejoin="round"/>`;
+    paths += `<polyline points="${fullRoute(PLANS.B.days.slice(4)).map(c=>projXY(c).join(',')).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="2.4" stroke-dasharray="11 6" opacity=".9" stroke-linejoin="round"/>`;
+    paths += `<polyline points="${fullRoute(PLANS.A.days.slice(4)).map(c=>projXY(c).join(',')).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  } else {
+    const p = PLANS[planId];
+    const line = fullRoute(p.days).map(c=>projXY(c).join(',')).join(' ');
+    paths += `<polyline points="${line}" fill="none" stroke="#FFFFFF" stroke-width="${dayNum?4.5:5}" opacity="${dayNum?.3:1}" stroke-linejoin="round"/>`;
+    paths += `<polyline points="${line}" fill="none" stroke="${NAVY}" stroke-width="${dayNum?2:'2.6'}" opacity="${dayNum?.14:.95}" stroke-linejoin="round"/>`;
+    if(dayNum){
+      const d = p.days[dayNum-1];
+      if(d.route.length>1){
+        paths += `<polyline points="${d.route.map(k=>projXY(PLACE[k].c).join(',')).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="3.2" stroke-linejoin="round"/>`;
+      }
+      d.route.forEach((k,idx)=>{
+        const [x,y]=projXY(PLACE[k].c);
+        pins += `<g><rect x="${x-11}" y="${y-11}" width="22" height="22" fill="${NAVY}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">${idx+1}</text>
+          <text x="${x+17}" y="${y+4.5}" font-family="Pretendard,Inter,sans-serif" font-size="13" font-weight="600" fill="#111827" paint-order="stroke" stroke="#fff" stroke-width="3.5">${PLACE[k].n}</text></g>`;
+      });
+    } else {
+      const seen={};
+      p.days.forEach(d=>{
+        const k = d.route[0];
+        const cnt = (seen[k]=(seen[k]||0)+1);
+        const [bx,by]=projXY(PLACE[k].c);
+        const y = by + (cnt-1)*22;
+        pins += `<g style="cursor:pointer" onclick="openDay(${d.n},true)"><rect x="${bx-10}" y="${y-10}" width="20" height="20" fill="#111827"/><text x="${bx}" y="${y+4}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#fff">${d.n}</text></g>`;
+      });
+    }
+  }
+  box.innerHTML = `<svg class="svgmap" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-label="이탈리아 여행 벡터 지도">
+    ${LAND.map(r=>`<polygon points="${polyStr(r)}" fill="#FFFFFF" stroke="#AEB6C2" stroke-width="1.1"/>`).join('')}
+    ${paths}${pins}
+  </svg>`;
+}
+
+/* ============================================================
+   7. UI WIRING
+   ============================================================ */
+function setPlan(id){
+  overlay = false; syncOverlayBtn();
+  currentPlan = id;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', String(t.dataset.plan===id)));
+  document.querySelectorAll('.tl').forEach(p=>p.classList.toggle('on', p.dataset.plan===id));
+  document.querySelectorAll('#cmpTable th[data-plan]').forEach(th=>th.classList.toggle('on', th.dataset.plan===id));
+  document.querySelectorAll('#cmpTable td[data-plan]').forEach(td=>td.classList.toggle('on', td.dataset.plan===id));
+  document.querySelectorAll('#cmpTable td[data-plan]').forEach(td=>td.classList.toggle('dim', td.dataset.plan!==id));
+  document.querySelectorAll('.day.is-open').forEach(el=>closeDay(el));
+  const first = document.querySelector(`#tl-${id} .day[data-day="1"]`);
+  if(first){ openDayEl(first); }
+  drawPlan(id);
+  syncExpandLabel();
+}
+
+function syncOverlayBtn(){
+  const b = document.getElementById('ovBtn');
+  if(b){ b.setAttribute('aria-pressed', String(overlay)); }
+}
+
+function openDayEl(el){
+  el.classList.add('is-open');
+  const b = el.querySelector('.day-h');
+  if(b){ b.setAttribute('aria-expanded','true'); }
+  const ic = el.querySelector('.d-ic');
+  if(ic){ ic.textContent='−'; }
+}
+function closeDay(el){
+  el.classList.remove('is-open');
+  const b = el.querySelector('.day-h');
+  if(b){ b.setAttribute('aria-expanded','false'); }
+  const ic = el.querySelector('.d-ic');
+  if(ic){ ic.textContent='+'; }
+}
+
+function openDay(n, fromMap){
+  const el = document.querySelector(`#tl-${currentPlan} .day[data-day="${n}"]`);
+  if(!el){ return; }
+  document.querySelectorAll(`#tl-${currentPlan} .day.is-open`).forEach(x=>{ if(x!==el){ closeDay(x); } });
+  openDayEl(el);
+  focusDay(n);
+  if(fromMap){
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function isOpen(el){ return el.classList.contains('is-open'); }
+
+function syncExpandLabel(){
+  const btn = document.getElementById('expandAll');
+  if(!btn) return;
+  const days = document.querySelectorAll(`#tl-${currentPlan} .day`);
+  const allOpen = days.length && Array.from(days).every(d=>isOpen(d));
+  btn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+}
+
+function bindUI(){
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>setPlan(t.dataset.plan));
+  });
+
+  document.getElementById('ovBtn').addEventListener('click', ()=>{
+    overlay = !overlay;
+    syncOverlayBtn();
+    if(overlay){ drawOverlay(); }
+    else { drawPlan(currentPlan); }
+  });
+
+  document.getElementById('mcReset').addEventListener('click', ()=>{
+    overlay = false; syncOverlayBtn();
+    drawPlan(currentPlan);
+    document.querySelectorAll(`#tl-${currentPlan} .day.is-open`).forEach(closeDay);
+    syncExpandLabel();
+  });
+
+  document.getElementById('timelines').addEventListener('click', (e)=>{
+    const head = e.target.closest('.day-h');
+    if(!head){ return; }
+    const el = head.closest('.day');
+    const n = Number(el.dataset.day);
+    if(isOpen(el)){
+      closeDay(el);
+      syncExpandLabel();
+    } else {
+      document.querySelectorAll(`.day.is-open`).forEach(x=>{ if(x!==el){ closeDay(x); } });
+      openDayEl(el);
+      focusDay(n);
+      syncExpandLabel();
+    }
+  });
+
+  document.getElementById('expandAll').addEventListener('click', ()=>{
+    const days = Array.from(document.querySelectorAll(`#tl-${currentPlan} .day`));
+    const allOpen = days.length && days.every(d=>isOpen(d));
+    if(allOpen){ days.forEach(closeDay); syncExpandLabel(); }
+    else { days.forEach(openDayEl); syncExpandLabel(); }
+  });
+
+  window.addEventListener('resize', ()=>{
+    if(map){ map.invalidateSize(); }
+  });
+}
+
+/* ============================================================
+   8. BOOT
+   ============================================================ */
+renderTimelines();
+renderDossier();
+bindUI();
+
+setPlan('A');
+
+window.addEventListener('load', ()=>{
+  if(typeof L === 'undefined'){
+    svgMode = true;
+    renderSvgMap('plan','A',null);
+    updateCaption();
+    return;
+  }
+  try{ initMap(); }
+  catch(err){
+    console.error(err);
+    fallbackToSvg();
+  }
+});
+
+window.addEventListener('beforeprint', ()=>{
+  document.querySelectorAll('.day').forEach(openDayEl);
+});
+</script>
+</body>
+</html>
