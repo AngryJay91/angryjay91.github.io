@@ -249,7 +249,17 @@ a:hover{text-decoration:underline}
   border:1px solid rgba(0,0,0,.05);
 }
 .leaflet-popup-content{margin:0;width:318px!important;line-height:1.5}
-.leaflet-popup-scrolled{border:0}
+.leaflet-popup-scrolled{
+  border:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  background:
+    linear-gradient(#fff 30%,rgba(255,255,255,0)) center top,
+    linear-gradient(rgba(255,255,255,0),#fff 70%) center bottom,
+    radial-gradient(farthest-side at 50% 0,rgba(0,0,0,.14),transparent) center top,
+    radial-gradient(farthest-side at 50% 100%,rgba(0,0,0,.14),transparent) center bottom;
+  background-repeat:no-repeat;
+  background-size:100% 26px,100% 26px,100% 10px,100% 10px;
+  background-attachment:local,local,scroll,scroll;
+}
 .leaflet-popup-close-button{
   color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55);font-size:22px!important;
   width:34px!important;height:34px!important;top:4px!important;right:4px!important;z-index:5;
@@ -426,7 +436,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   .map-col{order:-1;position:static;margin:0 0 16px;background:#fff;align-self:stretch;scroll-margin-top:calc(var(--nav-h) + 8px)}
   .map-shell{border-radius:18px;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
   #map{height:38vh;min-height:230px;transition:height .28s var(--ease)}
-  .map-col.map-open #map{height:clamp(300px,56vh,500px)}
+  .map-col.map-open #map{height:clamp(340px,64vh,560px)}
   .leaflet-control-zoom{display:none!important}
   .mapbar{padding:2px 2px 7px}
   .mapbar b{font-size:13px}
@@ -864,19 +874,20 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       if (!mapCol.classList.contains('map-open')){
         mapCol.classList.add('map-open');
         map.invalidateSize({animate:false});
+        setTimeout(()=>map.invalidateSize({animate:false}), 340);
       }
       scrollToEl(mapCol, Math.round(navH() + 8));
     }
     setActive(key);
     closePop();
     const z = ZOOM[p.k] || 12;
-    map.flyTo(p.c, Math.max(map.getZoom(), z), {duration: REDUCE?0:0.85});
+    const dur = REDUCE ? 0 : 850;
+    map.flyTo(p.c, Math.max(map.getZoom(), z), {duration: dur/1000});
     const m = markers[key];
     if (m){
       let opened = false;
       const open = ()=>{ if (opened) return; opened = true; m.openPopup(); popupGrace = Date.now() + 750; };
-      map.once('moveend', ()=>setTimeout(open, 60));
-      setTimeout(open, REDUCE ? 80 : 1200);
+      setTimeout(open, dur + 120);
     }
   }
 
@@ -1023,7 +1034,22 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   });
 
   /* ── popup ↔ mobile map ────────────────────────── */
-  map.on('popupopen', ()=>{ popupGrace = Date.now() + 750; });
+  map.on('popupopen', e=>{ popupGrace = Date.now() + 750;
+    const pop = e.popup;
+    if (!pop) return;
+    setTimeout(()=>{
+      if (!pop._map) return;                       // 그새 닫혔으면 건너뜀
+      const node = pop._contentNode; if (!node) return;
+      const avail = Math.max(180, map.getContainer().clientHeight - 150);
+      pop.options.maxHeight = avail;
+      if (node.scrollHeight > avail){
+        node.style.height = avail + 'px';
+        node.style.overflowY = 'auto';
+        node.classList.add('leaflet-popup-scrolled');
+        if (pop._adjustPan) requestAnimationFrame(()=>{ try { pop._adjustPan(); } catch(err){} });
+      }
+    }, narrow() ? 340 : 0);
+  });
   map.on('popupclose', ()=>{
     if (!narrow() || !mapCol.classList.contains('map-open')) return;
     if (mapCol.getBoundingClientRect().bottom < 120) return;   // 지도가 화면 위로 벗어났으면 높이를 줄이지 않는다
