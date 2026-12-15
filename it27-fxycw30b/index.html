@@ -240,6 +240,8 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 2px 8px rgba(90,80,64,.1)
 }
 .pin.r-alt{opacity:1;transition:opacity .5s}
+.leaflet-container.zoom-far .pin{opacity:0;transition:opacity .45s var(--ease)}
+.leaflet-container.zoom-far .pin.on{opacity:1}
 .altlayer.faded .pin{opacity:0}
 
 /* ───────────── story ───────────── */
@@ -686,7 +688,7 @@ a{color:inherit;text-decoration:none}
 const PLACES = {
   icn:{n:'인천 ICN', c:[37.4602,126.4407], lp:'b', r:'air'},
   ist:{n:'이스탄불 IST', c:[41.2753,28.7519], lp:'t', r:'air'},
-  fco:{n:'로마 FCO', c:[41.8003,12.2389], lp:'l', r:'air'},
+  fco:{n:'로마 FCO', c:[41.8003,12.2389], lp:'b', r:'air'},
 
   orvieto:{n:'오르비에토', c:[42.7186,12.1107], lp:'r'},
   radicofani:{n:'라디코파니', c:[42.8953,11.7692], lp:'r', r:'stay'},
@@ -1567,6 +1569,14 @@ toggle.addEventListener('click', () => setExpanded(!side.classList.contains('exp
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && side.classList.contains('expanded')) setExpanded(false);
 });
+
+/* 멀리 볼 때는 비활성 핀을 숨긴다 */
+function farPins(){
+  const el = map.getContainer();
+  el.classList.toggle('zoom-far', map.getZoom() < 5.2);
+}
+map.on('zoomend', farPins);
+farPins();
 
 let rz;
 window.addEventListener('resize', () => {
