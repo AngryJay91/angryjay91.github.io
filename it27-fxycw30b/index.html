@@ -86,7 +86,7 @@ a:hover{text-decoration:underline}
 }
 .story-col{grid-column:1;min-width:0}
 .rail{
-  grid-column:1;position:sticky;top:var(--nav-h);z-index:20;
+  position:sticky;top:var(--nav-h);z-index:20;
   display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;
   padding:10px 0 9px;background:#fff;box-shadow:0 10px 14px -12px rgba(0,0,0,.18);
   scrollbar-width:none;-ms-overflow-style:none;
@@ -458,8 +458,6 @@ a:hover{text-decoration:underline}
   </div>
 
   <section class="planner wrap" id="plan">
-    <div class="rail" id="rail" role="tablist" aria-label="구간 이동"></div>
-
     <aside class="map-col">
       <div class="mapbar" id="hud">
         <span class="k" id="hudNum">전체</span>
@@ -476,6 +474,7 @@ a:hover{text-decoration:underline}
     </aside>
 
     <div class="story-col">
+      <div class="rail" id="rail" role="tablist" aria-label="구간 이동"></div>
       <div id="story"></div>
     </div>
   </section>
