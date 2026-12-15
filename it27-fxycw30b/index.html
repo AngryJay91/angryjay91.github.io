@@ -397,10 +397,10 @@ a:hover{text-decoration:underline}
 }
 .zoom-stage{background:#0B0B0D;display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto;overflow:hidden}
 .zoom-stage img{
-  display:block;width:auto;height:auto;max-width:100%;max-height:min(100%,68dvh);
+  display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;
   object-fit:contain;object-position:center;margin:0 auto;
 }
-.zoom-cap{flex:0 0 auto;padding:15px 20px 18px;overflow:auto;max-height:32dvh}
+.zoom-cap{flex:0 0 auto;padding:15px 20px 18px;overflow:auto;max-height:24dvh}
 .zoom-cap .nm{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .zoom-cap .rg{display:block;font-size:11.5px;color:var(--blue-ink);font-weight:600;margin-top:4px;letter-spacing:.01em}
 .zoom-cap .rg[hidden]{display:none}
@@ -417,8 +417,8 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
 @media (max-width:640px){
   .zoom{padding:12px}
   .zoom-card{max-width:100%;border-radius:20px}
-  .zoom-stage img{max-height:min(100%,64dvh)}
-  .zoom-cap{padding:13px 16px 16px;max-height:30dvh}
+  .zoom-stage img{max-height:64dvh}
+  .zoom-cap{padding:13px 16px 16px;max-height:22dvh}
   .zoom-cap .nm{font-size:16.5px}
   .zoom-cap p{font-size:13px}
 }
