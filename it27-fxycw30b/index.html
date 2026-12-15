@@ -592,7 +592,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       </button>`;
     }).join('');
     const note = s.altNote || '';
-    return `<div class="spots-wrap">
+    return `<div class="spots-wrap" id="spots-${s.id}">
       <div class="block-head"><h4>경유지 · 대체 후보 · 먹거리</h4><span>${note}</span></div>
       <div class="spots">${cards}</div>
     </div>`;

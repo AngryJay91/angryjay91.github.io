@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>이탈리아 2027 · 검증용 모바일 프리뷰</title>
+<style>
+body{margin:0;background:#e9eaee;font:12px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif}
+.row{display:flex;gap:20px;padding:16px;align-items:flex-start;flex-wrap:wrap}
+figure{margin:0}
+figcaption{padding:5px 2px;color:#333;font-weight:600}
+iframe{border:1px solid #b9bcc4;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure>
+    <figcaption>M1 · 390 폭 첫 화면</figcaption>
+    <iframe id="m1" width="390" height="844" src="https://angryjay91.github.io/it27-fxycw30b/"></iframe>
+  </figure>
+  <figure>
+    <figcaption>M2 · 390 폭 01구간 통합 카드</figcaption>
+    <iframe id="m2" width="390" height="844" src="https://angryjay91.github.io/it27-fxycw30b/#spots-1"></iframe>
+  </figure>
+  <figure>
+    <figcaption>M3 · 390 폭 지도 팝업</figcaption>
+    <iframe id="m3" width="390" height="844" src="https://angryjay91.github.io/it27-fxycw30b/#s1"></iframe>
+  </figure>
+  <figure>
+    <figcaption>M4 · 390 폭 05구간(풀리아) 통합 카드</figcaption>
+    <iframe id="m4" width="390" height="844" src="https://angryjay91.github.io/it27-fxycw30b/#spots-5"></iframe>
+  </figure>
+</div>
+<div class="row">
+  <figure>
+    <figcaption>M5 · 390 폭 항공·렌터카 섹션</figcaption>
+    <iframe id="m5" width="390" height="844" src="https://angryjay91.github.io/it27-fxycw30b/#practical"></iframe>
+  </figure>
+</div>
+<script>
+setTimeout(()=>{
+  try{
+    const w=document.getElementById('m3').contentWindow;
+    const el=w.document.querySelector('[data-place="orvieto"]');
+    if(el) el.click();
+  }catch(e){ document.title='ERR '+e.message; }
+}, 2500);
+</script>
+</body>
+</html>
