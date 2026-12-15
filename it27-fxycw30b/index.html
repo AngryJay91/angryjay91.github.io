@@ -678,8 +678,11 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
   /* ── map ───────────────────────────────────────── */
   const map = L.map('map', {center:[42.5,12.6], zoom:5, zoomSnap:.5, zoomControl:false, scrollWheelZoom:true});
   L.control.zoom({position:'bottomright'}).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains:'abcd', maxZoom:19, attribution:'&copy; OpenStreetMap &copy; CARTO'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom:16, maxNativeZoom:16, attribution:'&copy; OpenStreetMap &copy; Esri'
+  }).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom:16, maxNativeZoom:16, pane:'overlayPane', opacity:.9, attribution:'&copy; Esri'
   }).addTo(map);
 
   const markers = {}, used = new Set();
