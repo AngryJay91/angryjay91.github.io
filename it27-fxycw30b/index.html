@@ -1277,6 +1277,7 @@ $('#memos').innerHTML = MEMOS.map(m => `<div class="memo"><div class="mk">${m.k}
    5. MAP
    ═══════════════════════════════════════════════════════════ */
 const map = L.map('map', {
+  center: [42.6, 12.9], zoom: 5,
   zoomControl: false, zoomSnap: .25, wheelPxPerZoomLevel: 100,
   scrollWheelZoom: true, attributionControl: true
 });
@@ -1567,7 +1568,9 @@ window.addEventListener('resize', () => {
 
 /* boot */
 map.invalidateSize({ animate: false });
-fitAll();
+if (ALL.isValid()) map.fitBounds(ALL, {
+  paddingTopLeft: [44, 44], paddingBottomRight: [44, 76], maxZoom: 6.5, animate: false
+});
 setHud(-1);
 onScroll();
 </script>
