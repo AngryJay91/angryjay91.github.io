@@ -66,6 +66,8 @@ a:hover{text-decoration:underline}
   transition:background .18s var(--ease),color .18s var(--ease);
 }
 .nav-links a:hover{background:var(--surface);color:var(--ink);text-decoration:none}
+.nav-links a[aria-current="true"]{background:var(--ink);color:#fff}
+.nav-links a .lg{display:inline}
 .nav-btn{
   font-size:13px;padding:6px 13px;border-radius:980px;border:1px solid var(--line);
   background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .18s var(--ease);
@@ -633,7 +635,29 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   #story{order:0;min-width:0}
   .stage:first-of-type{padding-top:6px}
   .cards-2{grid-template-columns:1fr}
-  .nav-links{display:none}
+  /* ── 모바일 2행 헤더: 1행 브랜드·오늘·전체 지도 / 2행 섹션 칩 바 ── */
+  :root{--nav-h:88px}
+  .nav{height:auto}
+  .nav-in{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:52px 36px;
+    align-items:center;column-gap:8px;row-gap:0;height:auto;
+  }
+  .brand{grid-column:1;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #navToday{grid-column:3;grid-row:1;justify-self:end}
+  #fitAll{grid-column:4;grid-row:1;justify-self:end}
+  .nav-links{
+    grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;gap:4px;margin:0;min-width:0;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    flex:0 0 auto;font-size:12.5px;line-height:1;padding:9px 13px;border-radius:980px;
+    background:var(--surface);color:var(--ink-2);white-space:nowrap;
+    transition:background .18s var(--ease),color .18s var(--ease);
+  }
+  .nav-links a:hover{background:#ECECEF;color:var(--ink)}
+  .nav-links a[aria-current="true"]{background:var(--ink);color:#fff}
+  .nav-links a .lg{display:none}
   .toast{top:calc(var(--nav-h) + 10px);bottom:auto;max-width:86vw;transform:translate(-50%,-8px)}
   .toast.show{transform:translate(-50%,0)}
 }
@@ -644,7 +668,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   .pagehead p{font-size:12px}
   .brand{font-size:13px}
   .brand span{display:none}
-  .nav-in{gap:10px}
+  .nav-in{column-gap:10px;row-gap:0}
   .passes{grid-template-columns:1fr;gap:10px}
   .plans{grid-template-columns:1fr}
   .day-top{padding:14px 16px 10px}
@@ -682,7 +706,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
     <div class="brand">이탈리아 2027 <span>· 1.13–1.29</span></div>
     <nav class="nav-links">
       <a href="#plan">일정</a>
-      <a href="#practical">항공·렌터카</a>
+      <a href="#practical">항공<span class="lg">·렌터카</span></a>
       <a href="#lodging">숙소</a>
       <a href="#food">먹거리</a>
       <a href="#total">총람</a>
@@ -1084,6 +1108,16 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     window.scrollTo({top: Math.max(0, Math.round(top)), behavior: REDUCE ? 'auto' : 'smooth'});
   }
   const offsetFor = el => el.classList.contains('stage') ? stageOffset() : secOffset();
+  /* 섹션(#practical·#lodging·#food·#total)은 안쪽 .sec-head 를 기준으로 앉힌다:
+     섹션 상단 여백(64px)이 고정 헤더를 덮게 되어 제목이 헤더 바로 아래에 온다 */
+  function jump(el, offset){
+    if (!el) return;
+    if (!el.classList.contains('stage')){
+      const head = el.querySelector && el.querySelector('.sec-head');
+      if (head){ scrollToEl(head, secOffset()); return; }
+    }
+    scrollToEl(el, offset == null ? offsetFor(el) : offset);
+  }
 
   /* ── map ───────────────────────────────────────── */
   const map = L.map('map', {center:[42.5,12.6], zoom:5, zoomSnap:.5, zoomControl:false, scrollWheelZoom:true});
@@ -1518,7 +1552,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     const dd = e.target.closest && e.target.closest('[data-dead]');
     if (dd){
       const el = document.getElementById(dd.dataset.dead);
-      if (el){ lockMap(1200); scrollToEl(el, offsetFor(el)); }
+      if (el){ lockMap(1200); jump(el); }
       return;
     }
     const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -1526,7 +1560,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       const href = a.getAttribute('href');
       if (href && href.length > 1){
         const el = document.querySelector(href);
-        if (el){ e.preventDefault(); lockMap(1200); scrollToEl(el, offsetFor(el)); return; }
+        if (el){ e.preventDefault(); lockMap(1200); jump(el); return; }
       }
     }
     const go = e.target.closest && e.target.closest('[data-go]');
@@ -1583,6 +1617,23 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     setStage(st, !firstPaint);
     firstPaint = false;
   }
+  /* ── 섹션 탭(헤더 내비) 스크롤 스파이 ───────────── */
+  const secTabs = $$('.nav-links a').map(a=>({a, el: document.querySelector(a.getAttribute('href'))})).filter(t=>t.el);
+  let secTabCur = null;
+  function syncSecTabs(){
+    if (!secTabs.length) return;
+    const base = Math.round(navH() + 20);
+    let cur = -1;
+    for (let i=0;i<secTabs.length;i++){
+      if (secTabs[i].el.getBoundingClientRect().top - base <= 0) cur = i; else break;
+    }
+    const doc = document.documentElement;
+    if (scrollY + innerHeight >= doc.scrollHeight - 4) cur = secTabs.length - 1;
+    if (cur === secTabCur) return;
+    secTabCur = cur;
+    secTabs.forEach((t,i)=>{ if (i===cur) t.a.setAttribute('aria-current','true'); else t.a.removeAttribute('aria-current'); });
+  }
+
   let ticking = false;
   const bar = $('#progress');
   addEventListener('scroll', ()=>{
@@ -1590,7 +1641,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     requestAnimationFrame(()=>{
       const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
       bar.style.width = (max>0? Math.min(1, h.scrollTop/max)*100:0)+'%';
-      detect(); ticking=false;
+      detect(); syncSecTabs(); ticking=false;
     });
   }, {passive:true});
 
@@ -1605,7 +1656,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   addEventListener('keydown', e=>{
     if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)) userScroll(e);
   });
-  addEventListener('scrollend', ()=>{ if (Date.now() < mapLock) mapLock = 0; detect(); }, {passive:true});
+  addEventListener('scrollend', ()=>{ if (Date.now() < mapLock) mapLock = 0; detect(); syncSecTabs(); }, {passive:true});
 
   /* reveal */
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.1, rootMargin:'0px 0px -6% 0px'});
@@ -1622,11 +1673,12 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   addEventListener('load', ()=>{ syncMetrics(); initialView(); });
   hudStage(-1);
   setTimeout(detect, 200);
+  setTimeout(syncSecTabs, 220);
   if (location.hash && location.hash.length > 1){
     const el = document.querySelector(location.hash);
-    if (el) setTimeout(()=>scrollToEl(el, offsetFor(el)), 260);
+    if (el) setTimeout(()=>jump(el), 260);
   }
-  addEventListener('resize', ()=>{ if (!narrow() && pipMode !== 'top') setPip('top'); syncMetrics(); map.invalidateSize({animate:false}); });
+  addEventListener('resize', ()=>{ if (!narrow() && pipMode !== 'top') setPip('top'); syncMetrics(); syncSecTabs(); map.invalidateSize({animate:false}); });
   map.on('zoomend', ()=>document.getElementById('map').classList.toggle('map-zoom-far', map.getZoom()<5));
 })();
 
