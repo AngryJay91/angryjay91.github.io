@@ -388,6 +388,7 @@ a:hover{text-decoration:underline}
   .map-shell{border-radius:18px;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
   #map{height:38vh;min-height:230px;transition:height .28s var(--ease)}
   .map-col.map-open #map{height:clamp(300px,56vh,500px)}
+  .leaflet-control-zoom{display:none!important}
   .mapbar{padding:2px 2px 7px}
   .mapbar b{font-size:13px}
   .mapbar .sub{display:none}
@@ -729,7 +730,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     if (!used.has(k)) return;
     const p = PLACES[k];
     const m = L.marker(p.c, {icon:icon(k), keyboard:false, riseOnHover:true, zIndexOffset: p.k==='stay'?200:0});
-    m.bindPopup(popupHTML(k), {className:'rich', maxWidth:330, minWidth:300, maxHeight:420, offset:[0,-2],
+    m.bindPopup(popupHTML(k), {className:'rich', maxWidth:330, minWidth:300, maxHeight: innerWidth <= 980 ? 440 : 430, offset:[0,-2],
       autoPanPaddingTopLeft:L.point(20,74), autoPanPaddingBottomRight:L.point(20,52), keepInView:true});
     m.on('click', ()=>{
       setActive(k);
