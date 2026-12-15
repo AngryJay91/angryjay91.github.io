@@ -384,7 +384,7 @@ a:hover{text-decoration:underline}
     -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
     mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);
   }
-  .map-col{order:-1;position:sticky;top:var(--nav-h);z-index:60;margin:0 0 12px;background:#fff;align-self:stretch}
+  .map-col{order:-1;position:static;margin:0 0 16px;background:#fff;align-self:stretch;scroll-margin-top:calc(var(--nav-h) + 8px)}
   .map-shell{border-radius:18px;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
   #map{height:38vh;min-height:230px;transition:height .28s var(--ease)}
   .map-col.map-open #map{height:clamp(300px,56vh,500px)}
@@ -786,9 +786,12 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   function focus(key, opts={}){
     const p = PLACES[key]; if (!p) return;
     lock = Date.now() + 5000;
-    if (narrow() && !mapCol.classList.contains('map-open')){
-      mapCol.classList.add('map-open');
-      map.invalidateSize({animate:false});
+    if (narrow()){
+      if (!mapCol.classList.contains('map-open')){
+        mapCol.classList.add('map-open');
+        map.invalidateSize({animate:false});
+      }
+      mapCol.scrollIntoView({behavior: REDUCE?'auto':'smooth', block:'start'});
     }
     setActive(key);
     const z = ZOOM[p.k] || 12;
