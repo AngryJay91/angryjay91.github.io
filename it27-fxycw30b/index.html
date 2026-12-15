@@ -853,6 +853,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   });
 
   /* scroll spy */
+  let firstPaint = true;
   function detect(){
     if (Date.now() < lock) return;
     const mid = innerHeight*0.42;
@@ -861,7 +862,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       const r = sections[i].getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid){ best = i; break; }
     }
-    if (best >= 0) setStage(best, true);
+    if (best >= 0){ setStage(best, !firstPaint); firstPaint = false; }
   }
   let ticking=false;
   const bar = $('#progress');
@@ -879,8 +880,13 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   $$('.reveal').forEach(el=>io.observe(el));
 
   /* boot */
-  map.invalidateSize();
-  if (ALL.isValid()) map.fitBounds(ALL, {padding:[30,30], maxZoom:6.2, animate:false});
+  function initialView(){
+    map.invalidateSize({animate:false});
+    if (ALL.isValid()) map.fitBounds(ALL, {padding:[30,30], maxZoom:6.2, animate:false});
+  }
+  initialView();
+  requestAnimationFrame(()=>requestAnimationFrame(initialView));
+  addEventListener('load', initialView);
   hudStage(-1);
   setTimeout(detect, 200);
   addEventListener('resize', ()=>map.invalidateSize({animate:false}));
