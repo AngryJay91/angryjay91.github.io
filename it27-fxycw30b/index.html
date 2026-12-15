@@ -459,6 +459,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   }
   .map-col.pip #map{height:132px;min-height:0}
   .map-col.pip .legend{display:none}
+  .map-col.pip .plabel{display:none}   /* 미니맵 156px에는 핀 라벨을 띄우지 않는다 */
   .map-col.full .map-shell{
     position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;z-index:1400;border:0;
   }
@@ -1039,7 +1040,6 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     const idx = activeIndex();
     const st = idx < sections.length ? idx : -1;
     if (st !== current) setStage(st, false);
-    if (st < 0) $$('.pin.on').forEach(el=>el.classList.remove('on'));
     refitCurrent();
   }
   function setPip(mode){
@@ -1058,6 +1058,8 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       mapCol.classList.remove('pip','full','min','map-open');
       mapCol.style.height = '';
     }
+    /* 축소/PIP 복귀 시 선택(핀 링·라벨, 본문 하이라이트)을 남기지 않는다 */
+    if (mode === 'pip' || mode === 'min') $$('.pin.on,.leg.on,.spot.on').forEach(el=>el.classList.remove('on'));
     pipMode = mode;
     syncMetrics();
     map.invalidateSize({animate:false});
