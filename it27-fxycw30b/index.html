@@ -439,8 +439,52 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   }
   .map-col{order:-1;position:static;margin:0 0 16px;background:#fff;align-self:stretch;scroll-margin-top:calc(var(--nav-h) + 8px)}
   .map-shell{border-radius:18px;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
-  #map{height:38vh;min-height:230px;transition:height .28s var(--ease)}
-  .map-col.map-open #map{height:clamp(340px,64vh,560px)}
+  #map{height:clamp(220px,34vh,300px);min-height:200px;transition:height .28s var(--ease)}
+  .map-col.map-open #map{height:clamp(300px,52vh,460px)}
+  /* ── PIP 미니맵 (유튜브 PIP 결) ── */
+  .pip-ui{display:none}
+  .map-col.pip .pip-ui,.map-col.full .pip-ui{display:block;position:absolute;inset:0;z-index:700;pointer-events:none}
+  .map-col.pip .pip-ui>*,.map-col.full .pip-ui>*{pointer-events:auto}
+  .map-col.pip .mapbar,.map-col.full .mapbar{display:none}
+  .map-col.pip .map-shell{
+    position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:156px;height:132px;z-index:880;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(0,0,0,.14);box-shadow:0 14px 30px -14px rgba(0,0,0,.55);background:#fff;
+    animation:pipin .2s var(--ease);
+  }
+  .map-col.pip #map{height:132px;min-height:0}
+  .map-col.pip .legend{display:none}
+  .map-col.full .map-shell{
+    position:fixed;left:0;right:0;top:0;bottom:0;width:auto;height:auto;border-radius:0;z-index:1400;border:0;
+  }
+  .map-col.full #map{height:100%}
+  .map-col.min .map-shell{display:none}
+  .pip-badge{
+    position:absolute;left:8px;top:8px;z-index:3;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:10.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);background:rgba(255,255,255,.94);
+    border:1px solid rgba(0,0,0,.07);border-radius:980px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  .pip-btn{
+    position:absolute;z-index:4;width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.95);color:var(--ink);font-size:13px;line-height:1;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.22);
+  }
+  .pip-btn:active{transform:scale(.94)}
+  .pip-exp{right:8px;top:8px}
+  .map-col.pip .leaflet-control-attribution{font-size:7.5px;line-height:1.1;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.78);padding:0 3px;border-radius:3px}
+  .pip-min{left:8px;bottom:8px}
+  .pip-x{display:none}
+  .map-col.full .pip-exp,.map-col.full .pip-min{display:none}
+  .map-col.full .pip-x{display:flex;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:36px;height:36px;font-size:20px}
+  .pip-pill{display:none}
+  .map-col.min .pip-pill{
+    display:flex;align-items:center;gap:6px;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    z-index:880;border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:980px;padding:9px 14px;
+    font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em;
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.5);cursor:pointer;
+  }
+  .pip-pill span{font-size:13px}
+  @keyframes pipin{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
   .leaflet-control-zoom{display:none!important}
   .mapbar{padding:2px 2px 7px}
   .mapbar b{font-size:13px}
@@ -523,7 +567,14 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
           <span><i class="m"></i>일정 지점</span>
           <span><i class="a"></i>대체 후보</span>
         </div>
+        <div class="pip-ui">
+          <span class="pip-badge" id="pipBadge">지도</span>
+          <button class="pip-btn pip-exp" id="pipExp" type="button" aria-label="지도 확대">⤢</button>
+          <button class="pip-btn pip-min" id="pipMin" type="button" aria-label="지도 접기">—</button>
+          <button class="pip-btn pip-x" id="pipClose" type="button" aria-label="지도 닫기">×</button>
+        </div>
       </div>
+      <button class="pip-pill" id="pipPill" type="button"><span>🗺️</span><b id="pipPillText">지도</b></button>
     </aside>
 
     <div class="story-col">
@@ -754,9 +805,11 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   const navH = () => navEl ? navEl.getBoundingClientRect().height : 52;
   const railH = () => (railEl && getComputedStyle(railEl).position === 'sticky') ? railEl.getBoundingClientRect().height : 0;
   const narrow = () => innerWidth <= 980;
-  const stageOffset = () => Math.round(navH() + railH() + 10);
+  /* 모바일 PIP 미니맵은 흐름에서 빠지므로, 상단 고정 높이는 데스크톱 레일뿐 */
+  const stickyH = () => Math.round(railH());
+  const stageOffset = () => Math.round(navH() + stickyH() + 10);
   const secOffset = () => Math.round(navH() + 14);
-  const spyBase = () => Math.round(navH() + railH() + 46);
+  const spyBase = () => Math.round(navH() + stickyH() + 46);
   function syncMetrics(){
     const s = document.documentElement.style;
     s.setProperty('--anchor-stage', stageOffset() + 'px');
@@ -874,21 +927,15 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     const p = PLACES[key]; if (!p) return;
     lockMap(1000);
     popupGrace = Date.now() + 750;
-    if (narrow()){
-      if (!mapCol.classList.contains('map-open')){
-        mapCol.classList.add('map-open');
-        map.invalidateSize({animate:false});
-        setTimeout(()=>map.invalidateSize({animate:false}), 340);
-      }
-      scrollToEl(mapCol, Math.round(navH() + 8));
-    }
     setActive(key);
+    hudShow(key);
     closePop();
     const z = ZOOM[p.k] || 12;
     const dur = REDUCE ? 0 : 850;
     map.flyTo(p.c, Math.max(map.getZoom(), z), {duration: dur/1000});
     const m = markers[key];
-    if (m){
+    const canPopup = !narrow() || pipMode === 'top' || pipMode === 'full';
+    if (m && canPopup){
       let opened = false;
       const open = ()=>{ if (opened) return; opened = true; m.openPopup(); popupGrace = Date.now() + 750; };
       setTimeout(open, dur + 120);
@@ -904,11 +951,12 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     hudSub.textContent = p.m || (p.d||'').split('.')[0];
   }
   function hudStage(i){
-    if (i<0){ hudNum.textContent='전체'; hudTitle.textContent='이탈리아 16박'; hudSub.textContent='핀을 누르면 그 자리로 이동한다'; return; }
+    if (i<0){ hudNum.textContent='전체'; hudTitle.textContent='이탈리아 16박'; hudSub.textContent='핀을 누르면 그 자리로 이동한다'; setPipBadge('전체 · 이탈리아'); return; }
     const s = STAGES[i];
     hudNum.textContent = s.num;
     hudTitle.textContent = s.title;
     hudSub.textContent = [s.date, s.nights, s.stay].filter(Boolean).join(' · ');
+    setPipBadge(s.num + ' ' + s.title);
   }
 
   /* ── stage state ───────────────────────────────── */
@@ -950,6 +998,59 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     map.flyToBounds(ALL, {padding:[30,30], maxZoom:6.2, duration: REDUCE?0:1.1});
   }
   $('#fitAll').addEventListener('click', fitAll);
+
+  /* ── 모바일 PIP 미니맵 (유튜브 PIP 결) ───────────── */
+  const pipBadgeEl = $('#pipBadge'), pipPillEl = $('#pipPill'), pipPillText = $('#pipPillText');
+  let pipMode = 'top', pipSavedH = 0;
+  function setPipBadge(t){
+    if (pipBadgeEl) pipBadgeEl.textContent = t;
+    if (pipPillText) pipPillText.textContent = t;
+  }
+  function refitCurrent(){
+    if (current >= 0){
+      const b = boundsOf(current);
+      if (b.isValid()) map.fitBounds(b, {padding:[24,24], maxZoom:9.5, animate:false});
+    } else if (ALL.isValid()){
+      map.fitBounds(ALL, {padding:[20,20], maxZoom:6.2, animate:false});
+    }
+  }
+  function setPip(mode){
+    if (!narrow()) mode = 'top';
+    if (mode === pipMode) return;
+    if (mode !== 'top' && pipMode === 'top'){
+      pipSavedH = Math.round(mapCol.getBoundingClientRect().height);   // 자리(placeholder) 높이 보존
+      mapCol.style.height = pipSavedH + 'px';
+    }
+    mapCol.classList.toggle('pip', mode === 'pip' || mode === 'full');
+    mapCol.classList.toggle('full', mode === 'full');
+    mapCol.classList.toggle('min', mode === 'min');
+    if (mode === 'top'){
+      mapCol.classList.remove('pip','full','min','map-open');
+      mapCol.style.height = '';
+    }
+    pipMode = mode;
+    syncMetrics();
+    map.invalidateSize({animate:false});
+    setTimeout(()=>{ map.invalidateSize({animate:false}); refitCurrent(); }, 120);
+  }
+  $('#pipExp').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('full'); });
+  $('#pipMin').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('min'); });
+  $('#pipClose').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('pip'); });
+  if (pipPillEl) pipPillEl.addEventListener('click', e=>{ e.stopPropagation(); setPip('pip'); });
+  /* 유튜브 PIP처럼 PIP 카드를 탭하면 크게 */
+  $('.map-shell').addEventListener('click', e=>{
+    if (!narrow() || pipMode !== 'pip') return;
+    if (e.target.closest('.pip-btn')) return;
+    e.stopPropagation();
+    setPip('full');
+  });
+  const mapObs = new IntersectionObserver(es=>{
+    if (!narrow()) return;
+    const vis = es[es.length-1].isIntersecting;
+    if (vis && (pipMode === 'pip' || pipMode === 'min')) setPip('top');
+    else if (!vis && pipMode === 'top') setPip('pip');
+  }, {threshold:0, rootMargin:'-56px 0px 0px 0px'});
+  mapObs.observe(mapCol);
 
   /* ── 라이트박스 ─────────────────────────────────── */
   const lb = $('#lb'), lbCard = $('.zoom-card'), lbImg = $('#lbImg'), lbName = $('#lbName'),
@@ -1039,6 +1140,12 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
 
   /* ── popup ↔ mobile map ────────────────────────── */
   map.on('popupopen', e=>{ popupGrace = Date.now() + 750;
+    if (narrow() && (pipMode === 'pip' || pipMode === 'min')){ map.closePopup(); return; }   // 작은 PIP 창에는 팝업을 띄우지 않는다
+    if (narrow() && pipMode === 'top' && !mapCol.classList.contains('map-open')){
+      mapCol.classList.add('map-open');                                                     // 상단 풀 지도에서는 팝업이 들어가게 키운다
+      map.invalidateSize({animate:false});
+      setTimeout(()=>map.invalidateSize({animate:false}), 340);
+    }
     const pop = e.popup;
     if (!pop) return;
     setTimeout(()=>{
@@ -1056,9 +1163,9 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   });
   map.on('popupclose', ()=>{
     if (!narrow() || !mapCol.classList.contains('map-open')) return;
-    if (mapCol.getBoundingClientRect().bottom < 120) return;   // 지도가 화면 위로 벗어났으면 높이를 줄이지 않는다
     mapCol.classList.remove('map-open');
-    setTimeout(()=>map.invalidateSize({animate:false}), 300);
+    syncMetrics();
+    setTimeout(()=>{ map.invalidateSize({animate:false}); syncMetrics(); }, 300);
   });
 
   /* ── 스크롤 감지 ───────────────────────────────── */
@@ -1122,7 +1229,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     const el = document.querySelector(location.hash);
     if (el) setTimeout(()=>scrollToEl(el, offsetFor(el)), 260);
   }
-  addEventListener('resize', ()=>{ syncMetrics(); map.invalidateSize({animate:false}); });
+  addEventListener('resize', ()=>{ if (!narrow() && pipMode !== 'top') setPip('top'); syncMetrics(); map.invalidateSize({animate:false}); });
   map.on('zoomend', ()=>document.getElementById('map').classList.toggle('map-zoom-far', map.getZoom()<5));
 })();
 
