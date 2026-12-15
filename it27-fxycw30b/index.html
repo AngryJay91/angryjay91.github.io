@@ -305,7 +305,7 @@ a:hover{text-decoration:underline}
 .sec-head h2{margin:6px 0 8px;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;font-weight:700;line-height:1.12}
 .sec-head p{margin:0;max-width:640px;font-size:15px;color:var(--ink-2);line-height:1.68}
 
-.cards-2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.cards-2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
 .card{background:#fff;border:1px solid var(--hair);border-radius:22px;box-shadow:var(--clay);padding:22px 24px}
 .card h3{margin:0;font-size:16px;letter-spacing:-.02em}
 .card .cap{font-size:12px;color:var(--ink-3);margin-top:3px}
@@ -323,15 +323,17 @@ a:hover{text-decoration:underline}
 .card .fine{margin:14px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 
 .prices{margin:14px 0 0;border-top:1px solid var(--hair)}
-.price{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.price{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
 .price b{font-size:13.5px;font-weight:500;letter-spacing:-.01em}
-.price .p{font-family:var(--num);font-size:14px;font-weight:600;text-align:right}
-.price span{grid-column:1/3;font-size:11.5px;color:var(--ink-3);margin-top:-2px}
+.price .p{font-family:var(--num);font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
+.price span{grid-column:1/3;font-size:11.5px;color:var(--ink-3)}
 
 .lodging{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
 .lodge{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay);display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease);cursor:pointer;text-align:left;padding:0}
 .lodge:hover{transform:translateY(-2px);box-shadow:var(--clay-hover)}
-.lodge img{width:100%;height:124px;object-fit:cover;background:var(--surface)}
+.lodge .im{position:relative;display:block;height:124px;overflow:hidden;background:var(--surface)}
+.lodge .im img{width:100%;height:100%;object-fit:cover}
+.lodge .im i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:9.5px;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);padding:2px 7px;border-radius:980px}
 .lodge .lb{padding:13px 15px 15px}
 .lodge .when{font-size:11px;color:var(--blue-ink);font-weight:600;letter-spacing:.01em}
 .lodge b{display:block;font-size:15px;letter-spacing:-.02em;margin-top:2px}
@@ -343,12 +345,12 @@ a:hover{text-decoration:underline}
 
 /* food grid */
 .food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:14px}
-.dish{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay);cursor:pointer;text-align:left;padding:0;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.dish{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay);cursor:pointer;text-align:left;padding:0;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
 .dish:hover{transform:translateY(-3px);box-shadow:var(--clay-hover)}
-.dish .ph{position:relative;height:150px;overflow:hidden;background:var(--surface)}
+.dish .ph{display:block;position:relative;height:150px;overflow:hidden;background:var(--surface)}
 .dish img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .dish:hover img{transform:scale(1.04)}
-.dish .db{padding:12px 14px 14px}
+.dish .db{display:block;padding:12px 14px 14px}
 .dish b{display:block;font-size:14px;letter-spacing:-.02em}
 .dish .rg{display:block;font-size:11px;color:var(--blue-ink);margin-top:2px;letter-spacing:.01em}
 .dish p{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.55}
@@ -524,7 +526,7 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
   const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KIND = {air:'공항', stay:'숙소', city:'도시', site:'스팟', wine:'미식', shop:'장보기', alt:'대체 후보'};
-  const ZOOM = {air:11, stay:14, city:13, site:15, wine:15, shop:14, alt:12};
+  const ZOOM = {air:10.5, stay:13, city:12, site:13.5, wine:14, shop:13.5, alt:11.5};
   const img = k => IMG + (k || 'valdorcia') + '.jpg';
 
   /* ── boarding passes ───────────────────────────── */
@@ -647,7 +649,7 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
   /* ── lodging ───────────────────────────────────── */
   $('#lodging-grid').innerHTML = LODGING.map(l=>`
     <button class="lodge" type="button" data-place="${l.place}">
-      <img src="${img(l.img)}" alt="" loading="lazy">
+      <span class="im"><img src="${img(l.img)}" alt="" loading="lazy"><i>지역 사진</i></span>
       <span class="lb">
         <span class="when">${l.dates}</span>
         <b>${l.name}</b>
@@ -761,7 +763,7 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
     const p = PLACES[key]; if (!p) return;
     lock = Date.now() + 5000;
     setActive(key);
-    const z = p.k==='alt' ? 12 : (ZOOM[p.k]||13);
+    const z = ZOOM[p.k] || 12;
     map.flyTo(p.c, Math.max(map.getZoom(), z), {duration: REDUCE?0:0.85});
     const m = markers[key];
     if (m) setTimeout(()=>m.openPopup(), REDUCE?0:520);
