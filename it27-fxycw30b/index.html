@@ -369,39 +369,39 @@ a:hover{text-decoration:underline}
 
 /* ── 사진 확대 라이트박스 ─────────────────────────── */
 .dishli img,.pfood img,.pop figure img,.sim img,.lodge .im img,.dish .ph img{cursor:zoom-in}
-.lb{
+.zoom{
   position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;
   background:rgba(10,10,12,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
 }
-.lb.open{display:flex}
-.lb-card{
+.zoom.open{display:flex}
+.zoom-card{
   position:relative;margin:0;max-width:min(620px,94vw);max-height:92vh;background:#fff;border-radius:24px;
   overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);
   animation:lbin .22s var(--ease);
 }
-.lb-stage{background:#0B0B0D;display:flex;align-items:center;justify-content:center;min-height:0}
-.lb-stage img{display:block;width:auto;max-width:100%;max-height:min(58vh,540px);object-fit:contain}
-.lb-cap{padding:15px 20px 18px;overflow:auto}
-.lb-cap .nm{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
-.lb-cap .rg{display:block;font-size:11.5px;color:var(--blue-ink);font-weight:600;margin-top:4px;letter-spacing:.01em}
-.lb-cap .rg[hidden]{display:none}
-.lb-cap p{margin:9px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.68}
-.lb-x{
+.zoom-stage{background:#0B0B0D;display:flex;align-items:center;justify-content:center;min-height:0}
+.zoom-stage img{display:block;width:auto;max-width:100%;max-height:min(58vh,540px);object-fit:contain}
+.zoom-cap{padding:15px 20px 18px;overflow:auto}
+.zoom-cap .nm{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.zoom-cap .rg{display:block;font-size:11.5px;color:var(--blue-ink);font-weight:600;margin-top:4px;letter-spacing:.01em}
+.zoom-cap .rg[hidden]{display:none}
+.zoom-cap p{margin:9px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.68}
+.zoom-x{
   position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;cursor:pointer;
   background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
-.lb-x:hover{background:rgba(0,0,0,.75)}
-html.lb-open{overflow:hidden}
-html.lb-open body{padding-right:var(--sbw,0px)}
+.zoom-x:hover{background:rgba(0,0,0,.75)}
+html.zoom-open{overflow:hidden}
+html.zoom-open body{padding-right:var(--sbw,0px)}
 @keyframes lbin{from{opacity:0;transform:scale(.965) translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:640px){
-  .lb{padding:12px}
-  .lb-card{max-width:100%;max-height:94vh;border-radius:20px}
-  .lb-stage img{max-height:52vh}
-  .lb-cap{padding:13px 16px 16px}
-  .lb-cap .nm{font-size:16.5px}
-  .lb-cap p{font-size:13px}
+  .zoom{padding:12px}
+  .zoom-card{max-width:100%;max-height:94vh;border-radius:20px}
+  .zoom-stage img{max-height:52vh}
+  .zoom-cap{padding:13px 16px 16px}
+  .zoom-cap .nm{font-size:16.5px}
+  .zoom-cap p{font-size:13px}
 }
 
 /* reveal */
@@ -562,11 +562,11 @@ html.lb-open body{padding-right:var(--sbw,0px)}
   </footer>
 </main>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 확대" aria-hidden="true">
-  <figure class="lb-card">
-    <button class="lb-x" id="lbX" type="button" aria-label="닫기">×</button>
-    <div class="lb-stage"><img id="lbImg" alt=""></div>
-    <figcaption class="lb-cap">
+<div class="zoom" id="lb" role="dialog" aria-modal="true" aria-label="사진 확대" aria-hidden="true">
+  <figure class="zoom-card">
+    <button class="zoom-x" id="lbX" type="button" aria-label="닫기">×</button>
+    <div class="zoom-stage"><img id="lbImg" alt=""></div>
+    <figcaption class="zoom-cap">
       <b class="nm" id="lbName"></b>
       <span class="rg" id="lbPlace"></span>
       <p id="lbDesc"></p>
@@ -937,16 +937,22 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   $('#fitAll').addEventListener('click', fitAll);
 
   /* ── 라이트박스 ─────────────────────────────────── */
-  const lb = $('#lb'), lbImg = $('#lbImg'), lbName = $('#lbName'),
+  const lb = $('#lb'), lbCard = $('.zoom-card'), lbImg = $('#lbImg'), lbName = $('#lbName'),
         lbPlace = $('#lbPlace'), lbDesc = $('#lbDesc'), lbX = $('#lbX');
   let lbReturn = null, lbOpenNow = false;
+  lbImg.addEventListener('load', ()=>{
+    if (!lbOpenNow) return;
+    const cap = Math.min(620, innerWidth - 24);
+    const w = Math.max(Math.min(lbImg.naturalWidth || cap, cap), Math.min(340, cap));
+    lbCard.style.maxWidth = Math.round(w) + 'px';
+  });
   function lbShow(){
     if (lbOpenNow) return;
     lbOpenNow = true;
     lbReturn = document.activeElement;
     const sbw = Math.max(0, innerWidth - document.documentElement.clientWidth);
     document.documentElement.style.setProperty('--sbw', sbw + 'px');
-    document.documentElement.classList.add('lb-open');
+    document.documentElement.classList.add('zoom-open');
     lb.classList.add('open');
     lb.setAttribute('aria-hidden','false');
     try { lbX.focus({preventScroll:true}); } catch(e){}
@@ -956,7 +962,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     lbOpenNow = false;
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden','true');
-    document.documentElement.classList.remove('lb-open');
+    document.documentElement.classList.remove('zoom-open');
     if (lbReturn && lbReturn.focus){ try { lbReturn.focus({preventScroll:true}); } catch(e){} }
   }
   function openDishLB(id){
