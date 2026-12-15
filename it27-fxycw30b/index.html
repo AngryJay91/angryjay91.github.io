@@ -114,10 +114,11 @@ a:hover{text-decoration:underline}
 
 /* ── planner ─────────────────────────────────────── */
 .planner{
-  display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:44px;align-items:start;
+  display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:44px;align-items:start;min-width:0;
   padding:26px 0 60px;
 }
-.rail{
+.story-col{min-width:0}
+.rail{min-width:0;
   position:sticky;top:var(--nav-h);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px;
   background:#fff;box-shadow:0 10px 14px -12px rgba(0,0,0,.18);scrollbar-width:none;
 }
@@ -162,7 +163,7 @@ a:hover{text-decoration:underline}
 .leg.plain:hover{background:transparent}
 .leg .t{font-family:var(--num);font-size:13px;font-weight:600;color:var(--blue-ink);font-variant-numeric:tabular-nums}
 .leg.plain .t{color:var(--ink-3)}
-.leg .x{font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.5}
+.leg .x{font-size:14.5px;color:var(--ink);letter-spacing:-.01em;line-height:1.5;min-width:0}
 .leg .x b{font-weight:600}
 .leg .d{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .leg .go{
@@ -223,18 +224,18 @@ a:hover{text-decoration:underline}
 .region .rg{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--hair);font-size:11px;color:var(--ink-3);line-height:1.5}
 
 /* ── map ─────────────────────────────────────────── */
-.map-col{position:sticky;top:calc(var(--nav-h) + 16px)}
+.map-col{position:sticky;top:calc(var(--nav-h) + 16px);min-width:0}
 .map-shell{
   position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--hair);background:var(--surface);
   box-shadow:var(--clay);
 }
 #map{height:clamp(420px,calc(100vh - 190px),720px);width:100%;background:#EDEFF2}
 .mapbar{
-  display:flex;align-items:baseline;gap:9px;padding:0 2px 9px;min-height:24px;
+  display:flex;align-items:baseline;gap:9px;padding:0 2px 9px;min-height:24px;min-width:0;overflow:hidden;
 }
 .mapbar .k{font-family:var(--num);font-size:10.5px;letter-spacing:.08em;color:var(--blue-ink);font-weight:700;white-space:nowrap}
-.mapbar b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mapbar .sub{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
+.mapbar b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mapbar .sub{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto;min-width:0}
 .legend{
   position:absolute;left:14px;bottom:14px;z-index:500;display:flex;gap:12px;align-items:center;
   background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.05);
@@ -389,7 +390,8 @@ a:hover{text-decoration:underline}
   .mapbar b{font-size:13px}
   .mapbar .sub{display:none}
   .legend{display:none}
-  .rail{position:static;box-shadow:none;padding:4px 0 6px}
+  .story-col{min-width:0}
+.rail{min-width:0;position:static;box-shadow:none;padding:4px 0 6px}
   .stage:first-of-type{padding-top:8px}
   .cards-2{grid-template-columns:1fr}
   .nav-links{display:none}
