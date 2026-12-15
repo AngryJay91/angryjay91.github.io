@@ -383,7 +383,8 @@ a:hover{text-decoration:underline}
   .planner{grid-template-columns:1fr;gap:0}
   .map-col{order:-1;align-self:start;position:sticky;top:var(--nav-h);z-index:60;margin:0 -22px 14px;padding:0;background:#fff}
   .map-shell{border-radius:0;border-left:0;border-right:0;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
-  #map{height:34vh;min-height:220px}
+  #map{height:34vh;min-height:220px;transition:height .28s var(--ease)}
+  .map-col.map-open #map{height:clamp(300px,58vh,520px)}
   .mapbar{padding:2px 2px 7px}
   .mapbar b{font-size:13px}
   .mapbar .sub{display:none}
@@ -713,7 +714,7 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
     const p = PLACES[k];
     const m = L.marker(p.c, {icon:icon(k), keyboard:false, riseOnHover:true, zIndexOffset: p.k==='stay'?200:0});
     m.bindPopup(popupHTML(k), {className:'rich', maxWidth:320, minWidth:302, offset:[0,-2], closeButton:true,
-      autoPanPaddingTopLeft:L.point(26,120), autoPanPaddingBottomRight:L.point(26,80), keepInView:true});
+      autoPanPaddingTopLeft:L.point(24,80), autoPanPaddingBottomRight:L.point(24,60), keepInView:true});
     m.on('click', ()=>{
       setActive(k);
       hudShow(k);
@@ -762,10 +763,16 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
     $$(`[data-place="${key}"]`).forEach(b=>{ if (b.classList.contains('leg')||b.classList.contains('alt')) b.classList.add('on'); });
   }
 
+  const mapCol = document.querySelector('.map-col');
+  const narrow = () => innerWidth <= 980;
   let lock = 0;
   function focus(key, opts={}){
     const p = PLACES[key]; if (!p) return;
     lock = Date.now() + 5000;
+    if (narrow() && !mapCol.classList.contains('map-open')){
+      mapCol.classList.add('map-open');
+      map.invalidateSize({animate:false});
+    }
     setActive(key);
     const z = ZOOM[p.k] || 12;
     map.flyTo(p.c, Math.max(map.getZoom(), z), {duration: REDUCE?0:0.85});
@@ -821,7 +828,12 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
     const ph = e.target.closest('[data-place]');
     if (ph && ph.dataset.place){ focus(ph.dataset.place); }
   });
-  map.on('popupclose', ()=>{});
+  map.on('popupclose', ()=>{
+    if (narrow() && mapCol.classList.contains('map-open')){
+      mapCol.classList.remove('map-open');
+      setTimeout(()=>map.invalidateSize({animate:false}), 300);
+    }
+  });
 
   /* scroll spy */
   function detect(){
