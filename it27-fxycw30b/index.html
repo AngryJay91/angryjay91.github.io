@@ -52,7 +52,7 @@ a:hover{text-decoration:underline}
 
 /* ── nav ─────────────────────────────────────────── */
 .nav{
-  position:sticky;top:0;z-index:900;height:var(--nav-h);
+  position:sticky;top:0;z-index:1100;height:var(--nav-h);
   background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);
   -webkit-backdrop-filter:saturate(180%) blur(20px);
   border-bottom:1px solid var(--hair);
@@ -73,6 +73,45 @@ a:hover{text-decoration:underline}
   background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .18s var(--ease);
 }
 .nav-btn:hover{border-color:var(--blue);color:var(--blue-ink)}
+/* ── 일차 선택기 (헤더 52px 1행 유지 · 팝오버) ─────── */
+.nav-day{position:relative;display:flex;min-width:0}
+.nav-daybtn{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.nav-daybtn .cv{
+  width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
+  transform:translateY(-1.5px) rotate(45deg);opacity:.5;transition:transform .2s var(--ease),opacity .2s var(--ease);
+}
+.nav-daybtn[aria-expanded="true"]{border-color:var(--blue);color:var(--blue-ink)}
+.nav-daybtn[aria-expanded="true"] .cv{transform:translateY(1px) rotate(-135deg);opacity:.85}
+.daypop{
+  position:absolute;top:calc(100% + 9px);right:0;z-index:960;width:min(336px,calc(100vw - 24px));
+  background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:18px;padding:7px;
+  box-shadow:0 1px 1px rgba(0,0,0,.03),0 12px 26px -14px rgba(0,0,0,.3),0 34px 64px -32px rgba(0,0,0,.4);
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.985);transform-origin:top right;
+  transition:opacity .16s var(--ease),transform .16s var(--ease),visibility .16s linear;
+}
+.daypop.open{opacity:1;visibility:visible;transform:none}
+.daypop-secs{display:none}
+.daypop-list{
+  list-style:none;margin:0;padding:0;max-height:min(64vh,472px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+.daypop-list li{margin:0}
+.daypop-list button{
+  display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;width:100%;
+  padding:7px 10px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer;
+  transition:background .14s var(--ease);
+}
+.daypop-list button:hover{background:var(--surface)}
+.daypop-list button[aria-current="true"]{background:var(--blue-wash)}
+.daypop-list .dl{display:flex;flex-direction:column;gap:1px;line-height:1.2;min-width:0}
+.daypop-list .dl b{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.daypop-list .dl em{font-style:normal;font-size:10.5px;color:var(--ink-3);font-family:var(--num);white-space:nowrap}
+.daypop-list button[aria-current="true"] .dl b{color:var(--blue-ink)}
+.daypop-list button.is-today .dl em{color:var(--blue-ink)}
+.daypop-list .dt{
+  font-size:11.5px;color:var(--ink-2);letter-spacing:-.005em;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
 .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
 .progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s linear}
 
@@ -635,29 +674,28 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   #story{order:0;min-width:0}
   .stage:first-of-type{padding-top:6px}
   .cards-2{grid-template-columns:1fr}
-  /* ── 모바일 2행 헤더: 1행 브랜드·오늘·전체 지도 / 2행 섹션 칩 바 ── */
-  :root{--nav-h:88px}
-  .nav{height:auto}
-  .nav-in{
-    display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:52px 36px;
-    align-items:center;column-gap:8px;row-gap:0;height:auto;
+  /* ── 모바일 헤더: 52px 1행 유지 (브랜드 · 일차 선택기 · 전체 지도) ──
+     섹션 이동은 일차 선택기 팝오버 상단의 칩으로 넘긴다 → 헤더가 본문을 잡아먹지 않는다 */
+  .nav-links{display:none}
+  .nav-day{margin-left:auto}
+  /* 팝오버는 헤더 버튼 오른쪽에 달면 좌측이 화면 밖으로 나간다 → 모바일은 화면 폭에 맞춘 시트형 */
+  .daypop{
+    position:fixed;top:calc(var(--nav-h) + 6px);left:12px;right:12px;width:auto;padding:8px;
+    transform-origin:top center;
   }
-  .brand{grid-column:1;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  #navToday{grid-column:3;grid-row:1;justify-self:end}
-  #fitAll{grid-column:4;grid-row:1;justify-self:end}
-  .nav-links{
-    grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;gap:4px;margin:0;min-width:0;
-    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;
+  .daypop-list{max-height:min(calc(100vh - var(--nav-h) - 112px),560px)}
+  .daypop-secs{
+    display:flex;gap:6px;padding:3px 3px 8px;margin-bottom:4px;
+    border-bottom:1px solid var(--hair);overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none;
   }
-  .nav-links::-webkit-scrollbar{display:none}
-  .nav-links a{
-    flex:0 0 auto;font-size:12.5px;line-height:1;padding:9px 13px;border-radius:980px;
+  .daypop-secs::-webkit-scrollbar{display:none}
+  .daypop-secs a{
+    flex:0 0 auto;font-size:11.5px;line-height:1;padding:7px 11px;border-radius:980px;
     background:var(--surface);color:var(--ink-2);white-space:nowrap;
-    transition:background .18s var(--ease),color .18s var(--ease);
   }
-  .nav-links a:hover{background:#ECECEF;color:var(--ink)}
-  .nav-links a[aria-current="true"]{background:var(--ink);color:#fff}
-  .nav-links a .lg{display:none}
+  .daypop-secs a:hover{background:#ECECEF;color:var(--ink);text-decoration:none}
+  .daypop-secs a[aria-current="true"]{background:var(--ink);color:#fff}
   .toast{top:calc(var(--nav-h) + 10px);bottom:auto;max-width:86vw;transform:translate(-50%,-8px)}
   .toast.show{transform:translate(-50%,0)}
 }
@@ -668,7 +706,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
   .pagehead p{font-size:12px}
   .brand{font-size:13px}
   .brand span{display:none}
-  .nav-in{column-gap:10px;row-gap:0}
+  .nav-in{gap:10px}
   .passes{grid-template-columns:1fr;gap:10px}
   .plans{grid-template-columns:1fr}
   .day-top{padding:14px 16px 10px}
@@ -711,7 +749,22 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
       <a href="#food">먹거리</a>
       <a href="#total">총람</a>
     </nav>
-    <button class="nav-btn" id="navToday" type="button">오늘</button>
+    <div class="nav-day">
+      <button class="nav-btn nav-daybtn" id="dayPick" type="button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="dayPop">
+        <span id="dayPickLabel">1일차</span><i class="cv" aria-hidden="true"></i>
+      </button>
+      <div class="daypop" id="dayPop" role="dialog" aria-label="일차 선택">
+        <div class="daypop-secs">
+          <a href="#plan">일정</a>
+          <a href="#practical">항공·렌터카</a>
+          <a href="#lodging">숙소</a>
+          <a href="#food">먹거리</a>
+          <a href="#total">총람</a>
+        </div>
+        <ul class="daypop-list" id="dayPopList"></ul>
+      </div>
+    </div>
     <button class="nav-btn" id="fitAll" type="button">전체 지도</button>
   </div>
   <div class="progress"><i id="progress"></i></div>
@@ -1321,7 +1374,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
 
   /* ── 날짜 접기 · 펼치기 · 오늘 바로가기 ───────────── */
   const dayEls = $$('.day');
-  const foldBtn = $('#foldBtn'), todayBtn = $('#todayBtn'), navToday = $('#navToday');
+  const foldBtn = $('#foldBtn'), todayBtn = $('#todayBtn');
   function setFold(dayEl, on){
     if (!dayEl) return;
     dayEl.classList.toggle('folded', on);
@@ -1368,19 +1421,112 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   }
   const todayTarget = (()=>{
     const inTrip = todayDayIdx();
-    if (inTrip >= 0) return {i: inTrip, label: `오늘 · ${dayNum(TODAY_ISO)}일차`, nav: '오늘'};
-    if (TODAY_ISO < TRIP_FIRST) return {i: firstDayFrom(TRIP_FIRST), label: '1/13 1일차 열기', nav: '1일차'};
-    return {i: 0, label: '일정 처음으로', nav: '일정'};
+    if (inTrip >= 0) return {i: inTrip, label: `오늘 · ${dayNum(TODAY_ISO)}일차`};
+    if (TODAY_ISO < TRIP_FIRST) return {i: firstDayFrom(TRIP_FIRST), label: '1/13 1일차 열기'};
+    return {i: 0, label: '일정 처음으로'};
   })();
   if (todayBtn) todayBtn.textContent = todayTarget.label;
-  if (navToday) navToday.textContent = todayTarget.nav;
   if (foldBtn) foldBtn.addEventListener('click', ()=>{
     const anyFolded = $$('.day.folded').length > 0;
     $$('.day').forEach(el=>setFold(el, !anyFolded));
     syncFoldBtn();
   });
   if (todayBtn) todayBtn.addEventListener('click', ()=>goDay(todayTarget.i));
-  if (navToday) navToday.addEventListener('click', ()=>goDay(todayTarget.i));
+
+  /* ── 헤더 1행 유지: 1~17일차 선택기 (팝오버) ─────── */
+  const dayPickBtn = $('#dayPick'), dayPickLabel = $('#dayPickLabel');
+  const dayPop = $('#dayPop'), dayPopList = $('#dayPopList');
+  const WD = ['일','월','화','수','목','금','토'];
+  const isoOf = iso => new Date(iso + 'T00:00:00');
+  function mdLabel(iso){ const d = isoOf(iso); return `${d.getMonth()+1}/${d.getDate()} ${WD[d.getDay()]}`; }
+  function isoAdd(iso, n){
+    const d = isoOf(iso); d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  }
+  /* 날짜 → 날짜 카드: 시작일이 같은 카드를 먼저, 없으면 그 날짜를 품은 카드(1/15–17 사흘 카드 등) */
+  function cardForDate(iso){
+    for (let i=0;i<dayEls.length;i++){ if (dayEls[i].dataset.d0 === iso) return i; }
+    for (let i=0;i<dayEls.length;i++){
+      const a = dayEls[i].dataset.d0, b = dayEls[i].dataset.d1 || a;
+      if (a && iso >= a && iso <= b) return i;
+    }
+    return -1;
+  }
+  const lastIso = (()=>{ const l = dayEls[dayEls.length-1]; return l ? (l.dataset.d1 || l.dataset.d0) : TRIP_FIRST; })();
+  const tripDays = Math.max(1, Math.round((isoOf(lastIso) - isoOf(TRIP_FIRST)) / 86400000) + 1);
+  const dayList = [];
+  for (let k=0;k<tripDays;k++){
+    const iso = isoAdd(TRIP_FIRST, k), card = cardForDate(iso);
+    const tEl = card >= 0 ? dayEls[card].querySelector('.d-title') : null;
+    dayList.push({n: k+1, iso, card, title: (tEl && tEl.textContent || '').trim()});
+  }
+  if (dayPopList){
+    dayPopList.innerHTML = dayList.map(d=>{
+      const today = d.iso === TODAY_ISO;
+      return `<li><button type="button" data-day="${d.n}" aria-current="false"${today ? ' class="is-today"' : ''}>
+        <span class="dl"><b>${d.n}일차</b><em>${mdLabel(d.iso)}${today ? ' · 오늘' : ''}</em></span>
+        <span class="dt" title="${esc(d.title)}">${esc(d.title)}</span>
+      </button></li>`;
+    }).join('');
+  }
+  const dayRows = dayPopList ? $$('button[data-day]', dayPopList) : [];
+  /* 스크롤 위치가 가리키는 일차 (1/15–17 처럼 사흘을 묶은 카드는 그 범위를 돌려준다) */
+  function curDaySpan(){
+    const base = Math.round(navH() + stickyH() + 22);   // 고정 레일 아래로 들어온 카드를 지금 일차로 친다
+    let span = {a: 1, b: 1};
+    for (let i=0;i<dayEls.length;i++){
+      if (dayEls[i].getBoundingClientRect().top - base <= 0){
+        const a = dayEls[i].dataset.d0, b = dayEls[i].dataset.d1 || a;
+        if (a){
+          const lo = Math.max(1, dayNum(a)), hi = Math.min(tripDays, dayNum(b));
+          span = {a: lo, b: Math.max(lo, hi)};
+        }
+      } else break;
+    }
+    return span;
+  }
+  let dayCur = '';
+  function syncDayPick(){
+    if (!dayPickLabel) return;
+    const s = curDaySpan();
+    const key = s.a + '-' + s.b;
+    if (key === dayCur) return;
+    dayCur = key;
+    dayPickLabel.textContent = s.a === s.b ? `${s.a}일차` : `${s.a}–${s.b}일차`;
+    dayRows.forEach(b=>{
+      const n = +b.dataset.day;
+      b.setAttribute('aria-current', String(n >= s.a && n <= s.b));
+    });
+  }
+  function dayPopOpen(){ return !!(dayPop && dayPop.classList.contains('open')); }
+  function openDayPop(){
+    if (!dayPop) return;
+    dayCur = ''; syncDayPick();                 // 열 때 현재 일차로 목록 위치를 맞춘다
+    dayPop.classList.add('open');
+    if (dayPickBtn) dayPickBtn.setAttribute('aria-expanded','true');
+    const cur = dayRows.find(b=>b.getAttribute('aria-current') === 'true');
+    if (cur && dayPopList && dayPopList.scrollHeight > dayPopList.clientHeight){
+      const rt = cur.getBoundingClientRect().top - dayPopList.getBoundingClientRect().top;
+      dayPopList.scrollTop = Math.max(0, dayPopList.scrollTop + rt - dayPopList.clientHeight/2 + cur.offsetHeight/2);
+    }
+  }
+  function closeDayPop(){
+    if (!dayPopOpen()) return;
+    dayPop.classList.remove('open');
+    if (dayPickBtn) dayPickBtn.setAttribute('aria-expanded','false');
+  }
+  if (dayPickBtn) dayPickBtn.addEventListener('click', ()=>{ dayPopOpen() ? closeDayPop() : openDayPop(); });
+  if (dayPopList) dayPopList.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-day]'); if (!b) return;
+    const item = dayList[+b.dataset.day - 1];
+    closeDayPop();
+    if (item && item.card >= 0) goDay(item.card);
+  });
+  $$('.daypop-secs a').forEach(a=>a.addEventListener('click', ()=>closeDayPop()));
+  document.addEventListener('click', e=>{ if (!(e.target.closest && e.target.closest('.nav-day'))) closeDayPop(); });
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'Escape' && dayPopOpen()){ closeDayPop(); if (dayPickBtn) dayPickBtn.focus(); }
+  });
 
   /* ── 모바일 PIP 미니맵 (유튜브 PIP 결) ───────────── */
   const pipBadgeEl = $('#pipBadge'), pipPillEl = $('#pipPill'), pipPillText = $('#pipPillText');
@@ -1618,7 +1764,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     firstPaint = false;
   }
   /* ── 섹션 탭(헤더 내비) 스크롤 스파이 ───────────── */
-  const secTabs = $$('.nav-links a').map(a=>({a, el: document.querySelector(a.getAttribute('href'))})).filter(t=>t.el);
+  const secTabs = $$('.nav-links a, .daypop-secs a').map(a=>({a, el: document.querySelector(a.getAttribute('href'))})).filter(t=>t.el);
   let secTabCur = null;
   function syncSecTabs(){
     if (!secTabs.length) return;
@@ -1631,7 +1777,8 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     if (scrollY + innerHeight >= doc.scrollHeight - 4) cur = secTabs.length - 1;
     if (cur === secTabCur) return;
     secTabCur = cur;
-    secTabs.forEach((t,i)=>{ if (i===cur) t.a.setAttribute('aria-current','true'); else t.a.removeAttribute('aria-current'); });
+    const curEl = cur >= 0 ? secTabs[cur].el : null;
+    secTabs.forEach(t=>{ if (curEl && t.el === curEl) t.a.setAttribute('aria-current','true'); else t.a.removeAttribute('aria-current'); });
   }
 
   let ticking = false;
@@ -1641,7 +1788,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     requestAnimationFrame(()=>{
       const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
       bar.style.width = (max>0? Math.min(1, h.scrollTop/max)*100:0)+'%';
-      detect(); syncSecTabs(); ticking=false;
+      detect(); syncSecTabs(); syncDayPick(); ticking=false;
     });
   }, {passive:true});
 
@@ -1656,7 +1803,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   addEventListener('keydown', e=>{
     if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)) userScroll(e);
   });
-  addEventListener('scrollend', ()=>{ if (Date.now() < mapLock) mapLock = 0; detect(); syncSecTabs(); }, {passive:true});
+  addEventListener('scrollend', ()=>{ if (Date.now() < mapLock) mapLock = 0; detect(); syncSecTabs(); syncDayPick(); }, {passive:true});
 
   /* reveal */
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.1, rootMargin:'0px 0px -6% 0px'});
@@ -1670,15 +1817,16 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   syncMetrics();
   initialView();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ syncMetrics(); initialView(); }));
-  addEventListener('load', ()=>{ syncMetrics(); initialView(); });
+  addEventListener('load', ()=>{ syncMetrics(); initialView(); syncDayPick(); });
   hudStage(-1);
   setTimeout(detect, 200);
   setTimeout(syncSecTabs, 220);
+  setTimeout(syncDayPick, 240);
   if (location.hash && location.hash.length > 1){
     const el = document.querySelector(location.hash);
     if (el) setTimeout(()=>jump(el), 260);
   }
-  addEventListener('resize', ()=>{ if (!narrow() && pipMode !== 'top') setPip('top'); syncMetrics(); syncSecTabs(); map.invalidateSize({animate:false}); });
+  addEventListener('resize', ()=>{ if (!narrow() && pipMode !== 'top') setPip('top'); syncMetrics(); syncSecTabs(); syncDayPick(); map.invalidateSize({animate:false}); });
   map.on('zoomend', ()=>document.getElementById('map').classList.toggle('map-zoom-far', map.getZoom()<5));
 })();
 
