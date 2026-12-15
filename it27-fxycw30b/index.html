@@ -229,15 +229,12 @@ a:hover{text-decoration:underline}
   box-shadow:var(--clay);
 }
 #map{height:clamp(420px,calc(100vh - 190px),720px);width:100%;background:#EDEFF2}
-.hud{
-  position:absolute;left:14px;top:14px;z-index:500;background:rgba(255,255,255,.86);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(0,0,0,.05);border-radius:14px;padding:9px 13px;pointer-events:none;max-width:250px;
-  box-shadow:0 8px 24px -12px rgba(0,0,0,.28);
+.mapbar{
+  display:flex;align-items:baseline;gap:9px;padding:0 2px 9px;min-height:24px;
 }
-.hud .k{font-family:var(--num);font-size:10.5px;letter-spacing:.08em;color:var(--blue-ink);font-weight:700}
-.hud b{display:block;font-size:14px;letter-spacing:-.02em;margin-top:1px}
-.hud span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.mapbar .k{font-family:var(--num);font-size:10.5px;letter-spacing:.08em;color:var(--blue-ink);font-weight:700;white-space:nowrap}
+.mapbar b{font-size:14.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapbar .sub{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto}
 .legend{
   position:absolute;left:14px;bottom:14px;z-index:500;display:flex;gap:12px;align-items:center;
   background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.05);
@@ -269,6 +266,9 @@ a:hover{text-decoration:underline}
 }
 .pin.on .plabel,.pin:hover .plabel{opacity:1}
 .map-zoom-far .pin:not(.on):not(.k-stay){opacity:.55}
+.leaflet-popup-pane{z-index:900!important}
+.leaflet-tooltip-pane{z-index:850!important}
+.legend{z-index:420}
 
 /* leaflet popup — rich card */
 .leaflet-popup-content-wrapper{
@@ -384,9 +384,9 @@ a:hover{text-decoration:underline}
   .map-col{order:-1;align-self:start;position:sticky;top:var(--nav-h);z-index:60;margin:0 -22px 14px;padding:0;background:#fff}
   .map-shell{border-radius:0;border-left:0;border-right:0;box-shadow:0 12px 22px -18px rgba(0,0,0,.3)}
   #map{height:34vh;min-height:220px}
-  .hud{padding:6px 10px;max-width:200px}
-  .hud b{font-size:12.5px}
-  .hud span{display:none}
+  .mapbar{padding:2px 2px 7px}
+  .mapbar b{font-size:13px}
+  .mapbar .sub{display:none}
   .legend{display:none}
   .rail{position:static;box-shadow:none;padding:4px 0 6px}
   .stage:first-of-type{padding-top:8px}
@@ -458,12 +458,12 @@ a:hover{text-decoration:underline}
       <div id="story"></div>
     </div>
     <aside class="map-col">
+      <div class="mapbar" id="hud">
+        <span class="k" id="hudNum">전체</span>
+        <b id="hudTitle">이탈리아 16박</b>
+        <span class="sub" id="hudSub">핀을 누르면 그 자리로 이동한다</span>
+      </div>
       <div class="map-shell">
-        <div class="hud" id="hud">
-          <div class="k" id="hudNum">전체</div>
-          <b id="hudTitle">이탈리아 16박</b>
-          <span id="hudSub">핀을 누르면 그 자리로 이동한다</span>
-        </div>
         <div id="map"></div>
         <div class="legend">
           <span><i class="m"></i>일정 지점</span>
@@ -712,7 +712,8 @@ const {PLACES, STAGES, FOODS, BOARDING, RENTAL, PLANS, PRICES, LODGING, LEDGER, 
     if (!used.has(k)) return;
     const p = PLACES[k];
     const m = L.marker(p.c, {icon:icon(k), keyboard:false, riseOnHover:true, zIndexOffset: p.k==='stay'?200:0});
-    m.bindPopup(popupHTML(k), {className:'rich', maxWidth:320, minWidth:302, offset:[0,-2], closeButton:true, autoPanPadding:[30,70]});
+    m.bindPopup(popupHTML(k), {className:'rich', maxWidth:320, minWidth:302, offset:[0,-2], closeButton:true,
+      autoPanPaddingTopLeft:L.point(26,120), autoPanPaddingBottomRight:L.point(26,80), keepInView:true});
     m.on('click', ()=>{
       setActive(k);
       hudShow(k);
