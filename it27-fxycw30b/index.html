@@ -180,7 +180,7 @@ a:hover{text-decoration:underline}
 .spot:hover{transform:translateY(-2px);box-shadow:var(--clay-hover)}
 .spot.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-wash),var(--clay)}
 .sim{position:relative;display:block;height:126px;background:var(--surface);overflow:hidden}
-.sim img{width:100%;height:100%;object-fit:cover}
+.sim img{width:100%;height:100%;object-fit:cover;object-position:center}
 .sim .bd{
   position:absolute;left:9px;top:9px;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.01em;
   padding:3px 8px;border-radius:980px;color:#fff;background:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.22);
@@ -191,7 +191,7 @@ a:hover{text-decoration:underline}
 .sd{font-size:11.5px;color:var(--ink-2);line-height:1.5}
 .sfood{display:flex;flex-direction:column;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid var(--hair)}
 .dishli{display:grid;grid-template-columns:44px minmax(0,1fr);gap:9px;align-items:start;text-align:left}
-.dishli img{width:44px;height:44px;border-radius:11px;object-fit:cover;background:var(--surface)}
+.dishli img{width:44px;height:44px;border-radius:11px;object-fit:cover;object-position:center;background:var(--surface)}
 .dt{min-width:0}
 .dt b{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
 .dt span{display:block;font-size:10.8px;color:var(--ink-3);line-height:1.46;margin-top:2px}
@@ -274,7 +274,7 @@ a:hover{text-decoration:underline}
 .leaflet-popup-tip{background:#fff;box-shadow:none}
 .pop{font-family:var(--sans)}
 .pop figure{margin:0;position:relative;height:146px;background:var(--surface);overflow:hidden}
-.pop figure img{width:100%;height:100%;object-fit:cover}
+.pop figure img{width:100%;height:100%;object-fit:cover;object-position:center}
 .pop figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.34),transparent 55%)}
 .pop .pk{
   position:absolute;left:12px;bottom:10px;z-index:2;font-size:10.5px;color:#fff;letter-spacing:.02em;
@@ -292,7 +292,7 @@ a:hover{text-decoration:underline}
 .pfood .plab{display:block;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;margin-bottom:7px}
 .pfood ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pfood li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:9px;align-items:start}
-.pfood img{width:46px;height:46px;border-radius:11px;object-fit:cover;background:var(--surface)}
+.pfood img{width:46px;height:46px;border-radius:11px;object-fit:cover;object-position:center;background:var(--surface)}
 .pfood b{display:block;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
 .pfood em{display:block;font-style:normal;font-size:10.8px;color:var(--ink-3);line-height:1.44;margin-top:2px}
 
@@ -346,7 +346,7 @@ a:hover{text-decoration:underline}
 .lodge{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay);display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s var(--ease);cursor:pointer;text-align:left;padding:0}
 .lodge:hover{transform:translateY(-2px);box-shadow:var(--clay-hover)}
 .lodge .im{position:relative;display:block;height:124px;overflow:hidden;background:var(--surface)}
-.lodge .im img{width:100%;height:100%;object-fit:cover}
+.lodge .im img{width:100%;height:100%;object-fit:cover;object-position:center}
 .lodge .im i{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:9.5px;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);padding:2px 7px;border-radius:980px}
 .lodge .lb{padding:13px 15px 15px}
 .lodge .when{font-size:11px;color:var(--blue-ink);font-weight:600;letter-spacing:.01em}
@@ -362,7 +362,7 @@ a:hover{text-decoration:underline}
 .dish{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay);cursor:pointer;text-align:left;padding:0;transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
 .dish:hover{transform:translateY(-3px);box-shadow:var(--clay-hover)}
 .dish .ph{display:block;position:relative;height:150px;overflow:hidden;background:var(--surface)}
-.dish img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.dish img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s var(--ease)}
 .dish:hover img{transform:scale(1.04)}
 .dish .db{display:block;padding:12px 14px 14px}
 .dish b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.35}
@@ -386,18 +386,21 @@ a:hover{text-decoration:underline}
 /* ── 사진 확대 라이트박스 ─────────────────────────── */
 .dishli img,.pfood img,.pop figure img,.sim img,.lodge .im img,.dish .ph img{cursor:zoom-in}
 .zoom{
-  position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;
+  position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;
   background:rgba(10,10,12,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
 }
 .zoom.open{display:flex}
 .zoom-card{
-  position:relative;margin:0;max-width:min(620px,94vw);max-height:92vh;background:#fff;border-radius:24px;
+  position:relative;margin:0 auto;max-width:min(620px,94vw);max-height:100%;background:#fff;border-radius:24px;
   overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);
   animation:lbin .22s var(--ease);
 }
-.zoom-stage{background:#0B0B0D;display:flex;align-items:center;justify-content:center;min-height:0}
-.zoom-stage img{display:block;width:auto;max-width:100%;max-height:min(58vh,540px);object-fit:contain}
-.zoom-cap{padding:15px 20px 18px;overflow:auto}
+.zoom-stage{background:#0B0B0D;display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto;overflow:hidden}
+.zoom-stage img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:min(100%,68dvh);
+  object-fit:contain;object-position:center;margin:0 auto;
+}
+.zoom-cap{flex:0 0 auto;padding:15px 20px 18px;overflow:auto;max-height:32dvh}
 .zoom-cap .nm{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .zoom-cap .rg{display:block;font-size:11.5px;color:var(--blue-ink);font-weight:600;margin-top:4px;letter-spacing:.01em}
 .zoom-cap .rg[hidden]{display:none}
@@ -410,12 +413,12 @@ a:hover{text-decoration:underline}
 .zoom-x:hover{background:rgba(0,0,0,.75)}
 html.zoom-open{overflow:hidden}
 html.zoom-open body{padding-right:var(--sbw,0px)}
-@keyframes lbin{from{opacity:0;transform:scale(.965) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lbin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (max-width:640px){
   .zoom{padding:12px}
-  .zoom-card{max-width:100%;max-height:94vh;border-radius:20px}
-  .zoom-stage img{max-height:52vh}
-  .zoom-cap{padding:13px 16px 16px}
+  .zoom-card{max-width:100%;border-radius:20px}
+  .zoom-stage img{max-height:min(100%,64dvh)}
+  .zoom-cap{padding:13px 16px 16px;max-height:30dvh}
   .zoom-cap .nm{font-size:16.5px}
   .zoom-cap p{font-size:13px}
 }
@@ -472,6 +475,7 @@ html.zoom-open body{padding-right:var(--sbw,0px)}
     display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.22);
   }
   .pip-btn:active{transform:scale(.94)}
+  .map-col.pip .pip-badge,.map-col.full .pip-badge{pointer-events:none}
   .pip-exp{right:8px;top:8px}
   .map-col.pip .leaflet-control-attribution{font-size:7.5px;line-height:1.1;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.78);padding:0 3px;border-radius:3px}
   .pip-min{left:8px;bottom:8px}
@@ -875,6 +879,11 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       hudShow(k);
       const s = stageOf.get(k);
       if (s !== undefined) setStage(s, false);
+      /* 작은 PIP/알약 상태에서 핀을 누르면 → 크게 열고 그 자리 팝업을 띄운다 */
+      if (narrow() && (pipMode === 'pip' || pipMode === 'min')){
+        setPip('full');
+        setTimeout(()=>{ try { if (markers[k] && !map._popup) markers[k].openPopup(); } catch(e){} }, 420);
+      }
     });
     m.addTo(map);
     markers[k] = m;
@@ -1016,10 +1025,29 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       map.fitBounds(ALL, {padding:[20,20], maxZoom:6.2, animate:false});
     }
   }
+  let pipTimer = 0;
+  /* 지도 상태 전환 시 잔재(팝업·비행 애니메이션·스크롤 감지 락)를 전부 청소한다 */
+  function pipResetState(){
+    try { map.stop(); } catch(e){}
+    closePop();
+    mapLock = 0;
+    popupGrace = 0;
+    mapCol.classList.remove('map-open');
+  }
+  /* PIP로 돌아올 때: 지금 화면에서 읽고 있는 구간으로 지도를 즉시 재동기화 */
+  function syncPipToScroll(){
+    const idx = activeIndex();
+    const st = idx < sections.length ? idx : -1;
+    if (st !== current) setStage(st, false);
+    if (st < 0) $$('.pin.on').forEach(el=>el.classList.remove('on'));
+    refitCurrent();
+  }
   function setPip(mode){
     if (!narrow()) mode = 'top';
     if (mode === pipMode) return;
-    if (mode !== 'top' && pipMode === 'top'){
+    const from = pipMode;
+    pipResetState();                                   // ← 확장/축소 어느 쪽이든 이전 상태를 남기지 않는다
+    if (mode !== 'top' && from === 'top'){
       pipSavedH = Math.round(mapCol.getBoundingClientRect().height);   // 자리(placeholder) 높이 보존
       mapCol.style.height = pipSavedH + 'px';
     }
@@ -1033,11 +1061,17 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     pipMode = mode;
     syncMetrics();
     map.invalidateSize({animate:false});
-    setTimeout(()=>{ map.invalidateSize({animate:false}); refitCurrent(); }, 120);
+    clearTimeout(pipTimer);
+    pipTimer = setTimeout(()=>{                       // #map 높이 트랜지션(.28s)이 끝난 뒤 한 번 더
+      map.invalidateSize({animate:false});
+      try { map.dragging.enable(); map.touchZoom.enable(); map.doubleClickZoom.enable(); } catch(e){}
+      if (mode === 'pip') syncPipToScroll();
+      else refitCurrent();
+    }, 340);
   }
-  $('#pipExp').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('full'); });
-  $('#pipMin').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('min'); });
-  $('#pipClose').addEventListener('click', e=>{ e.stopPropagation(); closePop(); setPip('pip'); });
+  $('#pipExp').addEventListener('click', e=>{ e.stopPropagation(); setPip('full'); });
+  $('#pipMin').addEventListener('click', e=>{ e.stopPropagation(); setPip('min'); });
+  $('#pipClose').addEventListener('click', e=>{ e.stopPropagation(); setPip('pip'); });
   if (pipPillEl) pipPillEl.addEventListener('click', e=>{ e.stopPropagation(); setPip('pip'); });
   /* 유튜브 PIP처럼 PIP 카드를 탭하면 크게 */
   $('.map-shell').addEventListener('click', e=>{
@@ -1059,7 +1093,6 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
         lbPlace = $('#lbPlace'), lbDesc = $('#lbDesc'), lbX = $('#lbX');
   let lbReturn = null, lbOpenNow = false;
   lbImg.addEventListener('load', ()=>{
-    if (!lbOpenNow) return;
     const cap = Math.min(620, innerWidth - 24);
     const w = Math.max(Math.min(lbImg.naturalWidth || cap, cap), Math.min(340, cap));
     lbCard.style.maxWidth = Math.round(w) + 'px';
@@ -1068,6 +1101,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     if (lbOpenNow) return;
     lbOpenNow = true;
     lbReturn = document.activeElement;
+    const capEl = $('.zoom-cap'); if (capEl) capEl.scrollTop = 0;
     const sbw = Math.max(0, innerWidth - document.documentElement.clientWidth);
     document.documentElement.style.setProperty('--sbw', sbw + 'px');
     document.documentElement.classList.add('zoom-open');
