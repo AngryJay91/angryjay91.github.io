@@ -1433,14 +1433,23 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     m.bindPopup(popupHTML(k), {className:'rich', maxWidth:330, minWidth:300, maxHeight: innerWidth <= 980 ? 440 : 430, offset:[0,-2],
       keepInView:false, autoPanPaddingTopLeft:L.point(20,74), autoPanPaddingBottomRight:L.point(20,52)});
     m.on('click', ()=>{
+      const tinyPip = narrow() && (pipMode === 'pip' || pipMode === 'min');
+      /* 열려 있던 핀을 다시 눌러 Leaflet 이 팝업을 닫은 경우 → 포커스도 함께 해제 */
+      if (!tinyPip && !m.isPopupOpen()){ blurFocus(); return; }
+      focusKey = k; focusSeq++;
       setActive(k);
       hudShow(k);
       const s = stageOf.get(k);
       if (s !== undefined) setStage(s, false);
       /* 작은 PIP/알약 상태에서 핀을 누르면 → 크게 열고 그 자리 팝업을 띄운다 */
-      if (narrow() && (pipMode === 'pip' || pipMode === 'min')){
+      if (tinyPip){
         setPip('full');
-        setTimeout(()=>{ try { if (markers[k] && !map._popup) markers[k].openPopup(); } catch(e){} }, 420);
+        const seq = focusSeq;
+        setTimeout(()=>{ try {
+          if (seq !== focusSeq || focusKey !== k) return;
+          if (!narrow() || pipMode !== 'full') return;
+          if (!curPopup() && markers[k]) markers[k].openPopup();
+        } catch(e){} }, 420);
       }
     });
     m.addTo(map);
@@ -1487,11 +1496,32 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     });
   }
 
+  /* ── 지도 포커스 상태 ─────────────────────────────
+     한 장소에 고정된 핀(.on)·HUD·팝업은 하나로 묶인다. 팝업이 닫히면(×·지도 빈 곳·스크롤·PIP 복귀)
+     선택과 HUD 고정도 함께 풀어, 다른 카드를 열지 않아도 지도가 과거 핀에 머물지 않게 한다. */
+  let focusKey = null;   // 현재 포커스된 장소 키 (없으면 null)
+  let focusSeq = 0;      // 포커스가 바뀔 때마다 증가 — 지연된 팝업 열기 경합을 막는다
+  function clearActive(){
+    $$('.pin.on,.leg.on,.spot.on,.pktap.on').forEach(el=>el.classList.remove('on'));
+  }
+  function blurFocus(){
+    focusKey = null;
+    focusSeq++;
+    clearActive();
+    hudStage(current);
+  }
+
   /* ── 지도·스크롤 락 ─────────────────────────────── */
   let mapLock = 0;      // 프로그램 이동 중 스크롤 감지가 지도를 덮어쓰지 않게
   let popupGrace = 0;   // 팝업을 연 직후 잠깐 감지를 쉰다
   const lockMap = ms => { mapLock = Date.now() + ms; };
-  function closePop(){ if (map._popup) map.closePopup(); }
+  const curPopup = () => (map._popup && map.hasLayer(map._popup)) ? map._popup : null;
+  function closePop(){ const p = curPopup(); if (p) map.closePopup(p); }
+  function popupKey(pop){
+    if (!pop) return null;
+    for (const k in markers){ const m = markers[k]; if (m && m.getPopup && m.getPopup() === pop) return k; }
+    return null;
+  }
 
   /* ── 대체 후보지 아코디언 ──────────────────────── */
   function setAlt(sid, on){
@@ -1512,9 +1542,13 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
 
   function focus(key){
     const p = PLACES[key]; if (!p) return;
+    /* 이미 포커스된 장소(주차장 행 포함)를 다시 누르면 포커스·팝업을 닫는다(토글) */
+    if (focusKey === key){ closePop(); blurFocus(); return; }
     revealSpot(key);
     lockMap(1000);
     popupGrace = Date.now() + 750;
+    focusKey = key;
+    const seq = ++focusSeq;
     setActive(key);
     hudShow(key);
     closePop();
@@ -1525,7 +1559,9 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     const canPopup = !narrow() || pipMode === 'top' || pipMode === 'full';
     if (m && canPopup){
       let opened = false;
-      const open = ()=>{ if (opened) return; opened = true; m.openPopup(); popupGrace = Date.now() + 750; };
+      const open = ()=>{ if (opened) return; opened = true;
+        if (seq !== focusSeq || focusKey !== key) return;      // 그새 포커스가 바뀌거나 해제됐다
+        m.openPopup(); popupGrace = Date.now() + 750; };
       setTimeout(open, dur + 120);
     }
   }
@@ -1555,7 +1591,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   function setStage(i, fly){
     if (i === current) return;
     current = i;
-    if (fly) closePop();                    // ← 구간이 바뀌면 열린 팝업부터 닫는다
+    if (fly){ closePop(); if (focusKey !== null) blurFocus(); }   // ← 구간이 바뀌면 열린 팝업·포커스부터 푼다
     if (i < 0){
       hudStage(-1);
       railBtns.forEach(b=>b.setAttribute('aria-current','false'));
@@ -1582,6 +1618,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
   }
   function fitAll(){
     closePop();
+    if (focusKey !== null) blurFocus();
     current = -1; hudStage(-1);
     railBtns.forEach(b=>b.setAttribute('aria-current','false'));
     lockMap(1400);
@@ -1792,9 +1829,9 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       mapCol.classList.remove('pip','full','min','map-open');
       mapCol.style.height = '';
     }
-    /* 축소/PIP 복귀 시 선택(핀 링·라벨, 본문 하이라이트)을 남기지 않는다 */
-    if (mode === 'pip' || mode === 'min') $$('.pin.on,.leg.on,.spot.on,.pktap.on').forEach(el=>el.classList.remove('on'));
     pipMode = mode;
+    /* 축소/PIP 복귀 시 선택(핀 링·라벨, 본문 하이라이트)·포커스·HUD 고정을 남기지 않는다 */
+    if (mode === 'pip' || mode === 'min') blurFocus();
     syncMetrics();
     map.invalidateSize({animate:false});
     clearTimeout(pipTimer);
@@ -1937,10 +1974,14 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     }
     const go = e.target.closest && e.target.closest('[data-go]');
     if (go){ goStage(+go.dataset.go); return; }
-    /* 주차장 행 → 지도로: 모바일 PIP·알약 상태면 먼저 크게 열고 그 좌표로 날아가 팝업을 띄운다 */
+    /* 주차장 행 → 지도로: 모바일 PIP·알약 상태면 먼저 크게 열고 그 좌표로 날아가 팝업을 띄운다.
+       같은 행을 다시 누르면 focus() 안에서 토글로 닫힌다. */
     const pk = e.target.closest && e.target.closest('.pktap[data-place]');
     if (pk && pk.dataset.place){
-      if (narrow() && (pipMode === 'pip' || pipMode === 'min')){ setPip('full'); setTimeout(()=>focus(pk.dataset.place), 420); }
+      if (narrow() && (pipMode === 'pip' || pipMode === 'min')){
+        setPip('full');
+        setTimeout(()=>{ if (narrow() && pipMode === 'full') focus(pk.dataset.place); }, 420);
+      }
       else focus(pk.dataset.place);
       return;
     }
@@ -1950,7 +1991,7 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
 
   /* ── popup ↔ mobile map ────────────────────────── */
   map.on('popupopen', e=>{ popupGrace = Date.now() + 750;
-    if (narrow() && (pipMode === 'pip' || pipMode === 'min')){ map.closePopup(); return; }   // 작은 PIP 창에는 팝업을 띄우지 않는다
+    if (narrow() && (pipMode === 'pip' || pipMode === 'min')){ closePop(); return; }   // 작은 PIP 창에는 팝업을 띄우지 않는다
     if (narrow() && pipMode === 'top' && !mapCol.classList.contains('map-open')){
       mapCol.classList.add('map-open');                                                     // 상단 풀 지도에서는 팝업이 들어가게 키운다
       map.invalidateSize({animate:false});
@@ -1971,7 +2012,18 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
       }
     }, narrow() ? 340 : 0);
   });
-  map.on('popupclose', ()=>{
+  map.on('popupclose', e=>{
+    /* 팝업이 닫히면(우상단 ×·지도 빈 곳 클릭·프로그램 닫기) 그 핀의 포커스(.on·HUD 고정)도 함께 푼다.
+       Leaflet 은 popupclose 를 레이어 제거 직전에 쏘므로(그 순간 map._popup 이 아직 살아 있다) 한 틱 뒤에
+       실제로 닫혔는지 확인한다. 다른 핀으로 포커스가 옮겨갔거나 새 팝업이 떠 있으면 건드리지 않는다. */
+    const closedKey = popupKey(e.popup);
+    const seq = focusSeq;
+    setTimeout(()=>{
+      if (seq !== focusSeq) return;                                  // 그새 포커스가 바뀌었다
+      if (focusKey === null || closedKey === null || focusKey !== closedKey) return;
+      if (curPopup()) return;                                        // 새 팝업이 떠 있다
+      blurFocus();
+    }, 0);
     if (!narrow() || !mapCol.classList.contains('map-open')) return;
     mapCol.classList.remove('map-open');
     syncMetrics();
@@ -2021,15 +2073,18 @@ const {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODG
     requestAnimationFrame(()=>{
       const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
       bar.style.width = (max>0? Math.min(1, h.scrollTop/max)*100:0)+'%';
+      /* 스크롤바 드래그 등 휠·터치 이벤트 없이 본문이 스크롤돼도 열린 팝업은 닫는다 */
+      if (curPopup() && Date.now() >= popupGrace) closePop();
       detect(); syncSecTabs(); syncDayPick(); ticking=false;
     });
   }, {passive:true});
 
-  /* 사용자가 직접 스크롤하면 열린 팝업을 즉시 닫고 감지를 되살린다 */
+  /* 사용자가 직접 스크롤하면 열린 팝업을 즉시 닫고 포커스·감지를 되살린다 */
   function userScroll(e){
     if (e && e.target && e.target.closest && e.target.closest('.map-shell')) return;
     popupGrace = 0; mapLock = 0;
     closePop();
+    if (focusKey !== null) blurFocus();   // 팝업이 아직 뜨기 전이어도 지연 열기를 취소하고 선택을 푼다
   }
   addEventListener('wheel', userScroll, {passive:true});
   addEventListener('touchmove', userScroll, {passive:true});
