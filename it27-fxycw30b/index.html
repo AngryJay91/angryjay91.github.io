@@ -1260,7 +1260,7 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
       ${gmAct(k)}
     </li>`;
   }
-  const SUBCOUNT = { Sights:['sight','sights'], Dining:['dining','dining'], Groceries:['grocery','groceries'], Stay:['stay','stays'], City:['city','cities'], Alt:['option','options'], Winery:['winery','wineries'], Kids:['kid','kids'] };
+  const SUBCOUNT = { Sights:['sight','sights'], Dining:['dining','dining'], Groceries:['grocery','groceries'], Stay:['stay','stays'], City:['city','cities'], Alt:['option','options'], Winery:['winery','wineries'], Kids:['kid spot','kid spots'] };
   const subCount = (t, n) => LANG === 'en'
     ? `${n} ${(SUBCOUNT[t] || [t.toLowerCase(), t.toLowerCase()])[n === 1 ? 0 : 1]}`
     : `${t} ${n}`;
