@@ -248,7 +248,7 @@ main{padding-bottom:8px}
   <div class="nav-in">
     <a class="back" href="./" aria-label="일정으로 돌아가기"><span class="ar" aria-hidden="true">←</span>일정으로</a>
     <h1 class="ttl">결제 가계부</h1>
-    <span class="nav-meta" id="navMeta">14건 · 12/24</span>
+    <span class="nav-meta" id="navMeta">14건 · 12/24 20:13</span>
   </div>
 </header>
 
@@ -262,8 +262,8 @@ main{padding-bottom:8px}
       </div>
       <div class="sum-i">
         <span class="k">유로 결제 <em id="cntEur">6건</em></span>
-        <b class="v" id="sumEur">€480.36</b>
-        <span class="d">현장결제 €311.36 + 투어 €169.00</span>
+        <b class="v" id="sumEur">€515.41</b>
+        <span class="d">현장결제 €356.41 + 투어 €159.00</span>
       </div>
     </div>
     <p class="sum-cb">캐시백 예정 <b id="sumCb">₩92,344</b> <span>· 결제 총액에 미차감</span></p>
@@ -312,8 +312,8 @@ main{padding-bottom:8px}
   <div class="mtotal" id="mtotal"></div>
 
   <footer class="foot">
-    <span><b>노션 원본 기준</b> · 2026-12-24 추출 · 14건</span>
-    <span>바티칸 입장권은 노션에서 태그 '숙소'로 저장되어 있어 그대로 두었다.</span>
+    <span><b>노션 원본 기준</b> · 2026-12-24 20:13 추출 · 14건</span>
+    <span>노션 기재 총 예산 940만</span>
     <span>캐시백 예정액 ₩92,344은 결제 총액에서 차감하지 않았다.</span>
     <span>유로 금액은 원화로 환산하지 않았다.</span>
   </footer>
@@ -324,21 +324,21 @@ main{padding-bottom:8px}
   'use strict';
   var $ = function(s){ return document.querySelector(s); };
 
-  /* 노션 가계부 원본 14건 (2026-12-24 추출) — 숫자 임의 변경 금지 */
+  /* 노션 가계부 원본 14건 (2026-12-24 20:13 추출) — 숫자 임의 변경 금지 */
   var DATA = [
     { date:'2026-11-30', tag:'항공권',   desc:'ICN-FCO 터키항공 항공권*5 = $3,542.20 (20,841 캐시백 예정)',                                                    m:'터키항공',   krw:4793235, eur:null,   cb:20841 },
     { date:'2026-12-06', tag:'숙소',     desc:'Podere Pietreta(라디코파니) $156.34 + 도시세 €8 현장결제',                                                        m:'호텔스닷컴', krw:210193,  eur:8.00,   cb:null  },
     { date:'2026-12-09', tag:'숙소',     desc:'아말피 Airbnb 2박 €367.88',                                                                                        m:'에어비앤비', krw:541478,  eur:null,   cb:null  },
     { date:'2026-12-09', tag:'숙소',     desc:'모노폴리 2박 €212.42 + 도시세 €16 현장결제 (16,733 캐시백 예정)',                                                  m:'부킹닷컴',   krw:315372,  eur:16.00,  cb:16733 },
     { date:'2026-12-11', tag:'숙소',     desc:'나폴리 2박 €252 + 도시세 €48 현장결제 (39,587원 캐시백 예정)',                                                     m:'부킹닷컴',   krw:373692,  eur:48.00,  cb:39587 },
-    { date:'2026-12-15', tag:'숙소',     desc:'바티칸 입장권 1월 28일 08:00',                                                                                     m:'바티칸',     krw:160998,  eur:null,   cb:null  },
+    { date:'2026-12-15', tag:'액티비티', desc:'바티칸 입장권 1월 28일 08:00',                                                                                     m:'바티칸',     krw:160998,  eur:null,   cb:null  },
     { date:'2026-12-17', tag:'숙소',     desc:'몬타냐나 Airbnb 2박 €244',                                                                                         m:'에어비앤비', krw:361213,  eur:null,   cb:null  },
     { date:'2026-12-17', tag:'숙소',     desc:'로마 Airbnb 2박 €296',                                                                                             m:'에어비앤비', krw:438186,  eur:null,   cb:null  },
     { date:'2026-12-17', tag:'숙소',     desc:'팔롬바로 1박 €114.62 (15,183원 캐시백 예정)',                                                                       m:'부킹닷컴',   krw:169675,  eur:null,   cb:15183 },
-    { date:'2026-12-18', tag:'교통편',   desc:'유럽카 렌트카 Q5 SUV 16박&부스터카시트 + 추가운전자,스노우체인 €239.36 현장결제',                                  m:'클룩',       krw:1008300, eur:239.36, cb:null  },
+    { date:'2026-12-18', tag:'교통편',   desc:'유럽카 렌트카 Q5 SUV 16박 + 부스터카시트,추가운전자,스노우체인 €284.41 현장결제',                                  m:'클룩',       krw:1008300, eur:284.41, cb:null  },
     { date:'2026-12-18', tag:'준비물',   desc:'[선물] 헤라 옴므 2종세트, 듀이셀 마스크팩*2',                                                                       m:'신라면세점', krw:68184,   eur:null,   cb:null  },
     { date:'2026-12-21', tag:'준비물',   desc:'[선물] 설화수 자음 3종세트*2',                                                                                      m:'롯데면세점', krw:227389,  eur:null,   cb:null  },
-    { date:'2026-12-24', tag:'액티비티', desc:'Acetaia Villa San Donnino 발사믹 투어*5',                                                                           m:'San Donnino',krw:null,   eur:50.00,  cb:null  },
+    { date:'2026-12-24', tag:'액티비티', desc:'Acetaia Villa San Donnino 발사믹 투어*4',                                                                           m:'San Donnino',krw:null,   eur:40.00,  cb:null  },
     { date:'2026-12-24', tag:'액티비티', desc:'파가니 아틀리에 투어 성인1+유아1 €65, 자유관람 성인*3 €54',                                                         m:'PAGANI',     krw:null,    eur:119.00, cb:null  }
   ];
 
@@ -374,7 +374,7 @@ main{padding-bottom:8px}
   $('#cntKrw').textContent = DATA.filter(function(r){ return r.krw != null; }).length + '건';
   $('#cntEur').textContent = DATA.filter(function(r){ return r.eur != null; }).length + '건';
   $('#sumCb').textContent  = fKRW(DATA.reduce(function(s, r){ return s + (r.cb || 0); }, 0));
-  $('#navMeta').textContent = DATA.length + '건 · 12/24';
+  $('#navMeta').textContent = DATA.length + '건 · 12/24 20:13';
 
   /* ── 항목별 비중 (원화 기준) ── */
   (function renderCats(){
