@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>결제 가계부 · 이탈리아 2027</title>
+<meta name="description" content="이탈리아 2027 가족 여행 결제 가계부. 노션 원본 14건 기준.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071E3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --surface:#F5F5F7;
+  --surface-2:#FAFAFC;
+  --ink:#1D1D1F;
+  --ink-2:#6E6E73;
+  --ink-3:#86868B;
+  --line:rgba(0,0,0,.085);
+  --hair:rgba(0,0,0,.045);
+  --blue:#0071E3;
+  --blue-ink:#0066CC;
+  --blue-wash:rgba(0,113,227,.08);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --num:ui-rounded,"SF Pro Rounded",-apple-system,"Pretendard Variable",Pretendard,sans-serif;
+  --clay:0 1px 1px rgba(0,0,0,.03), 0 2px 6px -2px rgba(0,0,0,.05), 0 18px 38px -22px rgba(0,0,0,.22);
+  --nav-h:52px;
+  --pad:22px;
+  --wrap:1120px;
+  /* 항목 색 — Apple 블루 · 인디고 · 슬레이트 · 틸 (따뜻한 색 없음) */
+  --c-air:#0071E3;
+  --c-stay:#5856D6;
+  --c-trans:#64748B;
+  --c-act:#30B0C7;
+  --c-prep:#94A3B8;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:var(--blue-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit}
+
+/* ── 상단 바 ─────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:100;height:var(--nav-h);
+  background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--hair);
+}
+.nav-in{max-width:var(--wrap);margin:0 auto;height:100%;padding:0 var(--pad);display:flex;align-items:center;gap:12px}
+.back{
+  display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px 0 10px;border-radius:980px;
+  background:var(--blue-wash);color:var(--blue-ink);font-size:13px;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;flex:0 0 auto;transition:background .18s var(--ease);
+}
+.back:hover{background:rgba(0,113,227,.14);text-decoration:none}
+.back .ar{font-size:14px;line-height:1}
+.ttl{margin:0;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.nav-meta{margin-left:auto;font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:-.005em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ── 본문 ────────────────────────────────────────── */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+main{padding-bottom:8px}
+
+.sum{margin-top:22px;background:#fff;border:1px solid var(--hair);border-radius:20px;box-shadow:var(--clay);overflow:hidden}
+.sum-main{display:grid;grid-template-columns:1fr 1fr}
+.sum-i{padding:20px 24px 19px;min-width:0}
+.sum-i + .sum-i{border-left:1px solid var(--hair)}
+.sum-i .k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
+.sum-i .k em{font-style:normal;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sum-i .v{display:block;margin-top:6px;font-family:var(--num);font-size:clamp(26px,3vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.sum-i .d{display:block;margin-top:6px;font-size:12px;color:var(--ink-2);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.sum-cb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 24px;border-top:1px solid var(--hair);background:var(--surface-2);font-size:12px;color:var(--ink-2);letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.sum-cb b{font-family:var(--num);font-weight:700;color:var(--ink)}
+.sum-cb span{color:var(--ink-3)}
+
+/* ── 항목별 비중 ─────────────────────────────────── */
+.cats{margin-top:28px}
+.cats-head{display:flex;align-items:baseline;gap:8px;margin-bottom:11px}
+.cats-head h2{margin:0;font-size:14px;font-weight:700;letter-spacing:-.015em}
+.cats-head span{font-size:12px;color:var(--ink-3);letter-spacing:-.005em}
+.pbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--surface);gap:2px}
+.pbar i{display:block;min-width:3px;background:var(--c)}
+.cleg{list-style:none;margin:11px 0 0;padding:0}
+.cleg li{
+  display:grid;grid-template-columns:10px minmax(0,1fr) 44px 58px 128px;align-items:center;gap:10px;
+  padding:8px 2px;border-bottom:1px solid var(--hair);font-size:12.5px;letter-spacing:-.01em;
+}
+.cleg li:last-child{border-bottom:0}
+.cleg li i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cleg li b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cleg li .cn{font-size:11.5px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cleg li .cp{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.camt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;min-width:0}
+.camt b{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.camt em{font-style:normal;font-family:var(--num);font-variant-numeric:tabular-nums;font-size:11px;font-weight:500;color:var(--ink-3);white-space:nowrap}
+
+/* ── 필터 · 정렬 ─────────────────────────────────── */
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.chip{
+  display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;
+  background:var(--surface);border:1px solid transparent;font-size:13px;font-weight:600;
+  letter-spacing:-.015em;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  transition:background .18s var(--ease),color .18s var(--ease);
+}
+.chip em{font-style:normal;font-size:11px;font-weight:700;margin-left:5px;opacity:.55;font-variant-numeric:tabular-nums}
+.chip:hover{background:#ECECEF;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip[aria-pressed="true"] em{opacity:.72}
+.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sort{margin-left:auto;position:relative;display:inline-flex;align-items:center}
+.sort select{
+  appearance:none;-webkit-appearance:none;height:34px;padding:0 32px 0 13px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;
+  letter-spacing:-.015em;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;
+}
+.sort::after{
+  content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-4px;
+  border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);
+  transform:rotate(45deg);pointer-events:none;
+}
+.sort select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+
+/* ── 데스크톱 표 ─────────────────────────────────── */
+.tblwrap{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay)}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tbl th{
+  background:var(--surface);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);
+  text-align:left;padding:10px 16px;border-bottom:1px solid var(--hair);white-space:nowrap;
+}
+.tbl th.num{text-align:right}
+.tbl td{
+  padding:13px 16px;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.5;
+  vertical-align:middle;letter-spacing:-.01em;color:var(--ink);
+}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--surface-2)}
+.tbl .dt{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.tbl .desc{letter-spacing:-.015em}
+.tbl .m{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl td.num{
+  text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums;
+  font-weight:600;white-space:nowrap;font-size:13.5px;letter-spacing:-.01em;
+}
+.tbl td.num.krw{font-weight:700}
+.tbl td.num.na{color:var(--ink-3);font-weight:400}
+.tbl tfoot td{
+  padding:13px 16px;border-top:1px solid var(--line);border-bottom:0;background:var(--surface);
+  font-size:12.5px;font-weight:700;color:var(--ink);
+}
+.tbl tfoot td.num{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:14px;font-weight:700}
+.tbl tfoot .tlabel em{font-style:normal;font-weight:500;color:var(--ink-3);margin-left:6px}
+
+/* ── 태그 칩 ─────────────────────────────────────── */
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+.tg-air{color:#0066CC;background:rgba(0,113,227,.08)}
+.tg-stay{color:#4F46E5;background:rgba(88,86,214,.10)}
+.tg-trans{color:#475569;background:rgba(100,116,139,.13)}
+.tg-act{color:#0E7490;background:rgba(48,176,199,.13)}
+.tg-prep{color:#64748B;background:rgba(148,163,184,.18)}
+
+/* ── 모바일 원장 (데스크톱 숨김) ──────────────────── */
+.mledger,.mtotal{display:none}
+
+/* ── 안내 */ 
+.foot{
+  margin-top:34px;padding:16px 0 48px;border-top:1px solid var(--hair);
+  display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.65;
+  color:var(--ink-3);letter-spacing:-.005em;
+}
+.foot b{font-weight:600;color:var(--ink-2)}
+
+@media (max-width:640px){
+  :root{--nav-h:48px;--pad:16px}
+  .nav{height:48px}
+  .nav-in{padding:0 16px;gap:8px}
+  .back{height:30px;padding:0 11px 0 8px;font-size:12.5px}
+  .ttl{font-size:14px}
+  .nav-meta{font-size:11px}
+
+  .sum{margin-top:14px;border-radius:18px}
+  .sum-main{grid-template-columns:1fr}
+  .sum-i{padding:15px 16px 14px}
+  .sum-i + .sum-i{border-left:0;border-top:1px solid var(--hair)}
+  .sum-i .v{font-size:26px;margin-top:4px}
+  .sum-i .d{margin-top:4px;font-size:11.5px}
+  .sum-cb{padding:10px 16px;font-size:11.5px;gap:4px 6px}
+
+  .cats{margin-top:22px}
+  .cleg li{grid-template-columns:9px minmax(0,1fr) 34px 50px 104px;gap:8px;padding:8px 0;font-size:12px}
+  .cleg li .cn{font-size:11px}
+  .camt b{font-size:12.5px}
+
+  .ctrl{flex-direction:column;align-items:stretch;gap:10px;margin:20px 0 12px}
+  .chips{flex-wrap:wrap;gap:5px}
+  .chip{height:32px;padding:0 10px;font-size:12.5px}
+  .sort{margin-left:0;align-self:flex-end}
+
+  .tblwrap{display:none}
+  .mledger{display:block;border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--clay)}
+  .mrow{padding:11px 14px 12px;border-bottom:1px solid var(--hair)}
+  .mrow:last-child{border-bottom:0}
+  .mr-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .mr-date{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;letter-spacing:-.01em}
+  .mr-merch{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.015em}
+  .mr-bot{display:flex;align-items:flex-start;gap:10px;margin-top:5px}
+  .mr-desc{flex:1 1 auto;min-width:0;margin:0;font-size:12.5px;line-height:1.5;letter-spacing:-.015em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .mr-amt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-family:var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+  .mr-amt .a{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .mr-amt .b{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+
+  .mtotal{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding:13px 16px;border:1px solid var(--hair);border-radius:16px;background:var(--surface);
+  }
+  .mtotal .lb{font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .mtotal .lb em{font-style:normal;font-weight:500;color:var(--ink-3);margin-left:5px}
+  .mtotal .am{display:flex;flex-direction:column;align-items:flex-end;font-family:var(--num);font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}
+  .mtotal .am b{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .mtotal .am span{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+
+  .foot{margin-top:26px;font-size:11px;padding-bottom:30px}
+}
+@media (max-width:400px){
+  .nav-in{padding:0 14px;gap:6px}
+  :root{--pad:14px}
+  .ttl{font-size:13.5px}
+  .back{padding:0 10px 0 7px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="back" href="./" aria-label="일정으로 돌아가기"><span class="ar" aria-hidden="true">←</span>일정으로</a>
+    <h1 class="ttl">결제 가계부</h1>
+    <span class="nav-meta" id="navMeta">14건 · 12/24</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="sum" aria-label="결제 합계">
+    <div class="sum-main">
+      <div class="sum-i">
+        <span class="k">원화 결제 <em id="cntKrw">12건</em></span>
+        <b class="v" id="sumKrw">₩8,667,915</b>
+      </div>
+      <div class="sum-i">
+        <span class="k">유로 결제 <em id="cntEur">6건</em></span>
+        <b class="v" id="sumEur">€480.36</b>
+        <span class="d">현장결제 €311.36 + 투어 €169.00</span>
+      </div>
+    </div>
+    <p class="sum-cb">캐시백 예정 <b id="sumCb">₩92,344</b> <span>· 결제 총액에 미차감</span></p>
+  </section>
+
+  <section class="cats" aria-label="항목별 비중">
+    <div class="cats-head"><h2>항목별 비중</h2><span>원화 결제 기준 · 유로 결제는 제외</span></div>
+    <div class="pbar" id="pbar" role="img" aria-label="항목별 원화 결제 비중 막대"></div>
+    <ul class="cleg" id="cleg"></ul>
+  </section>
+
+  <div class="ctrl">
+    <div class="chips" id="chips" role="group" aria-label="태그 필터"></div>
+    <label class="sort">
+      <span class="vh">정렬</span>
+      <select id="sort" aria-label="정렬" title="금액 높은순은 원화 결제액 기준, 유로만 결제한 항목은 뒤에 유로 금액순">
+        <option value="new">최신순</option>
+        <option value="old">오래된순</option>
+        <option value="amt">금액 높은순</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="tblwrap" aria-label="결제 내역">
+    <table class="tbl">
+      <caption class="vh">이탈리아 2027 결제 내역</caption>
+      <colgroup>
+        <col style="width:108px"><col style="width:84px"><col><col style="width:116px"><col style="width:132px"><col style="width:104px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">결제 날짜</th>
+          <th scope="col">태그</th>
+          <th scope="col">내용</th>
+          <th scope="col">결제처</th>
+          <th scope="col" class="num">금액(원)</th>
+          <th scope="col" class="num">금액(EUR)</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+      <tfoot id="tfoot"></tfoot>
+    </table>
+  </section>
+
+  <section class="mledger" id="mledger" aria-label="결제 내역"></section>
+  <div class="mtotal" id="mtotal"></div>
+
+  <footer class="foot">
+    <span><b>노션 원본 기준</b> · 2026-12-24 추출 · 14건</span>
+    <span>바티칸 입장권은 노션에서 태그 '숙소'로 저장되어 있어 그대로 두었다.</span>
+    <span>캐시백 예정액 ₩92,344은 결제 총액에서 차감하지 않았다.</span>
+    <span>유로 금액은 원화로 환산하지 않았다.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* 노션 가계부 원본 14건 (2026-12-24 추출) — 숫자 임의 변경 금지 */
+  var DATA = [
+    { date:'2026-11-30', tag:'항공권',   desc:'ICN-FCO 터키항공 항공권*5 = $3,542.20 (20,841 캐시백 예정)',                                                    m:'터키항공',   krw:4793235, eur:null,   cb:20841 },
+    { date:'2026-12-06', tag:'숙소',     desc:'Podere Pietreta(라디코파니) $156.34 + 도시세 €8 현장결제',                                                        m:'호텔스닷컴', krw:210193,  eur:8.00,   cb:null  },
+    { date:'2026-12-09', tag:'숙소',     desc:'아말피 Airbnb 2박 €367.88',                                                                                        m:'에어비앤비', krw:541478,  eur:null,   cb:null  },
+    { date:'2026-12-09', tag:'숙소',     desc:'모노폴리 2박 €212.42 + 도시세 €16 현장결제 (16,733 캐시백 예정)',                                                  m:'부킹닷컴',   krw:315372,  eur:16.00,  cb:16733 },
+    { date:'2026-12-11', tag:'숙소',     desc:'나폴리 2박 €252 + 도시세 €48 현장결제 (39,587원 캐시백 예정)',                                                     m:'부킹닷컴',   krw:373692,  eur:48.00,  cb:39587 },
+    { date:'2026-12-15', tag:'숙소',     desc:'바티칸 입장권 1월 28일 08:00',                                                                                     m:'바티칸',     krw:160998,  eur:null,   cb:null  },
+    { date:'2026-12-17', tag:'숙소',     desc:'몬타냐나 Airbnb 2박 €244',                                                                                         m:'에어비앤비', krw:361213,  eur:null,   cb:null  },
+    { date:'2026-12-17', tag:'숙소',     desc:'로마 Airbnb 2박 €296',                                                                                             m:'에어비앤비', krw:438186,  eur:null,   cb:null  },
+    { date:'2026-12-17', tag:'숙소',     desc:'팔롬바로 1박 €114.62 (15,183원 캐시백 예정)',                                                                       m:'부킹닷컴',   krw:169675,  eur:null,   cb:15183 },
+    { date:'2026-12-18', tag:'교통편',   desc:'유럽카 렌트카 Q5 SUV 16박&부스터카시트 + 추가운전자,스노우체인 €239.36 현장결제',                                  m:'클룩',       krw:1008300, eur:239.36, cb:null  },
+    { date:'2026-12-18', tag:'준비물',   desc:'[선물] 헤라 옴므 2종세트, 듀이셀 마스크팩*2',                                                                       m:'신라면세점', krw:68184,   eur:null,   cb:null  },
+    { date:'2026-12-21', tag:'준비물',   desc:'[선물] 설화수 자음 3종세트*2',                                                                                      m:'롯데면세점', krw:227389,  eur:null,   cb:null  },
+    { date:'2026-12-24', tag:'액티비티', desc:'Acetaia Villa San Donnino 발사믹 투어*5',                                                                           m:'San Donnino',krw:null,   eur:50.00,  cb:null  },
+    { date:'2026-12-24', tag:'액티비티', desc:'파가니 아틀리에 투어 성인1+유아1 €65, 자유관람 성인*3 €54',                                                         m:'PAGANI',     krw:null,    eur:119.00, cb:null  }
+  ];
+
+  var TAGS = {
+    '항공권':   { k:'air',   c:'var(--c-air)' },
+    '숙소':     { k:'stay',  c:'var(--c-stay)' },
+    '교통편':   { k:'trans', c:'var(--c-trans)' },
+    '액티비티': { k:'act',   c:'var(--c-act)' },
+    '준비물':   { k:'prep',  c:'var(--c-prep)' }
+  };
+  var CHIPS = ['전체','항공권','숙소','교통편','액티비티','준비물'];
+  var BAR = ['항공권','숙소','교통편','준비물','액티비티'];   /* 원화 결제액 내림차순 */
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  var fKRW = function(n){ return '₩' + nf.format(n); };
+  var fEUR = function(n){ return '€' + Number(n).toFixed(2); };
+  var fDate = function(s){ return s.replace(/-/g, '.'); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+
+  var filter = '전체', sort = 'new';
+  var IDX = new Map(DATA.map(function(r,i){ return [r, i]; }));
+
+  function totals(rows){
+    var k = 0, e = 0;
+    rows.forEach(function(r){ k += r.krw || 0; e += r.eur || 0; });
+    return { k: k, e: Math.round(e * 100) / 100 };
+  }
+
+  /* ── 상단 합계 ── */
+  var ALL = totals(DATA);
+  $('#sumKrw').textContent = fKRW(ALL.k);
+  $('#sumEur').textContent = fEUR(ALL.e);
+  $('#cntKrw').textContent = DATA.filter(function(r){ return r.krw != null; }).length + '건';
+  $('#cntEur').textContent = DATA.filter(function(r){ return r.eur != null; }).length + '건';
+  $('#sumCb').textContent  = fKRW(DATA.reduce(function(s, r){ return s + (r.cb || 0); }, 0));
+  $('#navMeta').textContent = DATA.length + '건 · 12/24';
+
+  /* ── 항목별 비중 (원화 기준) ── */
+  (function renderCats(){
+    var by = {};
+    BAR.forEach(function(t){ by[t] = { krw:0, eur:0, n:0 }; });
+    DATA.forEach(function(r){ var b = by[r.tag]; b.krw += r.krw || 0; b.eur += r.eur || 0; b.n++; });
+    var bar = $('#pbar'), leg = $('#cleg'), barHtml = '', legHtml = '';
+    BAR.forEach(function(t){
+      var b = by[t], p = ALL.k ? (b.krw / ALL.k * 100) : 0;
+      if (b.krw > 0){
+        barHtml += '<i style="--c:' + TAGS[t].c + ';flex:' + p.toFixed(3) + ' 1 0"></i>';
+      }
+      legHtml += '<li style="--c:' + TAGS[t].c + '">'
+        + '<i aria-hidden="true"></i>'
+        + '<b>' + t + '</b>'
+        + '<span class="cn">' + b.n + '건</span>'
+        + '<span class="cp">' + p.toFixed(1) + '%</span>'
+        + '<span class="camt"><b>' + fKRW(b.krw) + '</b>' + (b.eur ? '<em>' + fEUR(b.eur) + '</em>' : '') + '</span>'
+        + '</li>';
+    });
+    bar.innerHTML = barHtml;
+    leg.innerHTML = legHtml;
+  })();
+
+  /* ── 필터 칩 ── */
+  (function renderChips(){
+    var counts = { '전체': DATA.length };
+    DATA.forEach(function(r){ counts[r.tag] = (counts[r.tag] || 0) + 1; });
+    $('#chips').innerHTML = CHIPS.map(function(t){
+      return '<button type="button" class="chip" data-tag="' + t + '" aria-pressed="' + (t === filter) + '">' + t + '<em>' + (counts[t] || 0) + '</em></button>';
+    }).join('');
+    $('#chips').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-tag]'); if (!b) return;
+      filter = b.dataset.tag;
+      Array.prototype.forEach.call(this.querySelectorAll('button[data-tag]'), function(x){
+        x.setAttribute('aria-pressed', String(x.dataset.tag === filter));
+      });
+      render();
+    });
+  })();
+
+  $('#sort').addEventListener('change', function(){ sort = this.value; render(); });
+
+  function filtered(){
+    var rows = DATA.filter(function(r){ return filter === '전체' || r.tag === filter; });
+    var cmp = {
+      'new': function(a,b){ return b.date.localeCompare(a.date) || (IDX.get(a) - IDX.get(b)); },
+      'old': function(a,b){ return a.date.localeCompare(b.date) || (IDX.get(a) - IDX.get(b)); },
+      'amt': function(a,b){
+        var ka = a.krw == null ? -1 : a.krw, kb = b.krw == null ? -1 : b.krw;
+        if (kb !== ka) return kb - ka;
+        var ea = a.eur || 0, eb = b.eur || 0;
+        if (eb !== ea) return eb - ea;
+        return IDX.get(a) - IDX.get(b);
+      }
+    }[sort];
+    return rows.slice().sort(cmp);
+  }
+
+  function tagChip(tag){
+    return '<span class="tag tg-' + TAGS[tag].k + '">' + tag + '</span>';
+  }
+
+  function render(){
+    var rows = filtered(), t = totals(rows);
+    var label = filter === '전체' ? '전체' : filter;
+    var kDisp = t.k ? fKRW(t.k) : '—';
+    var eDisp = t.e ? fEUR(t.e) : '—';
+
+    /* 데스크톱 표 */
+    $('#tbody').innerHTML = rows.map(function(r){
+      return '<tr>'
+        + '<td class="dt">' + fDate(r.date) + '</td>'
+        + '<td>' + tagChip(r.tag) + '</td>'
+        + '<td class="desc">' + esc(r.desc) + '</td>'
+        + '<td class="m">' + esc(r.m) + '</td>'
+        + '<td class="num krw' + (r.krw == null ? ' na' : '') + '">' + (r.krw == null ? '—' : fKRW(r.krw)) + '</td>'
+        + '<td class="num' + (r.eur == null ? ' na' : '') + '">' + (r.eur == null ? '—' : fEUR(r.eur)) + '</td>'
+        + '</tr>';
+    }).join('');
+    $('#tfoot').innerHTML = '<tr>'
+      + '<td class="tlabel" colspan="4">합계 <em>' + label + ' ' + rows.length + '건</em></td>'
+      + '<td class="num">' + kDisp + '</td>'
+      + '<td class="num">' + eDisp + '</td>'
+      + '</tr>';
+
+    /* 모바일 카드 */
+    $('#mledger').innerHTML = rows.map(function(r){
+      var amt;
+      if (r.krw != null){
+        amt = '<span class="a">' + fKRW(r.krw) + '</span>' + (r.eur != null ? '<span class="b">' + fEUR(r.eur) + '</span>' : '');
+      } else {
+        amt = '<span class="a">' + fEUR(r.eur) + '</span>';
+      }
+      return '<article class="mrow">'
+        + '<div class="mr-top"><span class="mr-date">' + fDate(r.date) + '</span>' + tagChip(r.tag) + '<span class="mr-merch">' + esc(r.m) + '</span></div>'
+        + '<div class="mr-bot"><p class="mr-desc">' + esc(r.desc) + '</p><div class="mr-amt">' + amt + '</div></div>'
+        + '</article>';
+    }).join('');
+
+    /* 모바일 합계 바 */
+    $('#mtotal').innerHTML = '<span class="lb">합계<em>' + label + ' ' + rows.length + '건</em></span>'
+      + '<span class="am">' + (t.k ? '<b>' + fKRW(t.k) + '</b>' : '') + (t.e ? '<span>' + fEUR(t.e) + '</span>' : '') + '</span>';
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -70,6 +70,12 @@ a:hover{text-decoration:underline}
 .nav-links a:hover{background:var(--surface);color:var(--ink);text-decoration:none}
 .nav-links a[aria-current="true"]{background:var(--ink);color:#fff}
 .nav-links a .lg{display:inline}
+/* ── 결제 가계부(한국어 전용) 입구 ─────────────────── */
+html.lang-en .ko-only{display:none!important}
+.nav-links a.nav-budget{color:var(--blue-ink);font-weight:600;background:var(--blue-wash);margin-left:4px}
+.nav-links a.nav-budget:hover{background:rgba(0,113,227,.14);color:var(--blue-ink)}
+.nav-links a.nav-budget .ar{font-size:12px;opacity:.7;margin-left:2px}
+.m-budget{display:none}
 .nav-btn{
   font-size:13px;padding:6px 13px;border-radius:980px;border:1px solid var(--line);
   background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .18s var(--ease);
@@ -956,6 +962,10 @@ html.mt-lock{overflow:hidden}
   .lang{margin-left:auto;padding:2px;gap:1px;border:.5px solid var(--line)}
   .lang button{padding:6px 9px 6px 7px;font-size:11.5px;gap:3px}
   .lang .fl{font-size:12px}
+  /* 결제 가계부(한국어 전용) 헤더 알약 — 48px 1행 유지, EN에서는 숨김 */
+  .m-budget{display:inline-flex;align-items:center;height:30px;margin-left:auto;padding:0 10px;border-radius:980px;background:var(--blue-wash);color:var(--blue-ink);font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;flex:0 0 auto}
+  .m-budget:hover{text-decoration:none}
+  .lang{margin-left:0}
 
   /* 하단 탭 바가 마지막 카드를 가리지 않게 본문 하단 여백 */
   main{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
@@ -1138,6 +1148,7 @@ html.mt-lock{overflow:hidden}
       <a href="#lodging" data-en="Stays">숙소</a>
       <a href="#food" data-en="Food">먹거리</a>
       <a href="#total" data-en="Overview">총람</a>
+      <a class="nav-budget ko-only" href="budget.html">결제 가계부 <span class="ar" aria-hidden="true">→</span></a>
     </nav>
     <div class="nav-day">
       <button class="nav-btn nav-daybtn" id="dayPick" type="button"
@@ -1151,11 +1162,13 @@ html.mt-lock{overflow:hidden}
           <a href="#lodging" data-en="Stays">숙소</a>
           <a href="#food" data-en="Food">먹거리</a>
           <a href="#total" data-en="Overview">총람</a>
+          <a class="ko-only" href="budget.html">결제 가계부</a>
         </div>
         <ul class="daypop-list" id="dayPopList"></ul>
       </div>
     </div>
     <button class="nav-btn" id="fitAll" type="button" data-en="Full map">전체 지도</button>
+    <a class="m-budget ko-only" href="budget.html" aria-label="결제 가계부">가계부</a>
     <div class="lang" id="langToggle" role="group" aria-label="Language / 언어">
       <button type="button" data-lang="ko" aria-pressed="true" title="한국어"><span class="fl" aria-hidden="true">🇰🇷</span>KO</button>
       <button type="button" data-lang="en" aria-pressed="false" title="English"><span class="fl" aria-hidden="true">🇺🇸</span>EN</button>
@@ -1389,11 +1402,27 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
           desc: 'January 13–29, 2027 — 16 nights, 17 days, in and out of Rome. Radicofani · Florence · Maranello · Roccascalegna · Monopoli · Amalfi · Naples · Rome. Itinerary, stays, food and map.' }
   };
   const CHROME = Array.from(document.querySelectorAll('[data-en],[data-en-aria]')).map(el => ({ el, html: el.innerHTML, aria: el.getAttribute('aria-label') }));
+  /* 한국어 전용 요소(결제 가계부 입구): EN 모드에서는 숨기고 텍스트·주소도 DOM에서 지운다 */
+  const KO_ONLY = Array.from(document.querySelectorAll('.ko-only')).map(el => ({ el, html: el.innerHTML, href: el.getAttribute('href'), aria: el.getAttribute('aria-label') }));
+  function applyKoOnly(){
+    const en = LANG === 'en';
+    document.documentElement.classList.toggle('lang-en', en);
+    KO_ONLY.forEach(({ el, html, href, aria }) => {
+      if (en){
+        el.hidden = true; el.innerHTML = ''; el.removeAttribute('href'); el.removeAttribute('aria-label');
+      } else {
+        el.hidden = false; el.innerHTML = html;
+        if (href != null) el.setAttribute('href', href);
+        if (aria != null) el.setAttribute('aria-label', aria);
+      }
+    });
+  }
   function applyChrome(){
     CHROME.forEach(({ el, html, aria }) => {
       if (el.hasAttribute('data-en')) el.innerHTML = LANG === 'en' ? el.getAttribute('data-en') : html;
       if (el.hasAttribute('data-en-aria')) el.setAttribute('aria-label', LANG === 'en' ? el.getAttribute('data-en-aria') : (aria || ''));
     });
+    applyKoOnly();
     document.documentElement.lang = LANG === 'en' ? 'en' : 'ko';
     document.title = META_I18N[LANG].title;
     const md = document.getElementById('metaDesc'); if (md) md.setAttribute('content', META_I18N[LANG].desc);
@@ -3218,7 +3247,7 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     firstPaint = false;
   }
   /* ── 섹션 탭(헤더 내비) 스크롤 스파이 ───────────── */
-  const secTabs = $$('.nav-links a, .daypop-secs a').map(a=>({a, el: document.querySelector(a.getAttribute('href'))})).filter(t=>t.el);
+  const secTabs = $$('.nav-links a, .daypop-secs a').map(a=>{const h=a.getAttribute('href')||''; return {a, el: h.charAt(0)==='#' ? document.querySelector(h) : null};}).filter(t=>t.el);
   let secTabCur = null;
   function syncSecTabs(){
     if (!secTabs.length) return;
