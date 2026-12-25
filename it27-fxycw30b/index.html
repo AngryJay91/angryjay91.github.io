@@ -1711,6 +1711,9 @@ body{font-variant-numeric:tabular-nums}
 .rail{scroll-padding-inline:20px 34px}
 .qbtn .ql{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:640px){.stage{width:100%;min-width:0}.qbar{min-width:0}#story{width:100%;min-width:0}}
+/* 테마 전환 순간 부드러운 색 전이 (전환 중에만 0.45s — 평소 호버·모션 트랜지션은 그대로) */
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease), fill .45s var(--ease), stroke .45s var(--ease), opacity .45s var(--ease) !important}
+@media (prefers-reduced-motion:reduce){html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:none !important}}
 
 /* ══════════════════════════════════════════════════════════════════════
    DUAL THEME — dark cinematic (default) ↔ light apple glass
@@ -4510,6 +4513,9 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     const de = document.documentElement;
     de.dataset.theme = t;
     de.style.colorScheme = t;
+    de.classList.add('theme-anim');
+    clearTimeout(setTheme._tm);
+    setTheme._tm = setTimeout(()=>de.classList.remove('theme-anim'), 620);
     const mc = document.getElementById('themeColor'); if (mc) mc.setAttribute('content', THEME_META[t]);
     applyTiles(t);
     if (persist){

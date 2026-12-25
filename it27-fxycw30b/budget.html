@@ -410,9 +410,12 @@ html[data-theme="light"] .tbl tfoot td{background:rgba(15,23,42,.035)}
 html[data-theme="light"] .mtotal{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,23,42,.04), inset 0 1px 0 rgba(255,255,255,.9)}
 html[data-theme="light"] .back{background:linear-gradient(180deg,rgba(0,113,227,.16),rgba(0,113,227,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(0,113,227,.12)}
 
+/* 테마 전환 순간 부드러운 색 전이 (전환 중에만 0.45s) */
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease), box-shadow .45s var(--ease), fill .45s var(--ease), opacity .45s var(--ease) !important}
 @media (max-width:640px){
   .theme-tog{width:30px;height:30px;font-size:13px}
 }
+@media (prefers-reduced-motion:reduce){html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:none !important}}
 @media (max-width:400px){
   .theme-tog{width:28px;height:28px;font-size:12px}
 }
@@ -669,6 +672,10 @@ html[data-theme="light"] .back{background:linear-gradient(180deg,rgba(0,113,227,
   }
   if (themeTog) themeTog.addEventListener('click', function(){
     var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    var de = document.documentElement;
+    de.classList.add('theme-anim');
+    clearTimeout(window.__themeAnimT);
+    window.__themeAnimT = setTimeout(function(){ de.classList.remove('theme-anim'); }, 620);
     paintTheme(t);
     try { localStorage.setItem('it27_theme', t); } catch(e){}
     try {
