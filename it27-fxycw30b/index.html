@@ -818,11 +818,12 @@ function drawLabels(){
     const p = PLACES[selKey];
     const pt = map.latLngToContainerPoint(p.c);
     let lb, sm;
-    if (STATE.place){ lb = p.n; sm = stripTags(p.m || '') || stripTags(p.d || '').slice(0, 44); }
+    const cutTxt = (x, n) => x.length > n ? x.slice(0, n - 1).replace(/\s+$/, '') + '…' : x;
+    if (STATE.place){ lb = p.n; sm = cutTxt(stripTags(p.m || '') || stripTags(p.d || ''), 44); }
     else {
       const st = STOPS[STATE.stop];
       lb = stopShort(st);
-      sm = ((st.t ? st.t + ' — ' : '') + (stripTags(st.d) || stripTags(p.m || ''))).slice(0, 46);
+      sm = cutTxt((st.t ? st.t + ' — ' : '') + (stripTags(st.d) || stripTags(p.m || '')), 46);
     }
     const w = Math.max(textW(lb, 11.5) * 1.12, textW(sm, 9.5) * 1.04) + 6;
     const h = 38;
