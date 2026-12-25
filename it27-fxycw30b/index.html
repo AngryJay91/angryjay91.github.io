@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="themeColor" content="#060B16">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=(q==='light'||q==='dark')?q:localStorage.getItem('it27_theme');var t=s==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='dark'?'#060B16':'#EEF2F8');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <title>이탈리아 2027 · 1.13–1.29 · 5인 16박 17일</title>
 <meta name="description" id="metaDesc" content="2027년 1월 13일–29일, 로마 인아웃 16박 17일. 라디코파니·피렌체·몬타냐나·로카스칼레냐·모노폴리·아말피·나폴리·로마. 일정·숙소·먹거리·지도.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071E3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='white'/%3E%3C/svg%3E">
@@ -1705,6 +1707,461 @@ body{font-variant-numeric:tabular-nums}
   .mt-stat{box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 0 0 1px rgba(15,23,42,.04)}
   .mt-grab{background:rgba(15,23,42,.2)}
 }
+
+.rail{scroll-padding-inline:20px 34px}
+.qbtn .ql{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.stage{width:100%;min-width:0}.qbar{min-width:0}#story{width:100%;min-width:0}}
+
+/* ══════════════════════════════════════════════════════════════════════
+   DUAL THEME — dark cinematic (default) ↔ light apple glass
+   (Raylie 시안 1·2 직계 · 전 탭·전 컴포넌트·지도 타일 통일)
+   ══════════════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{
+  --bg:#060B16;
+  --surface:rgba(148,163,184,.14);
+  --surface-2:rgba(148,163,184,.07);
+  --ink:#F8FAFC;
+  --ink-2:#CBD5E1;
+  --ink-3:#94A3B8;
+  --line:rgba(148,163,184,.3);
+  --hair:rgba(255,255,255,.085);
+  --blue:#3B82F6;
+  --blue-ink:#7CC0FF;
+  --blue-wash:rgba(96,165,250,.17);
+  --red:#FCA5A5;
+  --red-wash:rgba(248,113,113,.16);
+  --amber:#FCD34D;
+  --amber-wash:rgba(252,211,77,.14);
+  --clay:0 1px 1px rgba(0,0,0,.35), 0 2px 6px -2px rgba(0,0,0,.4), 0 24px 48px -24px rgba(0,0,0,.65);
+  --clay-hover:0 1px 1px rgba(0,0,0,.4), 0 8px 18px -6px rgba(0,0,0,.5), 0 32px 60px -26px rgba(0,0,0,.78);
+  --lg-fill:rgba(9,15,30,.64);
+  --lg-fill-strong:rgba(9,15,30,.78);
+  --lg-edge:rgba(255,255,255,.11);
+  --lg-ring:rgba(255,255,255,.05);
+  --dg-fill:rgba(15,25,46,.88);
+  --dg-edge:rgba(255,255,255,.2);
+  --glass:rgba(15,23,42,.62);
+  --rim:inset 0 1px 0 rgba(255,255,255,.15);
+  --bg-notch:#091120;
+  --on-bg:linear-gradient(180deg,#F8FAFC,#E2E8F0);
+  --on-ink:#0B1220;
+}
+html[data-theme="light"]{
+  --bg:#EEF2F8;
+  --surface:rgba(255,255,255,.64);
+  --surface-2:rgba(255,255,255,.48);
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#5F7085;
+  --line:rgba(15,23,42,.14);
+  --hair:rgba(15,23,42,.07);
+  --blue:#0071E3;
+  --blue-ink:#0066CC;
+  --blue-wash:rgba(0,113,227,.09);
+  --red:#E11D48;
+  --red-wash:rgba(225,29,72,.08);
+  --amber:#9A4E00;
+  --amber-wash:rgba(154,78,0,.1);
+  --clay:0 1px 1px rgba(15,23,42,.04), 0 2px 6px -2px rgba(15,23,42,.06), 0 18px 38px -22px rgba(15,23,42,.2);
+  --clay-hover:0 1px 1px rgba(15,23,42,.04), 0 4px 10px -3px rgba(15,23,42,.07), 0 26px 50px -24px rgba(15,23,42,.24);
+  --lg-fill:rgba(255,255,255,.72);
+  --lg-fill-strong:rgba(255,255,255,.84);
+  --lg-edge:rgba(255,255,255,.7);
+  --lg-ring:rgba(15,23,42,.05);
+  --dg-fill:rgba(17,24,39,.78);
+  --dg-edge:rgba(255,255,255,.2);
+  --glass:rgba(255,255,255,.72);
+  --rim:inset 0 1px 0 rgba(255,255,255,.92);
+  --bg-notch:#EDF1F8;
+  --on-bg:rgba(17,24,39,.82);
+  --on-ink:#FFFFFF;
+}
+
+/* ── ambient canvas (유리가 살아나는 배경 — 단색 금지) ─────────────── */
+html[data-theme="dark"] body{
+  background-color:#060B16;
+  background-image:
+    radial-gradient(1100px 720px at 6% -8%, rgba(24,58,132,.62), transparent 62%),
+    radial-gradient(920px 660px at 98% 2%, rgba(28,34,86,.58), transparent 64%),
+    radial-gradient(1100px 820px at 92% 98%, rgba(7,52,80,.46), transparent 62%),
+    radial-gradient(820px 560px at 0% 76%, rgba(18,32,80,.5), transparent 66%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-attachment:fixed;
+  background-size:auto,auto,auto,auto,180px 180px;
+}
+html[data-theme="light"] body{
+  background-color:#EEF2F8;
+  background-image:
+    radial-gradient(1000px 640px at 4% -6%, rgba(203,223,250,.95), transparent 62%),
+    radial-gradient(900px 620px at 100% 0%, rgba(230,222,250,.72), transparent 60%),
+    radial-gradient(960px 720px at 92% 100%, rgba(211,230,252,.82), transparent 62%),
+    radial-gradient(800px 560px at 0% 92%, rgba(244,246,252,.92), transparent 66%);
+  background-attachment:fixed;
+}
+html[data-theme="dark"] a{color:var(--blue-ink)}
+
+/* ── theme toggle (glass pill, 달/해) ───────────────────────────── */
+.theme-tog{
+  appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:34px;height:34px;padding:0;border-radius:999px;border:1px solid var(--lg-edge);
+  background:rgba(255,255,255,.62);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
+  box-shadow:0 1px 0 var(--lg-ring), inset 0 1px 0 rgba(255,255,255,.85), 0 6px 14px -10px rgba(15,23,42,.28);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.theme-tog:hover{border-color:rgba(0,113,227,.35);transform:translateY(-1px)}
+.theme-tog:active{transform:scale(.93)}
+.theme-tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tt-ic{display:block;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+html[data-theme="dark"] .theme-tog{background:rgba(30,41,59,.6);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 16px -4px rgba(96,165,250,.5), 0 6px 14px -10px rgba(0,0,0,.7)}
+html[data-theme="dark"] .theme-tog:hover{border-color:rgba(147,197,253,.55)}
+html[data-theme="dark"] .theme-tog .tt-sun{display:block}
+html[data-theme="dark"] .theme-tog .tt-moon{display:none}
+html[data-theme="light"] .theme-tog .tt-sun{display:none}
+html[data-theme="light"] .theme-tog .tt-moon{display:block}
+
+/* ── dark chrome: header · rail · dropdown ──────────────────────── */
+html[data-theme="dark"] .nav{background:rgba(7,12,26,.68);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.13), 0 12px 30px -24px rgba(0,0,0,.95)}
+html[data-theme="dark"] .nav-links a{color:#CBD5E1}
+html[data-theme="dark"] .nav-links a:hover{background:rgba(148,163,184,.16);color:#F8FAFC}
+html[data-theme="dark"] .nav-links a[aria-current="true"]{background:var(--on-bg);color:var(--on-ink);box-shadow:inset 0 1px 0 #fff, 0 8px 18px -10px rgba(0,0,0,.65)}
+html[data-theme="dark"] .nav-links a.nav-budget{background:linear-gradient(180deg,rgba(96,165,250,.26),rgba(96,165,250,.12));color:#93C5FD;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(96,165,250,.24), 0 0 18px -8px rgba(96,165,250,.6)}
+html[data-theme="dark"] .nav-links a.nav-budget:hover{background:rgba(96,165,250,.3);color:#BFDBFE}
+html[data-theme="dark"] .nav-btn{background:rgba(30,41,59,.58);border:1px solid rgba(255,255,255,.13);color:#E2E8F0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 6px 14px -10px rgba(0,0,0,.65)}
+html[data-theme="dark"] .nav-btn:hover{border-color:rgba(147,197,253,.5);color:#93C5FD}
+html[data-theme="dark"] .lang{background:rgba(30,41,59,.58);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-theme="dark"] .lang button{color:#CBD5E1}
+html[data-theme="dark"] .lang button:hover{color:#F8FAFC}
+html[data-theme="dark"] .lang button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-ink);box-shadow:0 1px 2px rgba(0,0,0,.45), 0 3px 9px -3px rgba(0,0,0,.55)}
+html[data-theme="dark"] .daypop{background:rgba(10,17,34,.93);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 24px 54px -24px rgba(0,0,0,.95), 0 2px 8px rgba(0,0,0,.4)}
+html[data-theme="dark"] .daypop-list button:hover{background:rgba(148,163,184,.14)}
+html[data-theme="dark"] .daypop-list button[aria-current="true"]{background:rgba(96,165,250,.18)}
+html[data-theme="dark"] .daypop-secs{border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-theme="dark"] .daypop-secs a{background:rgba(148,163,184,.14);color:#CBD5E1}
+html[data-theme="dark"] .daypop-secs a:hover{background:rgba(148,163,184,.24);color:#F8FAFC}
+html[data-theme="dark"] .daypop-secs a[aria-current="true"]{background:var(--on-bg);color:var(--on-ink)}
+
+html[data-theme="dark"] .railwrap{background:rgba(7,12,26,.62);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.13), 0 14px 28px -24px rgba(0,0,0,.85)}
+html[data-theme="dark"] .dbtn{background:rgba(30,41,59,.56);border:1px solid rgba(255,255,255,.13);color:#E2E8F0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-theme="dark"] .dbtn:hover{border-color:rgba(147,197,253,.5);color:#93C5FD}
+html[data-theme="dark"] .dbtn.ghost{background:rgba(148,163,184,.12);border-color:rgba(255,255,255,.08);color:#CBD5E1}
+html[data-theme="dark"] .dbtn.ghost:hover{background:rgba(148,163,184,.2);color:#F8FAFC}
+html[data-theme="dark"] .dbtn .n{color:#94A3B8}
+html[data-theme="dark"] .rail button{background:rgba(30,41,59,.5);border:1px solid rgba(255,255,255,.1);color:#CBD5E1;box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 6px 14px -12px rgba(0,0,0,.7)}
+html[data-theme="dark"] .rail button:hover{background:rgba(51,65,85,.72);color:#F8FAFC}
+html[data-theme="dark"] .rail button em{color:#94A3B8}
+html[data-theme="dark"] .rail button[aria-current="true"]{background:var(--on-bg);color:var(--on-ink);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff, 0 10px 22px -12px rgba(0,0,0,.85), 0 0 20px -4px rgba(147,197,253,.4)}
+html[data-theme="dark"] .rail button[aria-current="true"] em{color:rgba(11,18,32,.62)}
+
+/* ── radar (마감 · 체크인) ───────────────────────────────────────── */
+html[data-theme="dark"] .radar-list{background:rgba(13,21,40,.58);border-color:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .rd:hover{background:rgba(148,163,184,.12)}
+html[data-theme="dark"] .rd.next{background:linear-gradient(90deg,rgba(96,165,250,.16),rgba(96,165,250,.03))}
+html[data-theme="dark"] .rd.next .rdt{color:#7CC0FF}
+html[data-theme="dark"] .rd.next .rdb b{color:#7CC0FF}
+
+/* ── boarding mini banner (.bpm) & boarding strip (.bpstrip) ───── */
+html[data-theme="dark"] .bpm{background:linear-gradient(120deg,rgba(15,23,42,.74),rgba(11,19,38,.64));border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 12px 26px -20px rgba(0,0,0,.85), 0 0 24px -16px rgba(96,165,250,.55)}
+html[data-theme="dark"] .bpm::before{background:linear-gradient(180deg,#93C5FD,#38BDF8 55%,#0EA5E9);box-shadow:0 0 12px rgba(56,189,248,.65)}
+html[data-theme="dark"] .bpm-route{color:#F8FAFC}
+html[data-theme="dark"] .bpm-route i{color:#7DD3FC}
+html[data-theme="dark"] .bpm-code{background:rgba(96,165,250,.18);color:#93C5FD}
+html[data-theme="dark"] .bpm-pnr{color:#F8FAFC}
+html[data-theme="dark"] .bpm-meta{color:#CBD5E1}
+
+html[data-theme="dark"] .bpstrip{background:linear-gradient(120deg,rgba(16,27,52,.78) 0%,rgba(12,22,44,.68) 55%,rgba(15,34,60,.7) 100%);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 16px 34px -24px rgba(0,0,0,.9), 0 0 30px -18px rgba(96,165,250,.55)}
+html[data-theme="dark"] .bpstrip::before{background:linear-gradient(180deg,#93C5FD,#38BDF8 45%,#0EA5E9);box-shadow:0 0 12px rgba(56,189,248,.55)}
+html[data-theme="dark"] .bpstrip::after{background:var(--bg-notch);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .bp-ap{color:#F8FAFC}
+html[data-theme="dark"] .bp-line{border-top-color:rgba(125,211,252,.45)}
+html[data-theme="dark"] .bp-flight{color:#93C5FD}
+html[data-theme="dark"] .bp-perf{border-left-color:rgba(255,255,255,.2)}
+html[data-theme="dark"] .bp-perf::before,html[data-theme="dark"] .bp-perf::after{background:var(--bg-notch);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-theme="dark"] .bp-meta{color:#CBD5E1}
+html[data-theme="dark"] .bp-pnr{color:#F8FAFC}
+
+/* ── skeuomorphic pass deck: rim light on dark canvas ──────────── */
+html[data-theme="dark"] .tcard.leather{box-shadow:0 0 0 1px rgba(255,255,255,.09), 0 34px 56px -24px rgba(0,0,0,.9), 0 18px 30px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-theme="dark"] .tcard.carbon{box-shadow:0 0 0 1px rgba(255,255,255,.09), 0 30px 54px -24px rgba(0,0,0,.9), 0 14px 24px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="dark"] .tcard.titanium{box-shadow:0 0 0 1px rgba(226,232,240,.4), 0 30px 54px -24px rgba(0,0,0,.85), 0 14px 24px -16px rgba(0,0,0,.6), 0 0 34px -10px rgba(148,197,253,.35), inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="dark"] .tcap-k{color:#E2E8F0}
+html[data-theme="dark"] .tcap-v{color:#94A3B8}
+
+/* ── boarding passes 4장 (.pass) — dark glass boarding cards ───── */
+.passes .pass ul{position:relative}
+.passes .pass ul::before,.passes .pass ul::after{
+  content:"";position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg-notch);border:1px solid var(--hair);pointer-events:none;
+}
+.passes .pass ul::before{left:-27px}
+.passes .pass ul::after{right:-27px}
+html[data-theme="dark"] .passes .pass{
+  background:linear-gradient(155deg,rgba(18,30,58,.8) 0%,rgba(11,19,38,.72) 55%,rgba(14,28,52,.78) 100%);
+  border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.4), 0 22px 44px -26px rgba(0,0,0,.9), 0 0 32px -18px rgba(96,165,250,.45);
+}
+html[data-theme="light"] .passes .pass{
+  background:linear-gradient(155deg,rgba(255,255,255,.82) 0%,rgba(246,249,254,.7) 60%,rgba(236,243,252,.78) 100%);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.95), 0 18px 38px -28px rgba(15,23,42,.35);
+}
+html[data-theme="dark"] .passes .pass::before{background:linear-gradient(180deg,#93C5FD 0%,#38BDF8 48%,#1D4ED8 100%);box-shadow:0 0 14px rgba(56,189,248,.6)}
+html[data-theme="dark"] .pass .code{color:#F8FAFC}
+html[data-theme="dark"] .pass .route{color:#94A3B8}
+html[data-theme="dark"] .pass .times b{color:#F8FAFC}
+html[data-theme="dark"] .pass .times i{color:#38BDF8}
+html[data-theme="dark"] .pass .times .dur{color:#94A3B8}
+html[data-theme="dark"] .pass .cities{color:#CBD5E1}
+html[data-theme="dark"] .pass ul{border-top:1px dashed rgba(255,255,255,.2)}
+html[data-theme="dark"] .pass li{color:#94A3B8}
+html[data-theme="dark"] .pass li::before{background:#64748B}
+html[data-theme="dark"] .passes .pass ul::before,html[data-theme="dark"] .passes .pass ul::after{background:var(--bg-notch);border-color:rgba(255,255,255,.12)}
+
+html[data-theme="dark"] .codecopy{background:rgba(30,41,59,.55);border:1px solid rgba(255,255,255,.13);color:#F8FAFC;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 6px 14px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .codecopy:hover{background:rgba(51,65,85,.72);border-color:rgba(147,197,253,.45)}
+html[data-theme="dark"] .codecopy i{color:#93C5FD}
+
+/* ── cards-2 · rental · vatican ticket · prices ────────────────── */
+html[data-theme="dark"] .card{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 44px -28px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+html[data-theme="dark"] .vticket{background:rgba(30,41,59,.45);border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .vticket::before{background:#F87171;box-shadow:0 0 12px rgba(248,113,113,.7)}
+html[data-theme="dark"] .vtag{background:#E11D48;color:#fff}
+html[data-theme="dark"] .vwhen b{color:#FCA5A5}
+html[data-theme="dark"] .vwhen span{color:#FCA5A5;opacity:.9}
+html[data-theme="dark"] .vkv,html[data-theme="dark"] .vcode,html[data-theme="dark"] .vroute{border-top-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .tel-row a{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;box-shadow:0 6px 16px -8px rgba(37,99,235,.85), inset 0 1px 0 rgba(255,255,255,.28)}
+html[data-theme="dark"] .tel-row a:hover{background:linear-gradient(180deg,#60A5FA,#3B82F6);color:#fff}
+html[data-theme="dark"] .prices,html[data-theme="dark"] .price{border-color:rgba(255,255,255,.08)}
+
+/* ── day accordion · timeline legs ─────────────────────────────── */
+html[data-theme="dark"] .day{
+  background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(0,0,0,.4), 0 18px 36px -26px rgba(0,0,0,.9);
+}
+html[data-theme="dark"] .day.hit{border-color:rgba(96,165,250,.55);box-shadow:0 0 0 3px var(--blue-wash), var(--clay)}
+html[data-theme="dark"] .legs > li + li{border-top-color:rgba(255,255,255,.07)}
+html[data-theme="dark"] .leg:hover{background:rgba(148,163,184,.1)}
+html[data-theme="dark"] .leg.on{background:rgba(96,165,250,.16)}
+html[data-theme="dark"] .leg.hdr{background:rgba(148,163,184,.08);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .leg .t{color:#60A5FA}
+html[data-theme="dark"] .leg.plain .t{color:#94A3B8}
+html[data-theme="dark"] .leg.res .t{color:#FCA5A5;background:rgba(248,113,113,.16);border:1px solid rgba(248,113,113,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 14px -4px rgba(248,113,113,.55)}
+html[data-theme="dark"] .prow{border-bottom-color:rgba(255,255,255,.05)}
+html[data-theme="dark"] .prow .pt.res{color:#FCA5A5;background:rgba(248,113,113,.16);border:1px solid rgba(248,113,113,.34)}
+html[data-theme="dark"] .reskey i{background:#F87171;box-shadow:0 0 0 3px rgba(248,113,113,.22), 0 0 10px rgba(248,113,113,.65)}
+html[data-theme="dark"] .dchev{background:rgba(148,163,184,.14)}
+html[data-theme="dark"] .day-top:hover .dchev{background:rgba(148,163,184,.24)}
+html[data-theme="dark"] .dchev::before{border-color:#94A3B8}
+html[data-theme="dark"] .plan{background:rgba(15,23,42,.5);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .plan-head{background:rgba(148,163,184,.07);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .plan-foot{background:rgba(148,163,184,.07);border-top-color:rgba(255,255,255,.08)}
+
+/* ── immersive hero cards (.spot.base) · alt / sub lists ───────── */
+html[data-theme="dark"] .spot{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 22px 44px -30px rgba(0,0,0,.85)}
+html[data-theme="dark"] .spot.base{
+  background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 44px -30px rgba(0,0,0,.9);
+}
+html[data-theme="dark"] .spot.base:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(147,197,253,.22), 0 28px 54px -28px rgba(0,0,0,.95)}
+html[data-theme="dark"] .spot.base .sim{background:#081120}
+html[data-theme="dark"] .spot.base .sim::after{background:linear-gradient(to top,rgba(4,9,20,.95) 0%,rgba(5,12,26,.6) 26%,rgba(6,16,36,.12) 54%,rgba(6,16,36,0) 74%)}
+html[data-theme="dark"] .spot.base .sim::before{border-top-color:rgba(125,211,252,.5);filter:drop-shadow(0 0 8px rgba(56,189,248,.55))}
+html[data-theme="dark"] .spot.base .sbody{background:rgba(10,18,36,.58);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 18px 38px -22px rgba(0,0,0,.85)}
+html[data-theme="dark"] .sim .bd{background:linear-gradient(180deg,#3B82F6,#2563EB)}
+html[data-theme="dark"] .sim .bd.alt{background:rgba(161,98,7,.92)}
+html[data-theme="dark"] .spot > .sacts .act{color:#93C5FD}
+html[data-theme="dark"] .tag,html[data-theme="dark"] .stag{background:rgba(148,163,184,.18);color:#CBD5E1}
+html[data-theme="dark"] .srow[data-sk="wine"] .stag{color:#FCD34D;background:rgba(252,211,77,.14)}
+html[data-theme="dark"] .srow[data-sk="shop"] .stag{color:#86EFAC;background:rgba(74,222,128,.13)}
+html[data-theme="dark"] .srow[data-sk="stay"] .stag{color:#93C5FD;background:rgba(96,165,250,.17)}
+html[data-theme="dark"] .srow[data-sk="kid"] .stag{color:#C4B5FD;background:rgba(167,139,250,.15)}
+html[data-theme="dark"] .srow > .act{color:#93C5FD}
+html[data-theme="dark"] .altbar{background:rgba(148,163,184,.08);border-color:rgba(255,255,255,.1);color:#CBD5E1}
+html[data-theme="dark"] .altbar:hover{background:rgba(148,163,184,.14);border-color:rgba(147,197,253,.35)}
+html[data-theme="dark"] .altbar .cv{border-color:#94A3B8}
+html[data-theme="dark"] .pkn b{text-decoration-color:rgba(255,255,255,.28)}
+html[data-theme="dark"] .pkpin{background:rgba(15,23,42,.85);border-color:rgba(148,163,184,.85);color:#CBD5E1}
+html[data-theme="dark"] .pktap:hover .pkpin,html[data-theme="dark"] .pktap.on .pkpin{border-color:#93C5FD;color:#93C5FD}
+html[data-theme="dark"] .pkpin{border-color:rgba(148,163,184,.85)}
+html[data-theme="dark"] .spot.base .stag{background:rgba(148,163,184,.18);color:#CBD5E1}
+html[data-theme="dark"] .spot.base .srow[data-sk="wine"] .stag{background:rgba(96,165,250,.18);color:#93C5FD}
+html[data-theme="dark"] .spot.base .srow[data-sk="kid"] .stag{background:rgba(167,139,250,.18);color:#C4B5FD}
+html[data-theme="dark"] .spot.base .srow[data-sk="shop"] .stag{background:rgba(74,222,128,.14);color:#86EFAC}
+html[data-theme="dark"] .spot.base .srow[data-sk="stay"] .stag{background:rgba(226,232,240,.16);color:#E2E8F0}
+html[data-theme="dark"] .spot.base .srow > .act{color:#93C5FD}
+
+/* ── lodging · food · ledger ───────────────────────────────────── */
+html[data-theme="dark"] .lodge{background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13), 0 22px 44px -28px rgba(0,0,0,.85)}
+html[data-theme="dark"] .lodge:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 0 0 1px rgba(147,197,253,.25), 0 28px 54px -26px rgba(0,0,0,.95)}
+html[data-theme="dark"] .lodge.hit{border-color:rgba(96,165,250,.5);box-shadow:0 0 0 3px var(--blue-wash), var(--clay)}
+html[data-theme="dark"] .lodge .im{background:rgba(30,41,59,.5)}
+html[data-theme="dark"] .dish{background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13), 0 22px 44px -28px rgba(0,0,0,.85)}
+html[data-theme="dark"] .dish:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.17), 0 0 0 1px rgba(147,197,253,.25), 0 28px 54px -26px rgba(0,0,0,.95)}
+html[data-theme="dark"] .dish .ph{background:rgba(30,41,59,.5)}
+html[data-theme="dark"] .fbtn{background:rgba(30,41,59,.55);border:1px solid rgba(255,255,255,.12);color:#CBD5E1;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .fbtn:hover{border-color:rgba(147,197,253,.5);color:#93C5FD}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]{background:var(--on-bg);border-color:transparent;color:var(--on-ink)}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover{color:var(--on-ink)}
+html[data-theme="dark"] .ledger{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 44px -28px rgba(0,0,0,.85)}
+html[data-theme="dark"] .lhead{background:rgba(148,163,184,.08);color:#94A3B8}
+html[data-theme="dark"] .memo{background:rgba(148,163,184,.09);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .memo .mk{color:#93C5FD}
+html[data-theme="dark"] .mt-pill,html[data-theme="dark"] .mt-sheet{color:var(--ink)}
+
+/* ── map chrome · pins · popup · legend ────────────────────────── */
+html[data-theme="dark"] .map-shell{border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4), 0 26px 54px -32px rgba(0,0,0,.95)}
+html[data-theme="dark"] #map{background:#0A1224}
+html[data-theme="dark"] .leaflet-container{background:#0A1224;color:#F8FAFC}
+html[data-theme="dark"] .pop h4{color:#F8FAFC}
+html[data-theme="dark"] .legend{background:rgba(9,15,30,.74);border:1px solid rgba(255,255,255,.12);color:#CBD5E1;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 14px 30px -18px rgba(0,0,0,.85)}
+html[data-theme="dark"] .leaflet-popup-content-wrapper{background:rgba(11,18,36,.92);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.3), 0 26px 60px -18px rgba(0,0,0,.9)}
+html[data-theme="dark"] .leaflet-popup-tip{background:rgba(11,18,36,.92)}
+html[data-theme="dark"] .leaflet-popup-scrolled{
+  background:
+    linear-gradient(rgba(11,18,36,1) 30%,rgba(11,18,36,0)) center top,
+    linear-gradient(rgba(11,18,36,0),rgba(11,18,36,1) 70%) center bottom,
+    radial-gradient(farthest-side at 50% 0,rgba(0,0,0,.45),transparent) center top,
+    radial-gradient(farthest-side at 50% 100%,rgba(0,0,0,.45),transparent) center bottom;
+  background-repeat:no-repeat;background-size:100% 26px,100% 26px,100% 10px,100% 10px;background-attachment:local,local,scroll,scroll;
+}
+html[data-theme="dark"] .leaflet-popup-scrolled::after{background:linear-gradient(to top,rgba(11,18,36,.98),rgba(11,18,36,0))}
+html[data-theme="dark"] .pop figure{background:#0A1224}
+html[data-theme="dark"] .pop .ppk{color:#CBD5E1;background:rgba(148,163,184,.14);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .pop .pk{background:rgba(10,18,36,.45);border-color:rgba(255,255,255,.28)}
+html[data-theme="dark"] .pfood img,html[data-theme="dark"] .dishli img{background:rgba(30,41,59,.5)}
+html[data-theme="dark"] .leaflet-bar{border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 22px -12px rgba(0,0,0,.85);border-radius:10px;overflow:hidden}
+html[data-theme="dark"] .leaflet-bar a,html[data-theme="dark"] .leaflet-bar a:hover{background:rgba(10,17,34,.88);color:#E2E8F0;border-bottom-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .leaflet-bar a:hover{background:rgba(30,41,59,.94);color:#fff}
+html[data-theme="dark"] .leaflet-control-attribution{background:rgba(7,12,26,.66)!important;color:rgba(203,213,225,.75)!important}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#93C5FD!important}
+html[data-theme="dark"] .pin{border-color:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(0,0,0,.75), 0 0 0 1px rgba(96,165,250,.22)}
+html[data-theme="dark"] .pin.k-air,html[data-theme="dark"] .pin.k-stay{background:#E2E8F0;box-shadow:0 0 0 2px rgba(226,232,240,.22), 0 1px 6px rgba(0,0,0,.75)}
+html[data-theme="dark"] .pin.k-alt{background:rgba(15,23,42,.6)}
+html[data-theme="dark"] .pin.k-kid{background:#A78BFA}
+html[data-theme="dark"] .pin.k-park{background:rgba(15,23,42,.85);border-color:rgba(148,163,184,.9);box-shadow:0 1px 4px rgba(0,0,0,.7)}
+html[data-theme="dark"] .pin.k-park::before{color:#CBD5E1}
+html[data-theme="dark"] .pin.k-park.on{background:#2563EB;border-color:#93C5FD}
+html[data-theme="dark"] .pin.k-park.on::before{color:#fff}
+html[data-theme="dark"] .pin.on::after{border-color:#60A5FA;filter:drop-shadow(0 0 6px rgba(96,165,250,.95))}
+html[data-theme="dark"] .pin.on .plabel,html[data-theme="dark"] .pin:hover .plabel{background:rgba(7,12,26,.92);color:#F8FAFC;border:1px solid rgba(147,197,253,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 16px -4px rgba(96,165,250,.55), 0 6px 16px -6px rgba(0,0,0,.75)}
+html[data-theme="dark"] .gpsmark .gpscore{border-color:#0B1220;box-shadow:0 2px 10px rgba(0,0,0,.7), 0 0 0 1px rgba(96,165,250,.4), 0 0 0 10px rgba(96,165,250,.18), 0 0 22px rgba(96,165,250,.7)}
+
+/* ── section hero (00–08): deeper cinematic fade + glowing arc ─── */
+html[data-theme] .shead{min-height:172px}
+html[data-theme="dark"] .shead{border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 24px 48px -30px rgba(0,0,0,.95)}
+html[data-theme="dark"] .shead-bg img{filter:saturate(1.08) contrast(1.04) brightness(.94)}
+html[data-theme="dark"] .shead::after{background:linear-gradient(to top,rgba(4,9,20,.97) 0%,rgba(5,12,26,.72) 34%,rgba(6,16,36,.24) 64%,rgba(6,16,36,.02) 100%)}
+html[data-theme="dark"] .shead::before{border-top:1px solid rgba(125,211,252,.6);filter:drop-shadow(0 0 10px rgba(56,189,248,.7));height:78px;bottom:-36px}
+html[data-theme="dark"] .shead .sidx{background:rgba(7,12,26,.7);border:1px solid rgba(147,197,253,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 0 14px -4px rgba(96,165,250,.55)}
+
+/* ── toast · lightbox ──────────────────────────────────────────── */
+html[data-theme="dark"] .toast{background:rgba(13,22,42,.94);border:1px solid rgba(255,255,255,.16);color:#F8FAFC;box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 16px 36px -14px rgba(0,0,0,.8)}
+html[data-theme="dark"] .zoom-card{background:rgba(11,18,36,.95);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -30px rgba(0,0,0,.95)}
+html[data-theme="dark"] .zoom-cap .nm{color:#F8FAFC}
+
+/* ── map tile tone (타일 pane에만 filter · 핀·라벨·경로선 무영향) ── */
+html[data-theme="dark"] .leaflet-tile-pane{filter:brightness(.72) contrast(1.08) sepia(.6) hue-rotate(184deg) saturate(2.4)}
+html[data-theme="dark"] body.mt-map .leaflet-tile-pane{filter:brightness(.72) contrast(1.08) sepia(.6) hue-rotate(184deg) saturate(2.4)}
+html[data-theme="light"] .leaflet-tile-pane{filter:none}
+html[data-theme="dark"] #map .leaflet-label-pane,html[data-theme="dark"] .leaflet-pane-labelPane{filter:none}
+
+/* ── glowing itinerary route (발광 경로 호선) ──────────────────── */
+.route-halo{stroke:#60A5FA;stroke-width:8px;stroke-opacity:.17;filter:blur(1.5px)}
+.route-core{stroke:#93C5FD;stroke-width:2.2px;stroke-opacity:.9;filter:drop-shadow(0 0 3px rgba(96,165,250,.85)) drop-shadow(0 0 8px rgba(59,130,246,.45))}
+html[data-theme="light"] .route-halo{stroke:#0071E3;stroke-width:7px;stroke-opacity:.1;filter:none}
+html[data-theme="light"] .route-core{stroke:#0071E3;stroke-width:2px;stroke-opacity:.55;filter:none}
+
+/* ── mobile (≤640) dark chrome: tabs · map tab · sheet · qbar ──── */
+@media (max-width:640px){
+  html[data-theme] .shead{min-height:130px}
+  html[data-theme="dark"] .railwrap{background:rgba(7,12,26,.74);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.12)}
+  html[data-theme="dark"] .m-budget{background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.26);color:#93C5FD;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  html[data-theme="dark"] .mt-tabs{background:rgba(7,12,26,.74);border-top:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.13), 0 -14px 30px -24px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+  html[data-theme="dark"] .mt-tab{color:#7C8BA1}
+  html[data-theme="dark"] .mt-tab.on{color:#93C5FD}
+  html[data-theme="dark"] .qbtn{background:rgba(15,23,42,.64);border:1px solid rgba(255,255,255,.12);color:#F1F5F9;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -14px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+  html[data-theme="dark"] .qbtn svg{color:#60A5FA}
+  html[data-theme="dark"] .warnline{background:rgba(252,211,77,.12);color:#FDE68A;border:1px solid rgba(252,211,77,.22)}
+  html[data-theme="dark"] .warnline .arr{color:#FDE68A}
+  html[data-theme="dark"] .warnline .go{color:#FEF08A}
+  html[data-theme="dark"] body.mt-map .map-col{background:#081120}
+  html[data-theme="dark"] body.mt-map .mt-pill{background:rgba(7,12,26,.74);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 12px 28px -18px rgba(0,0,0,.85)}
+  html[data-theme="dark"] body.mt-map .mt-back{color:#93C5FD}
+  html[data-theme="dark"] body.mt-map .mt-stg{color:#F8FAFC}
+  html[data-theme="dark"] body.mt-map .mt-stg span{color:#CBD5E1}
+  html[data-theme="dark"] .mt-chip{background:rgba(7,12,26,.7);border:1px solid rgba(255,255,255,.12);color:#E2E8F0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px -12px rgba(0,0,0,.75)}
+  html[data-theme="dark"] .mt-chip.on{background:var(--on-bg);color:var(--on-ink);border-color:transparent;box-shadow:0 10px 22px -12px rgba(0,0,0,.85)}
+  html[data-theme="dark"] .mt-chip.on em{color:rgba(11,18,32,.6)}
+  html[data-theme="dark"] body.mt-map .mt-popscrim{background:rgba(2,6,16,.55)}
+  html[data-theme="dark"] body.mt-map .mt-stagepop{background:rgba(8,14,30,.95);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 50px -18px rgba(0,0,0,.95)}
+  html[data-theme="dark"] .mt-stgopt{color:#E2E8F0}
+  html[data-theme="dark"] .mt-stgopt:active{background:rgba(148,163,184,.14)}
+  html[data-theme="dark"] .mt-stgopt.on{background:rgba(96,165,250,.18)}
+  html[data-theme="dark"] .mt-stgdiv{background:rgba(255,255,255,.08)}
+  html[data-theme="dark"] body.mt-map .mt-sheet{background:rgba(9,16,32,.8);border-top:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 -1px 0 rgba(255,255,255,.04), 0 -18px 44px -22px rgba(0,0,0,.9)}
+  html[data-theme="dark"] .mt-grab{background:rgba(226,232,240,.28)}
+  html[data-theme="dark"] .mt-badge{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff}
+  html[data-theme="dark"] .mt-badge.kid{background:linear-gradient(180deg,#8B5CF6,#6D28D9)}
+  html[data-theme="dark"] .mt-stt h3{color:#F8FAFC}
+  html[data-theme="dark"] .mt-stt p{color:#CBD5E1}
+  html[data-theme="dark"] .mt-idx{background:rgba(148,163,184,.16);color:#94A3B8}
+  html[data-theme="dark"] .mt-idx b{color:#F8FAFC}
+  html[data-theme="dark"] .mt-stat{background:rgba(148,163,184,.16);color:#E2E8F0}
+  html[data-theme="dark"] .mt-stat b{color:#93C5FD}
+  html[data-theme="dark"] .mt-stat.mt-dist{background:rgba(96,165,250,.2);color:#93C5FD}
+  html[data-theme="dark"] body.mt-map .mt-gps{background:rgba(7,12,26,.74);border:1px solid rgba(255,255,255,.14);color:#93C5FD;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 22px -14px rgba(0,0,0,.85)}
+  html[data-theme="dark"] body.mt-map .mt-gps.on{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff}
+  html[data-theme="dark"] .mt-list{background:rgba(148,163,184,.14);border:1px solid rgba(255,255,255,.13);color:#F8FAFC;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  html[data-theme="dark"] .mt-list svg{color:#93C5FD}
+  html[data-theme="dark"] .mt-list:active{background:rgba(148,163,184,.24)}
+  html[data-theme="dark"] .mt-go{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 20px -12px rgba(37,99,235,.85), 0 0 18px -6px rgba(96,165,250,.6)}
+  html[data-theme="dark"] .mt-empty{color:#CBD5E1}
+  html[data-theme="dark"] body.mt-map .leaflet-control-attribution{background:rgba(7,12,26,.68)!important;color:rgba(203,213,225,.75)!important}
+  html[data-theme="dark"] body.mt-map .pin.on .plabel{background:rgba(7,12,26,.93);color:#F8FAFC;border:1px solid rgba(147,197,253,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 16px -4px rgba(96,165,250,.6), 0 6px 16px -6px rgba(0,0,0,.8)}
+  html[data-theme="dark"] .spot > .sacts .act{background:rgba(148,163,184,.16);color:#93C5FD}
+  html[data-theme="dark"] .spot.base > .sacts .act{background:rgba(10,18,36,.55);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  html[data-theme="dark"] .spot .sim{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
+  html[data-theme="dark"] .theme-tog{width:30px;height:30px;font-size:13px}
+}
+@media (max-width:400px){
+  html[data-theme="dark"] .theme-tog{width:28px;height:28px;font-size:12px}
+}
+.theme-tog{width:30px;height:30px;font-size:14px}
+@media (min-width:641px){.theme-tog{width:34px;height:34px;font-size:15px}}
+
+/* ── light theme: flat white remnants → apple glass ────────────── */
+html[data-theme="light"] .pass .code{color:#0F172A}
+html[data-theme="light"] .lodge,html[data-theme="light"] .dish,html[data-theme="light"] .ledger,html[data-theme="light"] .card{
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.95), 0 18px 38px -26px rgba(15,23,42,.3);
+}
+html[data-theme="light"] .lodge:hover,html[data-theme="light"] .dish:hover{box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.95), 0 26px 50px -26px rgba(15,23,42,.34)}
+html[data-theme="light"] .lodge .im,html[data-theme="light"] .dish .ph{background:rgba(15,23,42,.05)}
+html[data-theme="light"] .card{background:rgba(255,255,255,.76)}
+html[data-theme="light"] .fbtn{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .fbtn[aria-pressed="true"]{background:var(--dg-fill);border-color:transparent;color:#fff}
+html[data-theme="light"] .plan{background:rgba(255,255,255,.5);border-color:rgba(15,23,42,.06)}
+html[data-theme="light"] .plan-head,html[data-theme="light"] .plan-foot{background:rgba(255,255,255,.78)}
+html[data-theme="light"] .altbar{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.7)}
+html[data-theme="light"] .altbar:hover{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.12)}
+html[data-theme="light"] .vticket{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.75)}
+html[data-theme="light"] .memo{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(15,23,42,.04), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .radar-list{background:rgba(255,255,255,.58);border-color:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 0 0 1px rgba(15,23,42,.04), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .rd:hover{background:rgba(255,255,255,.8)}
+html[data-theme="light"] .daypop{background:rgba(255,255,255,.86)}
+html[data-theme="light"] .codecopy{background:rgba(255,255,255,.74)}
+html[data-theme="light"] .pkpin{background:rgba(255,255,255,.85)}
+html[data-theme="light"] .legend{background:rgba(255,255,255,.72)}
+html[data-theme="light"] .mt-sheet{background:rgba(255,255,255,.78)}
+html[data-theme="light"] .memo .mk{color:var(--blue-ink)}
+html[data-theme="light"] .spot.base{background:rgba(255,255,255,.8)}
+html[data-theme="light"] .day{background:rgba(255,255,255,.8)}
+
 </style>
 </head>
 <body>
@@ -1743,6 +2200,7 @@ body{font-variant-numeric:tabular-nums}
       <button type="button" data-lang="ko" aria-pressed="true" title="한국어"><span class="fl" aria-hidden="true">🇰🇷</span>KO</button>
       <button type="button" data-lang="en" aria-pressed="false" title="English"><span class="fl" aria-hidden="true">🇺🇸</span>EN</button>
     </div>
+    <button class="theme-tog" id="themeTog" type="button" aria-label="다크 · 라이트 테마 전환" data-en-aria="Switch dark / light theme"><span class="tt-ic tt-sun" aria-hidden="true">☀️</span><span class="tt-ic tt-moon" aria-hidden="true">🌙</span></button>
   </div>
   <div class="progress"><i id="progress"></i></div>
 </header>
@@ -2366,15 +2824,15 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     const pkUrl = pk ? gmaps(pk) : '';
     let codeBtn;
     if (lodge.code){
-      codeBtn = `<button class="qbtn" type="button" data-copy="${esc(lodge.code)}" data-clabel="${esc(lodge.codeLabel || tr('확인코드','confirmation code'))}">${Q_ICONS.code}${tr('예약코드','Booking code')}</button>`;
+      codeBtn = `<button class="qbtn" type="button" data-copy="${esc(lodge.code)}" data-clabel="${esc(lodge.codeLabel || tr('확인코드','confirmation code'))}">${Q_ICONS.code}<span class="ql">${tr('예약코드','Booking code')}</span></button>`;
     } else if (s.id === 8 && typeof VATICAN !== 'undefined' && VATICAN.code){
-      codeBtn = `<button class="qbtn" type="button" data-copy="${esc(VATICAN.code)}" data-clabel="${esc(tr('바티칸 예약코드','Vatican booking code'))}">${Q_ICONS.code}${tr('예약코드','Booking code')}</button>`;
+      codeBtn = `<button class="qbtn" type="button" data-copy="${esc(VATICAN.code)}" data-clabel="${esc(tr('바티칸 예약코드','Vatican booking code'))}">${Q_ICONS.code}<span class="ql">${tr('예약코드','Booking code')}</span></button>`;
     } else {
-      codeBtn = `<button class="qbtn" type="button" data-qstay="${esc(lodge.place)}">${Q_ICONS.code}${tr('예약코드','Booking code')}</button>`;
+      codeBtn = `<button class="qbtn" type="button" data-qstay="${esc(lodge.place)}">${Q_ICONS.code}<span class="ql">${tr('예약코드','Booking code')}</span></button>`;
     }
     return `<div class="qbar" role="group" aria-label="${tr('현장 퀵 액션','Quick actions')}">
-      <button class="qbtn" type="button" data-copy="${esc(addr)}" data-clabel="${esc(tr('숙소 주소','Stay address'))}">${Q_ICONS.copy}${tr('숙소 주소 복사','Copy stay address')}</button>
-      ${pkUrl ? `<a class="qbtn" href="${pkUrl}" target="_blank" rel="noopener" aria-label="${esc(tr('주차장 네비','Parking navigation'))}">${Q_ICONS.nav}${tr('주차장 네비','Parking nav')}</a>` : ''}
+      <button class="qbtn" type="button" data-copy="${esc(addr)}" data-clabel="${esc(tr('숙소 주소','Stay address'))}">${Q_ICONS.copy}<span class="ql">${tr('숙소 주소 복사','Copy stay address')}</span></button>
+      ${pkUrl ? `<a class="qbtn" href="${pkUrl}" target="_blank" rel="noopener" aria-label="${esc(tr('주차장 네비','Parking navigation'))}">${Q_ICONS.nav}<span class="ql">${tr('주차장 네비','Parking nav')}</span></a>` : ''}
       ${codeBtn}
     </div>`;
   }
@@ -2598,27 +3056,45 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
   /* ── map ───────────────────────────────────────── */
   const map = L.map('map', {center:[42.5,12.6], zoom:5, zoomSnap:.5, zoomControl:false, scrollWheelZoom:true});
   L.control.zoom({position:'bottomright'}).addTo(map);
-  /* 미니멀 톤 타일: Esri Light Gray 캔버스 + 라벨 (키 불필요). 실패 시 OSM 폴백 */
+  /* ── dual theme: dark cinematic (default) ↔ light apple glass ── */
+  let THEME = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const THEME_META = { dark:'#060B16', light:'#EEF2F8' };
+  /* 테마별 지도 타일 (Esri Canvas): dark = World_Dark_Gray, light = World_Light_Gray. 실패 시 OSM 폴백 */
+  const THEME_TILES = {
+    dark:  ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
+    light: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}']
+  };
   const ATTR = '&copy; OpenStreetMap &copy; Esri';
-  const baseTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom:16, maxNativeZoom:16, attribution:ATTR
-  });
-  const labelTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom:16, maxNativeZoom:16, pane:'overlayPane', opacity:.9, attribution:ATTR
-  });
+  /* 라벨 타일은 전용 pane(350): 기본 타일 위, 경로선(overlayPane 400)·핀(600) 아래 — 테마 교체로 순서가 뒤집히지 않는다 */
+  map.createPane('labelPane');
+  const labelPane = map.getPane('labelPane');
+  if (labelPane){ labelPane.style.zIndex = 350; labelPane.style.pointerEvents = 'none'; }
   const osmTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:19, maxNativeZoom:19, attribution:'&copy; OpenStreetMap'
   });
-  let tileErr = 0, tileSwapped = false;
-  baseTiles.on('tileerror', ()=>{
-    tileErr++;
-    if (!tileSwapped && tileErr >= 3){
-      tileSwapped = true;
-      try { map.removeLayer(baseTiles); map.removeLayer(labelTiles); osmTiles.addTo(map); } catch(e){}
-    }
-  });
-  baseTiles.addTo(map);
-  labelTiles.addTo(map);
+  let tileBase = null, tileLabel = null, tileErr = 0, tileSwapped = false;
+  const mapEl = document.getElementById('map');
+  function applyTiles(theme){
+    if (tileSwapped) return;
+    if (tileBase){ try { map.removeLayer(tileBase); map.removeLayer(tileLabel); } catch(e){} }
+    const u = THEME_TILES[theme === 'light' ? 'light' : 'dark'];
+    tileBase = L.tileLayer(u[0], {maxZoom:16, maxNativeZoom:16, attribution:ATTR});
+    tileLabel = L.tileLayer(u[1], {maxZoom:16, maxNativeZoom:16, pane:'labelPane', opacity: theme === 'light' ? .9 : .8, attribution:ATTR});
+    tileErr = 0;
+    tileBase.on('tileerror', ()=>{
+      tileErr++;
+      if (!tileSwapped && tileErr >= 3){
+        tileSwapped = true;
+        try { map.removeLayer(tileBase); map.removeLayer(tileLabel); osmTiles.addTo(map); } catch(e){}
+      }
+    });
+    tileBase.addTo(map);
+    tileLabel.addTo(map);
+    if (mapEl) mapEl.dataset.tiles = (theme === 'light' ? 'light' : 'dark');
+  }
+  applyTiles(THEME);
 
   const markers = {}, used = new Set();
   STAGES.forEach(s => s.days.forEach(d => (d.legs||[]).forEach(l => l.p && used.add(l.p))));
@@ -2726,7 +3202,10 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     const pts = [];
     s.days.forEach(d=>(d.legs||[]).forEach(l=>{ if (PLACES[l.p] && (!pts.length || pts[pts.length-1][0]!==PLACES[l.p].c[0])) pts.push(PLACES[l.p].c); }));
     if (pts.length<2) return;
-    stageLines[s.id] = L.polyline(pts, {color:'#0071E3', weight:2, opacity:.32, lineCap:'round', interactive:false}).addTo(map);
+    /* 발광 경로 호선: 넓은 반투명 halo + 선명한 코어선 (색·글로우는 테마 CSS가 제어) */
+    const halo = L.polyline(pts, {color:'#60A5FA', weight:9, opacity:.2, lineCap:'round', lineJoin:'round', interactive:false, className:'route-halo'});
+    const core = L.polyline(pts, {color:'#93C5FD', weight:2.4, opacity:.9, lineCap:'round', lineJoin:'round', interactive:false, className:'route-core'});
+    stageLines[s.id] = L.layerGroup([halo, core]).addTo(map);
   });
 
   const ALL = L.latLngBounds(Object.keys(markers).filter(k=>k!=='icn'&&k!=='ist').map(k=>PLACES[k].c));
@@ -2882,10 +3361,22 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     }
     hudStage(i);
     railBtns.forEach((b,j)=>b.setAttribute('aria-current', String(j===i)));
+    railFollow();
     if (fly && !(isMobile() && !mapTabOpen)){
       const b = boundsOf(i);
       if (b.isValid()) map.flyToBounds(b, {padding:[50,50], maxZoom:9.5, duration: REDUCE?0:1.05});
     }
+  }
+  /* ── 모바일 필 레일: 활성 알약이 우측 페이드 마스크에 잘리면 중앙으로 당긴다 ── */
+  function railFollow(){
+    const el = $('#rail'); if (!el) return;
+    const b = el.querySelector('button[aria-current="true"]'); if (!b) return;
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    const r = b.getBoundingClientRect(), cr = el.getBoundingClientRect();
+    if (r.left >= cr.left + 16 && r.right <= cr.right - 34) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const x = Math.max(0, Math.min(max, el.scrollLeft + (r.left + r.width / 2) - (cr.left + cr.width / 2)));
+    try { el.scrollTo({left:x, behavior: REDUCE ? 'auto' : 'smooth'}); } catch(e){ el.scrollLeft = x; }
   }
   function goStage(i){
     const el = sections[i]; if (!el) return;
@@ -3984,6 +4475,7 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
     syncFoldBtn();
     syncTodayBtn();
     railBtns.forEach((b, j) => b.setAttribute('aria-current', String(j === current)));
+    railFollow();
     Object.keys(markers).forEach(k => { markers[k].setIcon(icon(k)); markers[k].setPopupContent(popupHTML(k)); });
     if (focusKey !== null){ setActive(focusKey); hudShow(focusKey); } else { hudStage(current); }
     syncMetrics(); map.invalidateSize({animate:false});
@@ -4009,6 +4501,28 @@ let {PLACES, STAGES, DISHES, FOOD_CARDS, BOARDING, RENTAL, PLANS, PRICES, LODGIN
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch(err){}
   });
+
+  /* ── 테마 전환 (dark ↔ light) ────────────────────── */
+  function setTheme(t, persist){
+    t = t === 'light' ? 'light' : 'dark';
+    if (t === THEME) return;
+    THEME = t;
+    const de = document.documentElement;
+    de.dataset.theme = t;
+    de.style.colorScheme = t;
+    const mc = document.getElementById('themeColor'); if (mc) mc.setAttribute('content', THEME_META[t]);
+    applyTiles(t);
+    if (persist){
+      try { localStorage.setItem('it27_theme', t); } catch(e){}
+      try {
+        const u = new URL(location.href);
+        if (t === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch(e){}
+    }
+  }
+  const themeTog = $('#themeTog');
+  if (themeTog) themeTog.addEventListener('click', () => setTheme(THEME === 'dark' ? 'light' : 'dark', true));
 
   /* boot */
   function zoomClass(){

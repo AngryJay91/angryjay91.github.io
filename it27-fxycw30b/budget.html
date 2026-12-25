@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="themeColor" content="#060B16">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=(q==='light'||q==='dark')?q:localStorage.getItem('it27_theme');var t=s==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='dark'?'#060B16':'#EEF2F8');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <title>결제 가계부 · 이탈리아 2027</title>
 <meta name="description" content="이탈리아 2027 가족 여행 결제 가계부. 노션 원본 14건 기준.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071E3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='white'/%3E%3C/svg%3E">
@@ -240,6 +242,181 @@ main{padding-bottom:8px}
   .back{padding:0 10px 0 7px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms!important}}
+
+/* ══════════════════════════════════════════════════════════════════════
+   DUAL THEME — dark cinematic (default) ↔ light apple glass
+   (index.html 과 동일한 it27_theme 키·토큰 패밀리 — 숫자·데이터 무변경)
+   ══════════════════════════════════════════════════════════════════════ */
+html[data-theme="dark"]{
+  --bg:#060B16;
+  --surface:rgba(148,163,184,.14);
+  --surface-2:rgba(148,163,184,.07);
+  --ink:#F8FAFC;
+  --ink-2:#CBD5E1;
+  --ink-3:#94A3B8;
+  --line:rgba(148,163,184,.3);
+  --hair:rgba(255,255,255,.085);
+  --blue:#3B82F6;
+  --blue-ink:#7CC0FF;
+  --blue-wash:rgba(96,165,250,.17);
+  --clay:0 1px 1px rgba(0,0,0,.35), 0 2px 6px -2px rgba(0,0,0,.4), 0 24px 48px -24px rgba(0,0,0,.65);
+  --c-air:#60A5FA;
+  --c-stay:#A5B4FC;
+  --c-trans:#94A3B8;
+  --c-act:#67E8F9;
+  --c-prep:#CBD5E1;
+  --on-bg:linear-gradient(180deg,#F8FAFC,#E2E8F0);
+  --on-ink:#0B1220;
+}
+html[data-theme="light"]{
+  --bg:#EEF2F8;
+  --surface:rgba(255,255,255,.64);
+  --surface-2:rgba(255,255,255,.48);
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#5F7085;
+  --line:rgba(15,23,42,.14);
+  --hair:rgba(15,23,42,.07);
+  --blue:#0071E3;
+  --blue-ink:#0066CC;
+  --blue-wash:rgba(0,113,227,.09);
+  --clay:0 1px 1px rgba(15,23,42,.04), 0 2px 6px -2px rgba(15,23,42,.06), 0 18px 38px -22px rgba(15,23,42,.2);
+  --on-bg:rgba(17,24,39,.82);
+  --on-ink:#FFFFFF;
+}
+html[data-theme="dark"] body{
+  background-color:#060B16;
+  background-image:
+    radial-gradient(1100px 720px at 6% -8%, rgba(24,58,132,.62), transparent 62%),
+    radial-gradient(920px 660px at 98% 2%, rgba(28,34,86,.58), transparent 64%),
+    radial-gradient(1100px 820px at 92% 98%, rgba(7,52,80,.46), transparent 62%),
+    radial-gradient(820px 560px at 0% 76%, rgba(18,32,80,.5), transparent 66%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-attachment:fixed;
+  background-size:auto,auto,auto,auto,180px 180px;
+}
+html[data-theme="light"] body{
+  background-color:#EEF2F8;
+  background-image:
+    radial-gradient(1000px 640px at 4% -6%, rgba(203,223,250,.95), transparent 62%),
+    radial-gradient(900px 620px at 100% 0%, rgba(230,222,250,.72), transparent 60%),
+    radial-gradient(960px 720px at 92% 100%, rgba(211,230,252,.82), transparent 62%),
+    radial-gradient(800px 560px at 0% 92%, rgba(244,246,252,.92), transparent 66%);
+  background-attachment:fixed;
+}
+
+/* theme toggle */
+.theme-tog{
+  appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:34px;height:34px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.62);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;
+  box-shadow:0 1px 0 rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.85), 0 6px 14px -10px rgba(15,23,42,.28);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease);
+}
+.theme-tog:hover{border-color:rgba(0,113,227,.35);transform:translateY(-1px)}
+.theme-tog:active{transform:scale(.93)}
+.theme-tog:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tt-ic{display:block;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+html[data-theme="dark"] .theme-tog{background:rgba(30,41,59,.6);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 16px -4px rgba(96,165,250,.5), 0 6px 14px -10px rgba(0,0,0,.7)}
+html[data-theme="dark"] .theme-tog:hover{border-color:rgba(147,197,253,.55)}
+html[data-theme="dark"] .theme-tog .tt-sun{display:block}
+html[data-theme="dark"] .theme-tog .tt-moon{display:none}
+html[data-theme="light"] .theme-tog .tt-sun{display:none}
+html[data-theme="light"] .theme-tog .tt-moon{display:block}
+
+/* header */
+html[data-theme="dark"] .nav{background:rgba(7,12,26,.68);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 1px 0 rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.13), 0 12px 30px -24px rgba(0,0,0,.95);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+html[data-theme="dark"] .back{background:linear-gradient(180deg,rgba(96,165,250,.26),rgba(96,165,250,.12));color:#93C5FD;box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(96,165,250,.24), 0 0 18px -8px rgba(96,165,250,.55)}
+html[data-theme="dark"] .back:hover{background:rgba(96,165,250,.3);color:#BFDBFE}
+html[data-theme="dark"] .ttl{color:#F8FAFC}
+html[data-theme="dark"] .nav-meta{color:#94A3B8}
+
+/* KPI summary */
+html[data-theme="dark"] .sum{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 22px 44px -28px rgba(0,0,0,.85), 0 0 34px -22px rgba(96,165,250,.45)}
+html[data-theme="dark"] .sum-i + .sum-i{border-left:1px solid rgba(255,255,255,.08)}
+html[data-theme="dark"] .sum-i .k{color:#94A3B8}
+html[data-theme="dark"] .sum-i .k em{color:#94A3B8}
+html[data-theme="dark"] .sum-i .v{color:#F8FAFC}
+html[data-theme="dark"] .sum-i .d{color:#CBD5E1}
+html[data-theme="dark"] .sum-cb{background:rgba(148,163,184,.08);border-top:1px solid rgba(255,255,255,.08);color:#CBD5E1}
+html[data-theme="dark"] .sum-cb b{color:#F8FAFC}
+html[data-theme="dark"] .sum-cb span{color:#94A3B8}
+
+/* category bars */
+html[data-theme="dark"] .cats-head h2{color:#F8FAFC}
+html[data-theme="dark"] .cats-head span{color:#94A3B8}
+html[data-theme="dark"] .pbar{background:rgba(148,163,184,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+html[data-theme="dark"] .pbar i{box-shadow:0 0 10px -1px var(--c)}
+html[data-theme="dark"] .cleg li{border-bottom:1px solid rgba(255,255,255,.08);color:#CBD5E1}
+html[data-theme="dark"] .cleg li b{color:#F8FAFC}
+html[data-theme="dark"] .cleg li .cn{color:#94A3B8}
+html[data-theme="dark"] .cleg li .cp{color:#CBD5E1}
+html[data-theme="dark"] .camt b{color:#F8FAFC}
+html[data-theme="dark"] .camt em{color:#94A3B8}
+
+/* filter chips · sort */
+html[data-theme="dark"] .chip{background:rgba(30,41,59,.55);border:1px solid rgba(255,255,255,.12);color:#CBD5E1;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .chip:hover{background:rgba(148,163,184,.2);color:#F8FAFC}
+html[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--on-bg);border-color:transparent;color:var(--on-ink);box-shadow:inset 0 1px 0 #fff, 0 8px 18px -10px rgba(0,0,0,.7)}
+html[data-theme="dark"] .sort select{background:rgba(30,41,59,.55);border:1px solid rgba(255,255,255,.13);color:#F8FAFC;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .sort::after{border-right-color:#94A3B8;border-bottom-color:#94A3B8}
+
+/* desktop table */
+html[data-theme="dark"] .tblwrap{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 44px -28px rgba(0,0,0,.85)}
+html[data-theme="dark"] .tbl th{background:rgba(148,163,184,.08);color:#94A3B8;border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-theme="dark"] .tbl td{border-bottom:1px solid rgba(255,255,255,.07);color:#F8FAFC}
+html[data-theme="dark"] .tbl tbody tr:hover td{background:rgba(148,163,184,.09)}
+html[data-theme="dark"] .tbl .dt{color:#CBD5E1}
+html[data-theme="dark"] .tbl .m{color:#CBD5E1}
+html[data-theme="dark"] .tbl td.num.na{color:#94A3B8}
+html[data-theme="dark"] .tbl tfoot td{background:rgba(148,163,184,.09);border-top:1px solid rgba(255,255,255,.14);color:#F8FAFC}
+html[data-theme="dark"] .tbl tfoot .tlabel em{color:#94A3B8}
+html[data-theme="dark"] .tag.tg-air{color:#93C5FD;background:rgba(96,165,250,.17)}
+html[data-theme="dark"] .tag.tg-stay{color:#C7D2FE;background:rgba(129,140,248,.2)}
+html[data-theme="dark"] .tag.tg-trans{color:#CBD5E1;background:rgba(148,163,184,.2)}
+html[data-theme="dark"] .tag.tg-act{color:#67E8F9;background:rgba(34,211,238,.16)}
+html[data-theme="dark"] .tag.tg-prep{color:#CBD5E1;background:rgba(148,163,184,.14)}
+
+/* mobile ledger */
+html[data-theme="dark"] .mledger{background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 22px 44px -28px rgba(0,0,0,.85)}
+html[data-theme="dark"] .mrow{border-bottom:1px solid rgba(255,255,255,.07)}
+html[data-theme="dark"] .mr-date{color:#94A3B8}
+html[data-theme="dark"] .mr-merch{color:#CBD5E1}
+html[data-theme="dark"] .mr-desc{color:#F8FAFC}
+html[data-theme="dark"] .mr-amt .a{color:#F8FAFC}
+html[data-theme="dark"] .mr-amt .b{color:#CBD5E1}
+html[data-theme="dark"] .mtotal{background:rgba(148,163,184,.1);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .mtotal .lb{color:#F8FAFC}
+html[data-theme="dark"] .mtotal .lb em{color:#94A3B8}
+html[data-theme="dark"] .mtotal .am b{color:#F8FAFC}
+html[data-theme="dark"] .mtotal .am span{color:#CBD5E1}
+html[data-theme="dark"] .foot{border-top:1px solid rgba(255,255,255,.08);color:#94A3B8}
+html[data-theme="dark"] .foot b{color:#CBD5E1}
+
+/* light theme: flat white → apple glass */
+html[data-theme="light"] .sum,html[data-theme="light"] .tblwrap,html[data-theme="light"] .mledger{
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.95), 0 18px 38px -26px rgba(15,23,42,.3);
+}
+html[data-theme="light"] .sum-cb{background:rgba(255,255,255,.5)}
+html[data-theme="light"] .chip{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .chip:hover{background:rgba(255,255,255,.92);color:var(--ink)}
+html[data-theme="light"] .chip[aria-pressed="true"]{background:var(--on-bg);border-color:transparent;color:#fff}
+html[data-theme="light"] .sort select{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(15,23,42,.05), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .tbl th{background:rgba(15,23,42,.035)}
+html[data-theme="light"] .tbl tfoot td{background:rgba(15,23,42,.035)}
+html[data-theme="light"] .mtotal{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(15,23,42,.04), inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .back{background:linear-gradient(180deg,rgba(0,113,227,.16),rgba(0,113,227,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px rgba(0,113,227,.12)}
+
+@media (max-width:640px){
+  .theme-tog{width:30px;height:30px;font-size:13px}
+}
+@media (max-width:400px){
+  .theme-tog{width:28px;height:28px;font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -249,6 +426,7 @@ main{padding-bottom:8px}
     <a class="back" href="./" aria-label="일정으로 돌아가기"><span class="ar" aria-hidden="true">←</span>일정으로</a>
     <h1 class="ttl">결제 가계부</h1>
     <span class="nav-meta" id="navMeta">14건 · 12/24 20:13</span>
+    <button class="theme-tog" id="themeTog" type="button" aria-label="다크 · 라이트 테마 전환"><span class="tt-ic tt-sun" aria-hidden="true">☀️</span><span class="tt-ic tt-moon" aria-hidden="true">🌙</span></button>
   </div>
 </header>
 
@@ -481,6 +659,24 @@ main{padding-bottom:8px}
   }
 
   render();
+
+  /* ── 테마 전환 (dark ↔ light · index.html 과 it27_theme 공유) ── */
+  var themeTog = document.getElementById('themeTog');
+  function paintTheme(t){
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t;
+    var m = document.getElementById('themeColor'); if (m) m.setAttribute('content', t === 'dark' ? '#060B16' : '#EEF2F8');
+  }
+  if (themeTog) themeTog.addEventListener('click', function(){
+    var t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    paintTheme(t);
+    try { localStorage.setItem('it27_theme', t); } catch(e){}
+    try {
+      var u = new URL(location.href);
+      if (t === 'light') u.searchParams.set('theme', 'light'); else u.searchParams.delete('theme');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch(e){}
+  });
 })();
 </script>
 </body>
