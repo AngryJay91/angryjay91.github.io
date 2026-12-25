@@ -94,6 +94,9 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 .mk-lbl.left .lbl{left:auto;right:13px}
 .mk-lbl.bottom .lbl{left:50%;top:10px;transform:translateX(-50%)}
 .mk-lbl.top .lbl{left:50%;top:auto;bottom:10px;transform:translateX(-50%)}
+.mk-lbl.now.top .lbl{left:50%;right:auto;top:-55px;bottom:auto;transform:translateX(-50%);max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis}
+.mk-lbl.now.top small{left:50%;right:auto;top:-37px;transform:translateX(-50%);max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis}
+.mk-lbl.now.top.left .lbl{left:50%;right:auto}
 
 /* ── top chrome: wordmark · stepper · single slim pill ───── */
 .top{position:fixed;z-index:600;left:38px;right:38px;top:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none}
@@ -193,7 +196,7 @@ html.drawer-open .scrim{opacity:1;pointer-events:auto}
 .chipcount{margin-left:auto;font-size:10.5px;letter-spacing:.08em;color:var(--tx3);font-variant-numeric:tabular-nums;padding-right:4px}
 .dr-h{margin:18px 4px 6px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:10px}
 .dr-h::after{content:'';flex:1;height:1px;background:var(--hair2)}
-.dr-body>.dr-h:first-child,.act2+.dr-h{margin-top:16px}
+.act2+.dr-h{margin-top:16px}
 
 /* itinerary */
 .dr-stage{display:flex;align-items:baseline;gap:8px;padding:13px 6px 2px;scroll-margin-top:4px}
@@ -324,11 +327,15 @@ details.notes[open]>summary::before{content:'− '}
 .lrow .lt .ls{color:var(--tx3);font-size:11px}
 .lrow .lb{color:var(--tx3);white-space:nowrap;font-size:10.5px;font-variant-numeric:tabular-nums}
 .ostage{margin:8px 2px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);padding:10px 12px 11px}
+.ost-top{display:flex;gap:11px;align-items:center}
+.ost-im{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;cursor:zoom-in;background:var(--chip)}
+.ost-hb{flex:1;min-width:0}
 .ost-head{appearance:none;background:none;border:0;padding:0;display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font-family:inherit;color:var(--tx);cursor:pointer}
 .ost-head b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .ost-head .ds-num{font-size:10px;letter-spacing:.16em;color:var(--tx3);font-variant-numeric:tabular-nums}
-.ost-head .ds-d{margin-left:auto;font-size:10.5px;color:var(--tx3);white-space:nowrap}
-.ost-it{margin-top:2px;font-size:10.5px;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase}
+.ost-d{display:block;margin-top:1px;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.ost-it{margin-top:2px;font-size:10.5px;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-body>.dr-h:first-child{margin-top:4px}
 .olede{margin-top:6px;font-size:12px;color:var(--tx2);line-height:1.56}
 .oalts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .oaltnote{margin-top:6px;font-size:11px;color:var(--tx3);line-height:1.5}
@@ -385,8 +392,8 @@ details.pkblk>summary i{font-style:normal;font-size:10px;color:var(--tx3);font-w
   .dock-kick{margin-bottom:4px;font-size:8.5px;letter-spacing:.1em}
   .h1{font-size:17px;padding-right:52px}
   .h1 b{margin-right:6px}
-  .sub{font-size:12.5px;margin-top:4px}
-  .dock-next{font-size:12.5px;margin-top:5px}
+  .sub{font-size:12.5px;margin-top:4px;padding-right:54px}
+  .dock-next{font-size:12.5px;margin-top:5px;padding-right:54px}
   .dock-acts{margin-top:7px;font-size:10.5px;gap:5px}
   .dact{height:24px;padding:0 8px;font-size:10.5px}
   .dact.nav{width:24px;font-size:13px}
@@ -821,14 +828,20 @@ function drawLabels(){
     const h = 38;
     const bR = { x: pt.x + 24, y: pt.y - 32, w: w, h: h };
     const bL = { x: pt.x - 24 - w, y: pt.y - 32, w: w, h: h };
+    const wT = Math.min(w, innerWidth - 28);
+    const bT = { x: pt.x - wT / 2, y: pt.y - 57, w: wT, h: 48 };
     let side = 'r', box = bR, ok = fits(bR) && !hit(bR);
     if (!ok && fits(bL) && !hit(bL)){ side = 'l'; box = bL; ok = true; }
-    if (!ok && !force){
-      mk(p.c, 'now tiny', '<i class="halo"></i><i class="dot"></i>');
-      return;
+    if (!ok && fits(bT) && !hit(bT)){ side = 't'; box = bT; ok = true; }
+    if (!ok){
+      if (!force || IMW()){
+        if (!force){ mk(p.c, 'now tiny', '<i class="halo"></i><i class="dot"></i>'); return; }
+      }
+      if (IMW()){ side = 't'; box = bT; } else if (!force){ mk(p.c, 'now tiny', '<i class="halo"></i><i class="dot"></i>'); return; }
     }
-    mk(p.c, 'now' + (side === 'l' ? ' left' : ''), '<i class="halo"></i><i class="dot"></i><span class="lbl">' + esc(lb) + '</span><small>' + esc(sm) + '</small>');
+    mk(p.c, 'now' + (side === 'l' ? ' left' : side === 't' ? ' top' : ''), '<i class="halo"></i><i class="dot"></i><span class="lbl">' + esc(lb) + '</span><small>' + esc(sm) + '</small>');
     boxes.push(box);
+    if (IMW()) boxes.push({ x: pt.x - 23, y: pt.y - 23, w: 46, h: 46 });
   };
 
   if (STATE.stage === null){
@@ -1300,10 +1313,13 @@ function renderOverview(){
   });
   h += '</div>';
   h += '<div class="dr-h">' + tr('구간별 총람', 'Stage by stage') + '</div>';
-  STAGES.forEach(s => {
+  STAGES.forEach((s, si) => {
     const alts = (s.alts || []).map(k => PLACES[k] ? '<button type="button" class="chip2" data-place-go="' + k + '">' + esc(PLACES[k].n) + '</button>' : '').join('');
-    h += '<article class="ostage"><button type="button" class="ost-head" data-gostage="' + s.id + '"><span class="ds-num">' + s.num + '</span><b>' + esc(s.title) + '</b><span class="ds-d">' + esc(s.date) + ' · ' + esc(s.nights) + '</span></button>'
-      + '<div class="ost-it">' + esc(s.it || '') + (s.stay ? ' · ' + esc(s.stay) : '') + '</div>'
+    const him = img(stageHero(si));
+    h += '<article class="ostage"><div class="ost-top"><img class="ost-im" src="' + him + '" alt="" loading="lazy" data-lb-src="' + him + '">'
+      + '<div class="ost-hb"><button type="button" class="ost-head" data-gostage="' + s.id + '"><span class="ds-num">' + s.num + '</span><b>' + esc(s.title) + '</b></button>'
+      + '<span class="ost-d">' + esc(s.date) + ' · ' + esc(s.nights) + '</span>'
+      + '<div class="ost-it">' + esc(s.it || '') + (s.stay ? ' · ' + esc(s.stay) : '') + '</div></div></div>'
       + '<p class="olede">' + esc(s.lede || '') + '</p>';
     if (alts) h += '<div class="oalts">' + alts + '</div>' + (s.altNote ? '<p class="oaltnote">' + esc(s.altNote) + '</p>' : '');
     h += '</article>';
