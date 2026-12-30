@@ -400,24 +400,34 @@ details.pkblk>summary i{font-style:normal;font-size:10px;color:var(--tx3);font-w
 .v3d-s{margin-top:3px;font-size:11px;color:var(--tx3);line-height:1.4;font-variant-numeric:tabular-nums}
 .v3d-open{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:500;color:var(--tx2);text-decoration:underline;text-underline-offset:2px}
 .v3d-open:hover{color:var(--tx)}
-.v3d-other .v3d-frame,.v3d-other .v3d-body{opacity:.5;transition:opacity .2s}
-.v3d-note{padding:8px 12px 10px;border-top:1px dashed var(--hair2);font-size:11px;line-height:1.45;color:var(--tx2);overflow-wrap:anywhere}
-.v3d-note[hidden]{display:none}
-.adoc{margin:8px 2px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);padding:9px 10px 4px}
-.adoc-h{display:flex;align-items:baseline;gap:8px;padding:0 3px 2px}
-.adoc-t{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
-.adoc-n{margin-left:auto;font-size:10px;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
-.adoc-row{appearance:none;background:none;border:0;width:100%;display:grid;grid-template-columns:24px 1fr;column-gap:9px;align-items:center;text-align:left;font-family:inherit;color:var(--tx);padding:7px 3px;border-radius:8px;cursor:pointer}
-.adoc-row+.adoc-row{border-top:1px solid var(--hair2);border-radius:0}
-.adoc-row:hover{background:var(--hair2)}
-.adoc-ic{width:22px;height:22px;border-radius:50%;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;color:var(--tx);flex:none;background:transparent;font-style:normal}
-.adoc-row.on .adoc-ic{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
-.adoc-x{min-width:0}
-.adoc-x b{display:block;font-size:12px;font-weight:500;line-height:1.42;color:var(--tx);overflow-wrap:anywhere}
-.adoc-m{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin-top:2px;min-width:0}
-.adoc-x i{display:inline-block;font-style:normal;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em}
-.adoc-b{display:inline-flex;align-items:center;font-size:9.5px;font-weight:600;line-height:1;letter-spacing:.04em;padding:3px 6px;border-radius:999px;border:1px solid var(--hair);color:var(--tx3);white-space:nowrap}
-.adoc-b.has{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent;font-weight:700}
+.v3d-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:9px}
+.v3d-acts .v3d-open{margin-top:0}
+.v3d-aud{appearance:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 9px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--tx2);font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.01em;line-height:1;cursor:pointer;white-space:nowrap}
+.v3d-aud:hover{color:var(--tx);border-color:var(--hair2)}
+.v3d-aud .va-ic{font-style:normal;font-size:10.5px;line-height:1;width:12px;text-align:center}
+.v3d-aud .va-d{font-style:normal;font-size:10px;font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.v3d-aud.on{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
+.v3d-aud.on .va-d{color:var(--btn-tx);opacity:.7}
+.v3d-tag.arch{background:rgba(12,14,17,.46);border-color:rgba(246,240,226,.36);font-weight:600;letter-spacing:.1em}
+.dmedia{margin:8px 2px;min-width:0}
+.dmedia .v3d{margin:0}
+.dmedia .vslist{margin:6px 0 0}
+.daybody .dmedia{margin:2px 6px 8px}
+.docday-in,.docep-in{padding:8px 10px 6px}
+.docday-in .dmedia,.docep-in .dmedia{margin:0}
+.vslist{border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden}
+.vsrow{appearance:none;background:none;border:0;width:100%;display:grid;grid-template-columns:24px 1fr;column-gap:9px;align-items:center;text-align:left;font-family:inherit;color:var(--tx);padding:9px 11px;cursor:pointer}
+.vsrow+.vsrow{border-top:1px solid var(--hair2)}
+.vsrow:hover{background:var(--hair2)}
+.vs-ic{width:22px;height:22px;border-radius:50%;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;color:var(--tx);flex:none;font-style:normal;background:transparent}
+.vsrow.on .vs-ic{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
+.vs-x{min-width:0}
+.vs-x b{display:block;font-size:12px;font-weight:500;line-height:1.42;color:var(--tx);overflow-wrap:anywhere}
+.vsrow.on .vs-x b{font-weight:700}
+.vs-m{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin-top:2px;min-width:0}
+.vs-m i{display:inline-block;font-style:normal;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.vs-b{display:inline-flex;align-items:center;font-size:9.5px;font-weight:600;line-height:1;letter-spacing:.04em;padding:3px 6px;border-radius:999px;border:1px solid var(--hair);color:var(--tx3);white-space:nowrap}
+.vs-b.d3{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent;font-weight:700}
 details.docday{margin:8px 2px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden}
 .daybody details.docday{margin:2px 6px 8px}
 details.docday>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:12px;font-weight:600;color:var(--tx)}
@@ -425,7 +435,18 @@ details.docday>summary::-webkit-details-marker{display:none}
 details.docday>summary em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em;margin-left:auto}
 details.docday>summary::after{content:'+';margin-left:6px;color:var(--tx3);font-weight:500;font-size:14px;line-height:1}
 details.docday[open]>summary::after{content:'−'}
-.adoc-in{padding:0 10px 6px}
+details.docall{margin:12px 2px 0;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden}
+details.docall>summary,details.docep>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:12px;font-weight:600;color:var(--tx)}
+details.docall>summary::-webkit-details-marker,details.docep>summary::-webkit-details-marker{display:none}
+details.docall>summary em,details.docep>summary em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em;margin-left:auto}
+details.docall>summary::after,details.docep>summary::after{content:'+';margin-left:6px;color:var(--tx3);font-weight:500;font-size:14px;line-height:1}
+details.docall[open]>summary::after,details.docep[open]>summary::after{content:'−'}
+.docall-b{padding:0 8px 8px}
+details.docep{margin-top:6px;border:1px solid var(--hair2);border-radius:12px;overflow:hidden}
+details.docep>summary{padding:9px 11px;font-size:11.5px}
+details.docep>summary b{font-weight:700}
+details.docep>summary span{font-weight:500;color:var(--tx3);font-size:10.5px}
+details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 
 /* ── responsive: ≤640px ──────────────────────────────────── */
 @media (max-width:640px){
@@ -724,11 +745,61 @@ const DOC_AUDIO = [
   {id:"ep08-vaticano-s02", key:"vaticano", city:"바티칸", t:"1517년 10월 31일 — 대성당의 돈줄에서 《95개조》가 나왔다", d:94}
 ];
 const AUDIO_BASE = '../hist27-9o3tj3dj/audio/';
-const DOC_AUDIO_BY_PLACE = (() => { const g = {}; DOC_AUDIO.forEach(sc => { (g[sc.key] = g[sc.key] || []).push(sc); }); return g; })();
+/* 41 archival films (YouTube unlisted · playlist PLGU5U-502NK0) — scene_id: [video_id, duration] */
+const DOC_ARCH = {
+  "ep01-orvieto-s02": ["LKTB8QJbe-I", "1:47"],
+  "ep01-orvieto-s03": ["d9iQWjpFEv0", "1:48"],
+  "ep01-civita-s01": ["axapJZL8wdA", "1:21"],
+  "ep01-bagni-s01": ["RLg0r9Db9ak", "1:28"],
+  "ep01-radicofani-s01": ["qWLgbWxy8Is", "1:44"],
+  "ep02-pienza-s01": ["KWSUBlrhh8w", "1:46"],
+  "ep02-montepulciano-s01": ["SPb26o60cXc", "1:50"],
+  "ep02-montalcino-s01": ["2LoBPUhBOcY", "1:42"],
+  "ep02-siena-s02": ["nl2jeFmGC4w", "1:20"],
+  "ep02-siena-s03": ["FytD_LmBhT0", "1:31"],
+  "ep02-firenze-s01": ["DY_EkERebHw", "1:33"],
+  "ep02-firenze-s02": ["dznz4dSXDL0", "1:49"],
+  "ep03-montagnana-s01": ["aRgQm-zi1w4", "0:57"],
+  "ep03-modena-s01": ["lbs7qDfTYMA", "1:49"],
+  "ep03-modena-s02": ["sFEOBN5Pktk", "1:12"],
+  "ep03-bologna-s01": ["PIsiW6Cb0j4", "2:05"],
+  "ep03-corona-s01": ["Sukn4zbs-RE", "1:52"],
+  "ep03-malcesine-s01": ["R7sgBzwbzcQ", "1:42"],
+  "ep04-fara-s01": ["f4DnhibUWu0", "1:32"],
+  "ep04-palombaro-s01": ["JonYIsQqrUU", "1:16"],
+  "ep05-polignano-s01": ["8gQbzUUPol4", "1:43"],
+  "ep05-monopoli-s01": ["iKe9neOhtQI", "2:06"],
+  "ep05-ostuni-s01": ["SaceYTPNEEg", "1:47"],
+  "ep05-lecce-s01": ["yrPWhbvbVfw", "1:50"],
+  "ep05-otranto-s02": ["w9IMgs_FXQc", "1:05"],
+  "ep06-alberobello-s01": ["yp25tekU7C4", "1:54"],
+  "ep06-matera-s01": ["0KGp5w9U88g", "1:29"],
+  "ep06-matera-s02": ["j1T0SNuogAo", "1:37"],
+  "ep06-paestum-s01": ["np2H53dHQRs", "1:34"],
+  "ep06-amalfi-s01": ["zhhXRir5JZ8", "2:09"],
+  "ep06-positano-s01": ["NK2sLL7Jp-0", "1:37"],
+  "ep06-sorrento-s01": ["wUvYprKWIwY", "1:13"],
+  "ep06-pompei-s02": ["HQGFqhikYEY", "1:21"],
+  "ep07-caserta-s01": ["d_3ovL8OgCM", "1:25"],
+  "ep07-caserta-s02": ["UBb8dwJ-8G4", "1:14"],
+  "ep07-napoli-s01": ["0oXUOi-1Xjw", "1:41"],
+  "ep07-napoli-s02": ["g57Yd2FpD7k", "2:04"],
+  "ep07-ercolano-s01": ["_eGaVxLX7mw", "1:42"],
+  "ep08-roma-s01": ["zU9T_PklXlM", "1:57"],
+  "ep08-vaticano-s01": ["xBybiT8UbYE", "1:39"],
+  "ep08-vaticano-s02": ["UUyjTULKGnU", "1:40"],
+};
+const DOCS = DOC_AUDIO.map(sc => {
+  const d3 = DOC3D_BY_AUDIO[sc.id], ar = DOC_ARCH[sc.id];
+  if (d3) return { id: sc.id, vid: d3.id, fmt: '3d', ep: d3.ep, key: sc.key, city: sc.city, t: d3.title, dur: d3.dur, when: d3.when, whenEn: d3.whenEn, d: sc.d, day: d3.day };
+  return { id: sc.id, vid: ar[0], fmt: 'arch', ep: 'EP' + sc.id.slice(2, 4), key: sc.key, city: sc.city, t: sc.city + ' ' + sc.id.slice(-2) + ' — ' + sc.t, dur: ar[1], d: sc.d, day: null };
+});
+const DOCS_BY_ID = (() => { const m = {}; DOCS.forEach(d => { m[d.id] = d; }); return m; })();
+const DOCS_BY_KEY = (() => { const g = {}; DOCS.forEach(d => { (g[d.key] = g[d.key] || []).push(d); }); return g; })();
+const DOCS_BY_EP = (() => { const g = []; DOCS.forEach(d => { let b = g[g.length - 1]; if (!b || b.ep !== d.ep){ b = { ep: d.ep, items: [] }; g.push(b); } b.items.push(d); }); return g; })();
 const AUDIO_ALIAS = { orvieto_duomo: 'orvieto', pozzo: 'orvieto', torre_moro: 'orvieto', orvieto_sotterranea: 'orvieto', pienza_duomo: 'pienza', palazzo_piccolomini: 'pienza', piazza_pio_ii: 'pienza', pienza_viewpoint: 'pienza', corso_rossellino: 'pienza', piazza_grande: 'montepulciano', duomo_montepulciano: 'montepulciano', torre_comunale: 'montepulciano', museo_civico: 'montepulciano', san_biagio: 'montepulciano', ercolani_cellars: 'montepulciano', duomo_fi: 'firenze', ponte_vecchio: 'firenze', santa_croce: 'firenze', michelangelo: 'firenze', san_miniato: 'firenze', uffizi: 'firenze', accademia: 'firenze', medici_cappelle: 'firenze', mercato_san_lorenzo: 'firenze', la_fierucola: 'firenze', hzero: 'firenze', leonardo_museum: 'firenze', stibbert: 'firenze', san_petronio: 'bologna', due_torri: 'bologna', bologna_bub: 'bologna', archiginnasio: 'bologna', villa_san_donnino: 'modena', pagani: 'modena', brentino: 'corona', spiazzi: 'corona', montebaldo: 'malcesine', castello_malcesine: 'malcesine', rocca_castle: 'roccascalegna', duomo_amalfi: 'amalfi', colosseo: 'roma', foro_romano: 'roma', trevi: 'roma', sistina: 'vaticano', duomo_otranto: 'otranto', castello_aragonese_otranto: 'otranto' };
-const audioKeyFor = k => { if (!k) return null; if (DOC_AUDIO_BY_PLACE[k]) return k; return AUDIO_ALIAS[k] || null; };
-const audioForPlace = k => { const ak = audioKeyFor(k); return ak ? (DOC_AUDIO_BY_PLACE[ak] || []) : []; };
-const docForPlace = k => k ? DOC3D.filter(v => v.places.indexOf(k) >= 0) : [];
+const audioKeyFor = k => { if (!k) return null; if (DOCS_BY_KEY[k]) return k; return AUDIO_ALIAS[k] || null; };
+const scenesForPlace = k => { const ak = audioKeyFor(k); return ak ? (DOCS_BY_KEY[ak] || []) : []; };
 function docAudioForDay(si, di){
   const s = STAGES[si]; if (!s) return [];
   const day = s.days[di]; if (!day) return [];
@@ -736,66 +807,99 @@ function docAudioForDay(si, di){
   const add = k => { const ak = audioKeyFor(k); if (ak && keys.indexOf(ak) < 0) keys.push(ak); };
   (day.legs || []).forEach(l => { if (l.p) add(l.p); });
   const dv = DOC3D.find(v => v.day === si + '-' + di);
-  if (dv) dv.places.forEach(add);
-  return DOC_AUDIO.filter(sc => keys.indexOf(sc.key) >= 0);
+  if (dv) (dv.places || []).forEach(add);
+  return DOCS.filter(sc => keys.indexOf(sc.key) >= 0);
 }
 const fmtS = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const YT_TH = id => 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
 const YT_TH_FB = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-function videoCardHTML(v, light){
-  const label = v.ep + ' · ' + tr('3D 다큐', '3D doc');
-  const src = light ? YT_TH_FB(v.id) : YT_TH(v.id);
-  const onerr = light ? ' onerror="this.style.display=\'none\'"' : ' onerror="if(this.dataset.fb){this.style.display=\'none\'}else{this.dataset.fb=1;this.src=\'' + YT_TH_FB(v.id) + '\'}"';
-  return '<article class="v3d" data-vaudio="' + esc(v.audioId || '') + '">'
-    + '<div class="v3d-frame" data-vid="' + v.id + '" data-vtitle="' + esc(v.title) + '">'
-    + '<button type="button" class="v3d-fac" data-vplay="' + v.id + '" aria-label="' + esc(tr('3D 다큐 재생', 'Play 3D doc') + ' — ' + v.title) + '">'
-    + '<img src="' + src + '" alt="" loading="lazy" decoding="async"' + onerr + '>'
-    + '<span class="v3d-tag">' + esc(label) + '</span>'
+const vsec = d => { const p = String(d || '0:0').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+const docFmtTx = v => v.fmt === '3d' ? tr('3D 다큐', '3D doc') : tr('아카이벌 영상', 'Archival film');
+const docTag = v => v.ep + ' · ' + docFmtTx(v);
+const docSub = v => v.fmt === '3d' ? (LANG === 'en' ? v.whenEn : v.when) : (v.ep + ' · ' + v.city);
+const docPlayTx = v => v.fmt === '3d' ? tr('3D 다큐 재생', 'Play 3D doc') : tr('영상 재생', 'Play film');
+const docCountTx = n => LANG === 'en' ? (n + (n === 1 ? ' film' : ' films')) : (n + '편');
+function audBtnHTML(v){
+  return '<button type="button" class="v3d-aud" data-aplay="' + v.id + '" data-adur="' + fmtS(v.d) + '" aria-label="' + esc(tr('오디오만 듣기', 'Audio only') + ' — ' + v.t) + '">'
+    + '<i class="va-ic" aria-hidden="true">🎧</i><span class="va-tx">' + esc(tr('오디오만 듣기', 'Audio only')) + '</span><em class="va-d">' + esc(fmtS(v.d)) + '</em></button>';
+}
+function facHTML(v, light){
+  const src = light ? YT_TH_FB(v.vid) : YT_TH(v.vid);
+  const onerr = light ? ' onerror="this.style.display=\'none\'"' : ' onerror="var f=this.closest(\'.v3d-frame\');if(this.dataset.fb){this.style.display=\'none\'}else{this.dataset.fb=1;this.src=\'https://i.ytimg.com/vi/\'+f.dataset.vid+\'/hqdefault.jpg\'}"';
+  return '<div class="v3d-frame" data-vid="' + v.vid + '" data-yt="' + v.vid + '" data-vtitle="' + esc(v.t) + '">'
+    + '<button type="button" class="v3d-fac" data-vplay="' + v.vid + '" data-yt="' + v.vid + '" aria-label="' + esc(docPlayTx(v) + ' — ' + v.t) + '">'
+    + '<img class="v3d-th" src="' + src + '" alt="" loading="lazy" decoding="async"' + onerr + '>'
+    + '<span class="v3d-tag' + (v.fmt === '3d' ? '' : ' arch') + '">' + esc(docTag(v)) + '</span>'
     + '<span class="v3d-dur">' + esc(v.dur) + '</span>'
-    + '<span class="v3d-play"><i aria-hidden="true">▶</i>' + esc(tr('3D 다큐 재생', 'Play 3D doc')) + '</span>'
-    + '</button></div>'
-    + '<div class="v3d-body"><div class="v3d-t">' + esc(v.title) + '</div>'
-    + '<div class="v3d-s">' + esc(LANG === 'en' ? v.whenEn : v.when) + '</div>'
-    + '<a class="v3d-open" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">' + esc(tr('YouTube 앱에서 열기', 'Open in YouTube app')) + ' ↗</a>'
-    + '</div>'
-    + '<div class="v3d-note" hidden>※ ' + esc(tr('지금 재생 중은 음성 전용 장면 — 위 3D 영상은 다른 장면만 해당', 'Now playing: audio-only scene — video above is for a different scene')) + '</div>'
-    + '</article>';
+    + '<span class="v3d-play"><i aria-hidden="true">▶</i><span class="v3d-ptx">' + esc(docPlayTx(v)) + '</span></span>'
+    + '</button></div>';
 }
-function audioRowHTML(sc){
-  const badge = DOC3D_BY_AUDIO[sc.id]
-    ? '<span class="adoc-b has">🎬 ' + esc(tr('영상', 'Video')) + '</span>'
-    : '<span class="adoc-b">' + esc(tr('음성 전용', 'Audio only')) + '</span>';
-  return '<button type="button" class="adoc-row" data-aplay="' + sc.id + '" data-adur="' + fmtS(sc.d) + '">'
-    + '<i class="adoc-ic" aria-hidden="true">▶</i>'
-    + '<span class="adoc-x"><b>' + esc(sc.t) + '</b><span class="adoc-m"><i>' + fmtS(sc.d) + '</i>' + badge + '</span></span></button>';
+function videoCardHTML(v, light){
+  return '<article class="v3d" data-vaudio="' + v.id + '" data-fmt="' + v.fmt + '">' + facHTML(v, light)
+    + '<div class="v3d-body"><div class="v3d-t">' + esc(v.t) + '</div>'
+    + '<div class="v3d-s">' + esc(docSub(v)) + '</div>'
+    + '<div class="v3d-acts">' + audBtnHTML(v)
+    + '<a class="v3d-open" href="https://youtu.be/' + v.vid + '" target="_blank" rel="noopener">' + esc(tr('YouTube 앱에서 열기', 'Open in YouTube app')) + ' ↗</a></div>'
+    + '</div></article>';
 }
-function audioBlockHTML(scenes){
+function vsRowHTML(v, on){
+  return '<button type="button" class="vsrow' + (on ? ' on' : '') + '" data-vscene="' + v.id + '" data-vid="' + v.vid + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+    + '<i class="vs-ic" aria-hidden="true">▶</i>'
+    + '<span class="vs-x"><b>' + esc(v.t) + '</b>'
+    + '<span class="vs-m"><i>' + esc(v.dur) + '</i><span class="vs-b' + (v.fmt === '3d' ? ' d3' : '') + '">' + esc(docFmtTx(v)) + '</span></span></span></button>';
+}
+function mediaBlockHTML(scenes, id, selId){
   if (!scenes.length) return '';
-  const tot = scenes.reduce((a, s) => a + s.d, 0);
-  return '<div class="adoc"><div class="adoc-h"><span class="adoc-t">🎧 ' + esc(tr('음성 도슨트', 'Audio docent')) + '</span><span class="adoc-n">' + scenes.length + ' ' + esc(tr('장면', 'scenes')) + ' · ' + fmtS(tot) + '</span></div><div class="adoc-list">' + scenes.map(audioRowHTML).join('') + '</div></div>';
+  const sel = scenes.find(s => s.id === selId) || scenes[0];
+  return '<div class="dmedia" data-dmedia="' + esc(id) + '">'
+    + '<article class="v3d v3d-player" data-vaudio="' + sel.id + '" data-fmt="' + sel.fmt + '">' + facHTML(sel, false)
+    + '<div class="v3d-body"><div class="v3d-t">' + esc(sel.t) + '</div>'
+    + '<div class="v3d-s">' + esc(docSub(sel)) + '</div>'
+    + '<div class="v3d-acts">' + audBtnHTML(sel)
+    + '<a class="v3d-open" href="https://youtu.be/' + sel.vid + '" target="_blank" rel="noopener">' + esc(tr('YouTube 앱에서 열기', 'Open in YouTube app')) + ' ↗</a></div>'
+    + '</div></article>'
+    + '<div class="vslist">' + scenes.map(s => vsRowHTML(s, s.id === sel.id)).join('') + '</div></div>';
 }
-function audioDetailsHTML(scenes){
-  if (!scenes.length) return '';
-  const tot = scenes.reduce((a, s) => a + s.d, 0);
-  return '<details class="docday"><summary><span>🎧 ' + esc(tr('음성 도슨트', 'Audio docent')) + '</span><em>' + scenes.length + ' ' + esc(tr('장면', 'scenes')) + ' · ' + fmtS(tot) + '</em></summary><div class="adoc-list adoc-in">' + scenes.map(audioRowHTML).join('') + '</div></details>';
+function applyPlayerScene(card, v){
+  card.dataset.vaudio = v.id; card.dataset.fmt = v.fmt;
+  const fr = card.querySelector('.v3d-frame');
+  fr.dataset.vid = v.vid; fr.dataset.yt = v.vid; fr.dataset.vtitle = v.t;
+  const fac = fr.querySelector('.v3d-fac');
+  fac.dataset.vplay = v.vid; fac.dataset.yt = v.vid;
+  fac.setAttribute('aria-label', docPlayTx(v) + ' — ' + v.t);
+  const im = fr.querySelector('img.v3d-th');
+  if (im){ im.style.display = ''; delete im.dataset.fb; im.src = YT_TH(v.vid); }
+  const tag = fr.querySelector('.v3d-tag'); if (tag){ tag.textContent = docTag(v); tag.classList.toggle('arch', v.fmt !== '3d'); }
+  const du = fr.querySelector('.v3d-dur'); if (du) du.textContent = v.dur;
+  const pt = fr.querySelector('.v3d-ptx'); if (pt) pt.textContent = docPlayTx(v);
+  const ti = card.querySelector('.v3d-t'); if (ti) ti.textContent = v.t;
+  const sb = card.querySelector('.v3d-s'); if (sb) sb.textContent = docSub(v);
+  const ab = card.querySelector('.v3d-aud');
+  if (ab){ ab.dataset.aplay = v.id; ab.dataset.adur = fmtS(v.d); ab.setAttribute('aria-label', tr('오디오만 듣기', 'Audio only') + ' — ' + v.t); const dd = ab.querySelector('.va-d'); if (dd) dd.textContent = fmtS(v.d); }
+  const op = card.querySelector('.v3d-open'); if (op) op.href = 'https://youtu.be/' + v.vid;
+}
+function pickScene(row){
+  const v = DOCS_BY_ID[row.dataset.vscene]; if (!v) return;
+  const wrap = row.closest('[data-dmedia]'); if (!wrap) return;
+  $$('.vsrow', wrap).forEach(r => { const on = r === row; r.classList.toggle('on', on); r.setAttribute('aria-pressed', String(on)); });
+  const card = wrap.querySelector('.v3d-player'); if (!card) return;
+  stopAudio();
+  applyPlayerScene(card, v);
+  const fr = card.querySelector('.v3d-frame');
+  unmountFrame(fr);
+  mountVideo(fr);
 }
 function renderPlaceMedia(k){
   const p = PLACES[k]; if (!p) return '';
-  const vids = docForPlace(k), auds = audioForPlace(k);
+  const scenes = scenesForPlace(k);
   let h = '';
   const meta = stripTags(p.m || '') || stripTags(p.d || '');
   if (meta) h += '<p class="d3-lede" style="margin:0 4px 2px">' + esc(meta.slice(0, 180)) + '</p>';
-  if (vids.length){
-    const vh = (vids.length && auds.length)
-      ? '🎬 ' + tr('3D 대표 영상 (' + vids.length + '/' + auds.length + '장면)', 'Featured 3D video (' + vids.length + '/' + auds.length + ' scenes)')
-      : '🎬 ' + tr('3D 역사 다큐', '3D History Docs');
-    h += '<div class="dr-h">' + esc(vh) + '</div>';
-    vids.forEach(v => { h += videoCardHTML(v); });
+  if (scenes.length){
+    h += '<div class="dr-h">' + esc('🎬 ' + tr('역사 영상', 'History films') + ' · ' + scenes.length + tr('편', '')) + '</div>';
+    h += mediaBlockHTML(scenes, 'place', scenes[0].id);
   }
-  if (auds.length){
-    h += audioBlockHTML(auds);
-  }
-  const href = '../hist27-9o3tj3dj/' + (auds.length ? '#audio-' + auds[0].id : '');
+  const href = '../hist27-9o3tj3dj/' + (scenes.length ? '#audio-' + scenes[0].id : '');
   h += '<div class="acts-row" style="padding:10px 2px 0"><a class="act2" href="' + href + '" target="_blank" rel="noopener">🎧 ' + esc(tr('전체 34곳 역사 대본·음성 열기', 'All 34 cities · script & audio')) + ' ↗</a></div>';
   return h;
 }
@@ -819,7 +923,8 @@ function mountVideo(f){
   if (DOC_AUDIO_EL && !DOC_AUDIO_EL.paused) DOC_AUDIO_EL.pause();
   const ifr = document.createElement('iframe');
   ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.vid + '?autoplay=1&rel=0';
-  ifr.title = f.dataset.vtitle || '3D History Doc';
+  ifr.title = f.dataset.vtitle || 'History film';
+  ifr.dataset.yt = f.dataset.vid;
   ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
   ifr.setAttribute('allowfullscreen', '');
   ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -862,29 +967,11 @@ function stopAudio(){
 }
 function syncAudioRows(){
   const a = DOC_AUDIO_EL;
-  $$('.adoc-row').forEach(row => {
-    const on = row.dataset.aplay === DOC_AUDIO_ID;
-    row.classList.toggle('on', on);
-    const ic = row.querySelector('.adoc-ic'); if (ic) ic.textContent = (on && a && !a.paused) ? '❚❚' : '▶';
-    const ti = row.querySelector('.adoc-x i'); if (ti) ti.textContent = (on && a && a.currentTime > 0) ? (fmtS(a.currentTime) + ' / ' + row.dataset.adur) : row.dataset.adur;
-  });
-  syncVideoDim();
-}
-function syncVideoDim(){
-  const id = DOC_AUDIO_ID, a = DOC_AUDIO_EL;
-  const playing = !!id && !!a && !a.paused;
-  const placeAuds = STATE.drawer === 'place' ? audioForPlace(STATE.mediaPlace) : null;
-  $$('#drBody .v3d').forEach(card => {
-    let inScope = false;
-    if (playing && placeAuds){
-      inScope = placeAuds.some(sc => sc.id === id);
-    } else if (playing && STATE.drawer === 'itinerary'){
-      const day = card.closest('details.day');
-      if (day) inScope = !!day.querySelector('.adoc-row[data-aplay="' + id + '"]');
-    }
-    const other = inScope && (card.dataset.vaudio || '') !== id;
-    card.classList.toggle('v3d-other', other);
-    const note = card.querySelector('.v3d-note'); if (note) note.hidden = !other;
+  $$('.v3d-aud').forEach(btn => {
+    const on = btn.dataset.aplay === DOC_AUDIO_ID;
+    btn.classList.toggle('on', on);
+    const ic = btn.querySelector('.va-ic'); if (ic) ic.textContent = on ? ((a && !a.paused) ? '❚❚' : '▶') : '🎧';
+    const dd = btn.querySelector('.va-d'); if (dd) dd.textContent = (on && a && a.currentTime > 0) ? (fmtS(a.currentTime) + ' / ' + btn.dataset.adur) : btn.dataset.adur;
   });
 }
 
@@ -1309,15 +1396,15 @@ function updateDock(){
   const mb = document.getElementById('actMedia');
   if (mb){
     const pk = STATE.place || (st ? st.p : null);
-    const mv = docForPlace(pk), ma = audioForPlace(pk);
-    const has = (mv.length + ma.length) > 0;
+    const sc = scenesForPlace(pk);
+    const has = sc.length > 0;
     mb.hidden = !has;
     if (has){
       mb.dataset.media = pk;
-      const fullTx = mv.length ? ('🎬 ' + tr('3D 다큐', '3D doc') + (ma.length ? ' · 🎧 ' + ma.length : '')) : ('🎧 ' + tr('도슨트', 'Docent') + ' ' + ma.length);
-      const shortTx = mv.length ? '🎬 3D' : ('🎧 ' + ma.length);
+      const fullTx = '🎬 ' + tr('역사 영상', 'History films') + ' ' + sc.length;
+      const shortTx = '🎬 ' + sc.length;
       mb.innerHTML = '<span class="pm-full">' + esc(fullTx) + '</span><span class="pm-short">' + esc(shortTx) + '</span>';
-      mb.setAttribute('aria-label', tr('3D 다큐 · 음성 도슨트 열기', 'Open 3D doc & audio docent') + ': ' + (p.n || ''));
+      mb.setAttribute('aria-label', tr('역사 영상 열기', 'Open history films') + ': ' + (p.n || ''));
     } else { mb.dataset.media = ''; }
   }
 }
@@ -1456,7 +1543,10 @@ function renderItinerary(){
     s.days.forEach((day, di) => {
       const open = STATE.stage === si;
       const dv = DOC3D.find(v => v.day === si + '-' + di);
-      h += '<details class="day"' + (open ? ' open' : '') + ' data-day="' + si + '-' + di + '"><summary><span class="d-date">' + esc(day.date) + (dv ? '<em class="dbadge">🎬 ' + esc(tr('3D 다큐', '3D doc')) + ' ' + esc(dv.dur) + '</em>' : '') + '</span><span class="d-title">' + esc(day.title) + '</span></summary><div class="daybody">';
+      const dvd = dv ? DOCS_BY_ID[dv.audioId] : null;
+      const dsc = docAudioForDay(si, di);
+      const dbadge = dvd ? '<em class="dbadge">🎬 ' + esc(tr('3D 다큐', '3D doc')) + ' ' + esc(dvd.dur) + '</em>' : (dsc.length ? '<em class="dbadge">🎬 ' + esc(docCountTx(dsc.length)) + '</em>' : '');
+      h += '<details class="day"' + (open ? ' open' : '') + ' data-day="' + si + '-' + di + '"><summary><span class="d-date">' + esc(day.date) + dbadge + '</span><span class="d-title">' + esc(day.title) + '</span></summary><div class="daybody">';
       h += '<div class="legs">';
       (day.legs || []).forEach((l, li) => {
         const sidx = STOP_LEG[si][di][li];
@@ -1465,9 +1555,14 @@ function renderItinerary(){
         else h += '<div class="leg plain"><span class="lt">' + esc(l.t || '') + '</span><span class="lx">' + l.x + '</span>' + (l.d ? '<span class="ld">' + l.d + '</span>' : '') + '</div>';
       });
       h += '</div>';
-      if (dv) h += videoCardHTML(dv);
-      const dsc = docAudioForDay(si, di);
-      if (dsc.length) h += audioDetailsHTML(dsc);
+      if (dsc.length){
+        if (dvd){
+          h += mediaBlockHTML(dsc, 'day-' + si + '-' + di, dvd.id);
+        } else {
+          const ftot = dsc.reduce((a, s) => a + vsec(s.dur), 0);
+          h += '<details class="docday"><summary><span>🎬 ' + esc(tr('역사 영상', 'History films')) + '</span><em>' + esc(docCountTx(dsc.length)) + ' · ' + fmtS(ftot) + '</em></summary><div class="docday-in">' + mediaBlockHTML(dsc, 'day-' + si + '-' + di, dsc[0].id) + '</div></details>';
+        }
+      }
       if (day.ticket) h += ticketHTML();
       if (day.notes && day.notes.length){
         h += '<details class="notes"><summary>' + tr('메모', 'Notes') + ' ' + day.notes.length + '</summary>' + day.notes.map(n => '<div class="note"><span class="nk">' + esc(n[0]) + '</span><p>' + n[1] + '</p></div>').join('') + '</details>';
@@ -1614,10 +1709,19 @@ function renderPass(){
 
 function renderOverview(){
   let h = '<div class="acts-row" style="padding:2px 4px 4px"><button type="button" class="act2 solid" data-ovall="1">' + tr('지도 전체 보기', 'Show full map') + ' ↗</button><button type="button" class="act2" data-gostage="0">' + tr('00 출국부터', 'From 00 Departure') + '</button></div>';
-  h += '<div class="dr-h">🎬 ' + esc(tr('3D 역사 다큐', '3D History Docs')) + ' · 8</div>';
-  h += '<p class="d3-lede">' + esc(tr('8편 · 15분 11초 · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', '8 films · 15 min 11 sec · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
-  h += '<div class="d3-grid">' + DOC3D.map(v => videoCardHTML(v, true)).join('') + '</div>';
+  const d3s = DOCS.filter(d => d.fmt === '3d');
+  h += '<div class="dr-h">🎬 ' + esc(tr('역사 영상', 'History films')) + ' · ' + DOCS.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
+  h += '<p class="d3-lede">' + esc(tr('49편 · 전편 영상 완비 — 3D 다큐 8편 + 아카이벌 영상 41편 · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', '49 films, all on video — 8 3D docs + 41 archival films · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
+  h += '<div class="d3-grid">' + d3s.map(v => videoCardHTML(v, true)).join('') + '</div>';
   h += '<div class="acts-row" style="padding:9px 2px 2px"><a class="act2 solid" href="https://www.youtube.com/playlist?list=PLGU5U-502NK0" target="_blank" rel="noopener">▶ ' + esc(tr('YouTube 재생목록 전체 열기', 'Open full YouTube playlist')) + ' ↗</a><a class="act2" href="../hist27-9o3tj3dj/" target="_blank" rel="noopener">🎧 ' + esc(tr('전체 34곳 역사 대본·음성 열기', 'All 34 cities · script & audio')) + ' ↗</a></div>';
+  h += '<details class="docall"><summary><span>🎬 ' + esc(tr('전체 49편 · EP별 보기', 'All 49 · by episode')) + '</span><em>' + DOCS_BY_EP.length + ' EP</em></summary><div class="docall-b">';
+  DOCS_BY_EP.forEach(g => {
+    const n3 = g.items.filter(x => x.fmt === '3d').length;
+    const cover = (g.items.find(x => x.fmt === '3d') || g.items[0]).id;
+    const gt = g.items.reduce((a, s) => a + vsec(s.dur), 0);
+    h += '<details class="docep"><summary><b>' + esc(g.ep) + '</b><span>' + esc(docCountTx(g.items.length)) + (n3 ? ' · 3D ' + n3 : '') + '</span><em>' + esc(fmtS(gt)) + '</em></summary><div class="docep-in">' + mediaBlockHTML(g.items, 'ep-' + g.ep, cover) + '</div></details>';
+  });
+  h += '</div></details>';
   h += '<div class="dr-h">' + tr('구간 요약', 'Route summary') + '</div><div class="ledger">';
   LEDGER.forEach(r => {
     h += '<button type="button" class="lrow" data-ovstage="' + parseInt(r[0], 10) + '"><span class="ln">' + esc(r[0]) + '</span><span class="lt"><b>' + esc(r[1]) + '</b><span class="ls">' + esc(r[3]) + '</span></span><span class="lb">' + esc(r[2]) + '</span></button>';
@@ -1662,7 +1766,9 @@ const DRAWERS = {
   pass: { title: () => tr('항공·차', 'Flights·Car'), sub: () => (LANG === 'en' ? '4 flights · car · parking' : '항공 4편 · 렌터카 · 주차'), render: renderPass },
   overview: { title: () => tr('총람', 'Overview'), sub: () => (LANG === 'en' ? '00–08 · 16 nights · 17 days' : '00–08 · 16박 17일'), render: renderOverview },
   place: { title: () => { const p = PLACES[STATE.mediaPlace] || {}; return p.n || tr('미디어', 'Media'); },
-    sub: () => { const k = STATE.mediaPlace, v = docForPlace(k).length, a = audioForPlace(k).length; if (v && a) return tr('3D 영상 ' + v + '편 · 음성 ' + a + '장면', v + ' 3D video · ' + a + ' audio'); if (v) return tr('3D 영상 ' + v + '편', v + ' 3D video'); if (a) return tr('음성 ' + a + '장면', a + ' audio'); return ''; },
+    sub: () => { const sc = scenesForPlace(STATE.mediaPlace); if (!sc.length) return ''; const n3 = sc.filter(x => x.fmt === '3d').length, na = sc.length - n3;
+      const bits = []; if (n3) bits.push('3D ' + n3); if (na) bits.push(tr('아카이벌 ', 'archival ') + na);
+      return tr('영상 ' + sc.length + '편', sc.length + ' film' + (sc.length > 1 ? 's' : '')) + (bits.length > 1 ? ' · ' + bits.join(' · ') : ''); },
     render: () => renderPlaceMedia(STATE.mediaPlace) }
 };
 function fillDrawer(name){
@@ -1714,6 +1820,8 @@ function bindEvents(){
     if (th){ setTheme(THEME === 'dark' ? 'light' : 'dark'); return; }
     const tab = e.target.closest('[data-tab]');
     if (tab){ toggleDrawer(tab.dataset.tab); return; }
+    const vs = e.target.closest('[data-vscene]');
+    if (vs){ pickScene(vs); return; }
     const vp = e.target.closest('[data-vplay]');
     if (vp){ const fr = vp.closest('.v3d-frame'); if (fr) mountVideo(fr); return; }
     const ap = e.target.closest('[data-aplay]');
@@ -1793,6 +1901,8 @@ window.__QA = {
     uniqImg: new Set(Object.values(PLACES).map(p => p.img)).size, tiles: document.getElementById('map').dataset.tiles,
     zoom: map ? map.getZoom() : null, center: map ? map.getCenter() : null
   }),
+  docs: () => DOCS.map(d => ({ id: d.id, vid: d.vid, fmt: d.fmt, ep: d.ep, dur: d.dur, key: d.key, t: d.t })),
+  audio: () => ({ id: DOC_AUDIO_ID, paused: DOC_AUDIO_EL ? DOC_AUDIO_EL.paused : null, src: DOC_AUDIO_EL ? DOC_AUDIO_EL.currentSrc : null }),
   setStop: i => selectStop(i, 'zoom'),
   selectStage: i => selectStage(i),
   openDrawer: n => openDrawer(n),
