@@ -231,6 +231,100 @@
   .cheat-table td:nth-child(3) { font-weight: 700; white-space: nowrap; }
   .cheat-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
 
+  /* ---------- narration audio (archival hairline, zero-radius) ---------- */
+  .aud {
+    display: flex; align-items: center; gap: 10px;
+    height: 38px; margin: 0 0 20px; padding: 0 10px;
+    border: 1px solid var(--rule); border-left: 3px solid var(--vermilion);
+    background: var(--paper); font-variant-numeric: tabular-nums;
+  }
+  .aud-btn {
+    appearance: none; -webkit-appearance: none; background: transparent;
+    border: 1px solid var(--ink); color: var(--ink);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 4px 9px; min-width: 66px; line-height: 1.2; cursor: pointer;
+    white-space: nowrap; text-align: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .aud-btn:hover { background: var(--ink); color: var(--bg); }
+  .aud.playing .aud-btn { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+  .aud-time { font-size: 11.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .aud.playing .aud-cur { color: var(--ink); }
+  .aud-track {
+    position: relative; flex: 1 1 auto; min-width: 40px; height: 24px;
+    cursor: pointer; touch-action: none;
+  }
+  .aud-track::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
+    margin-top: -1px; background: var(--rule);
+  }
+  .aud-fill {
+    position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px;
+    width: 0%; background: var(--vermilion); pointer-events: none;
+  }
+  .aud-track:focus-visible { outline: 1px solid var(--ink); outline-offset: -2px; }
+  .ep-audio-badge {
+    display: inline-block; margin-left: 7px; padding: 0 5px;
+    border: 1px solid var(--rule); font-size: 10.5px; font-weight: 600;
+    color: var(--ink); letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .toc-ep-audio {
+    display: inline-block; margin-left: 6px; padding: 0 4px;
+    border: 1px solid var(--rule); font-size: 10px; color: var(--ink);
+  }
+  .aud.aud-offline { gap: 8px; }
+  .aud-off-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--vermilion); white-space: nowrap; }
+  .aud-off-note { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aud-off-note a { color: var(--ink); }
+
+  /* ---------- sticky bottom mini-player (theme tokens, zero-radius) ---------- */
+  .mp {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: none; background: var(--paper); color: var(--ink);
+    border-top: 1px solid var(--ink);
+    box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mp.on { display: block; }
+  body.has-mp { padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px)); }
+  .mp-scrub { position: relative; height: 10px; cursor: pointer; touch-action: none; }
+  .mp-track { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--rule); }
+  .mp-fill { position: absolute; left: 0; top: 0; height: 3px; width: 0%; background: var(--vermilion); pointer-events: none; }
+  .mp-row {
+    height: 42px; max-width: 680px; margin: 0 auto;
+    display: flex; align-items: center; gap: 2px; padding: 0 10px 0 8px;
+  }
+  .mp-btn {
+    appearance: none; -webkit-appearance: none; background: transparent;
+    border: 1px solid transparent; color: var(--ink); font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    height: 30px; min-width: 30px; padding: 0 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums; flex: 0 0 auto;
+  }
+  .mp-btn:hover { border-color: var(--rule); }
+  .mp-btn:disabled { opacity: 0.25; cursor: default; border-color: transparent; }
+  .mp-play { min-width: 36px; font-size: 13px; border: 1px solid var(--ink); margin-right: 5px; }
+  .mp-prev, .mp-next { font-size: 17px; font-weight: 500; min-width: 24px; padding: 0; line-height: 1; }
+  .mp-info { flex: 1 1 auto; min-width: 0; overflow: hidden; padding: 0 4px; }
+  .mp-title { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mp-sub { font-size: 10px; line-height: 1.25; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mp-spd { min-width: 42px; }
+  .mp-auto { min-width: 48px; font-size: 11px; color: var(--muted); }
+  .mp-auto.on { color: var(--vermilion); border-color: var(--vermilion); }
+  .mp-close { font-size: 17px; font-weight: 400; color: var(--muted); min-width: 26px; padding: 0; }
+  @media (max-width: 430px) {
+    .mp-row { padding: 0 4px; gap: 0; }
+    .mp-btn { min-width: 26px; padding: 0 2px; }
+    .mp-play { min-width: 32px; margin-right: 3px; }
+    .mp-spd { min-width: 36px; }
+    .mp-auto { min-width: 44px; }
+    .mp-close { min-width: 22px; }
+    .aud { gap: 8px; padding: 0 8px; }
+    .aud-btn { min-width: 62px; padding: 4px 6px; }
+    .aud-off-note { font-size: 10.5px; }
+  }
+
   @media (max-width: 620px) {
     .cheat-scroll { overflow-x: visible; border-top: none; }
     table.cheat-table { min-width: 0; display: block; border-top: 2px solid var(--ink); }
@@ -279,55 +373,57 @@
     <button class="toc-close" id="tocClose" aria-label="목차 닫기">✕</button>
   </div>
   <div class="toc-scroll">
-<div class="toc-sum">10개 에피소드 · 15,007자 · 약 36분 (35:44)</div>
+<div class="toc-sum">10개 에피소드 · 15,007자 · 약 36분 (35:44) · 🎧 34:17</div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep00a"><span class="toc-ep-num">EPISODE 00-A</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 생존·예절·식당·교통 총정리</span><span class="toc-ep-meta">2,205자 · 05:15</span></a>
+  <a class="toc-ep-link" href="#ep00a"><span class="toc-ep-num">EPISODE 00-A</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 생존·예절·식당·교통 총정리</span><span class="toc-ep-meta">2,205자 · 05:15<span class="toc-ep-audio">🎧 04:44</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep00b"><span class="toc-ep-num">EPISODE 00-B</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 마트·정육·채소·쌀·치즈 번역기</span><span class="toc-ep-meta">1,433자 · 03:25</span></a>
+  <a class="toc-ep-link" href="#ep00b"><span class="toc-ep-num">EPISODE 00-B</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 마트·정육·채소·쌀·치즈 번역기</span><span class="toc-ep-meta">1,433자 · 03:25<span class="toc-ep-audio">🎧 03:18</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep01"><span class="toc-ep-num">EPISODE 01</span><span class="toc-ep-name">토스카나 · 오르비에토·시에나·발도르차 — 평생 공동체 콘트라다와 무염 빵, 친타 세네세</span><span class="toc-ep-meta">1,412자 · 03:22</span></a>
+  <a class="toc-ep-link" href="#ep01"><span class="toc-ep-num">EPISODE 01</span><span class="toc-ep-name">토스카나 · 오르비에토·시에나·발도르차 — 평생 공동체 콘트라다와 무염 빵, 친타 세네세</span><span class="toc-ep-meta">1,412자 · 03:22<span class="toc-ep-audio">🎧 03:17</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep02"><span class="toc-ep-num">EPISODE 02</span><span class="toc-ep-name">피렌체 — 올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점</span><span class="toc-ep-meta">1,459자 · 03:28</span></a>
+  <a class="toc-ep-link" href="#ep02"><span class="toc-ep-num">EPISODE 02</span><span class="toc-ep-name">피렌체 — 올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점</span><span class="toc-ep-meta">1,459자 · 03:28<span class="toc-ep-audio">🎧 03:25</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep03"><span class="toc-ep-num">EPISODE 03</span><span class="toc-ep-name">에밀리아-로마냐 · 볼로냐·모데나 — 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕</span><span class="toc-ep-meta">1,372자 · 03:16</span></a>
+  <a class="toc-ep-link" href="#ep03"><span class="toc-ep-num">EPISODE 03</span><span class="toc-ep-name">에밀리아-로마냐 · 볼로냐·모데나 — 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕</span><span class="toc-ep-meta">1,372자 · 03:16<span class="toc-ep-audio">🎧 03:11</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep04"><span class="toc-ep-num">EPISODE 04</span><span class="toc-ep-name">아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐 — 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니</span><span class="toc-ep-meta">1,273자 · 03:02</span></a>
+  <a class="toc-ep-link" href="#ep04"><span class="toc-ep-num">EPISODE 04</span><span class="toc-ep-name">아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐 — 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니</span><span class="toc-ep-meta">1,273자 · 03:02<span class="toc-ep-audio">🎧 02:53</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep05"><span class="toc-ep-num">EPISODE 05</span><span class="toc-ep-name">풀리아 &amp; 마테라 — 하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차</span><span class="toc-ep-meta">1,342자 · 03:12</span></a>
+  <a class="toc-ep-link" href="#ep05"><span class="toc-ep-num">EPISODE 05</span><span class="toc-ep-name">풀리아 &amp; 마테라 — 하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차</span><span class="toc-ep-meta">1,342자 · 03:12<span class="toc-ep-audio">🎧 03:05</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep06"><span class="toc-ep-num">EPISODE 06</span><span class="toc-ep-name">아말피·소렌토 해안 — 절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라</span><span class="toc-ep-meta">1,448자 · 03:27</span></a>
+  <a class="toc-ep-link" href="#ep06"><span class="toc-ep-num">EPISODE 06</span><span class="toc-ep-name">아말피·소렌토 해안 — 절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라</span><span class="toc-ep-meta">1,448자 · 03:27<span class="toc-ep-audio">🎧 03:19</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep07"><span class="toc-ep-num">EPISODE 07</span><span class="toc-ep-name">나폴리·캄파니아 — 바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리</span><span class="toc-ep-meta">1,296자 · 03:05</span></a>
+  <a class="toc-ep-link" href="#ep07"><span class="toc-ep-num">EPISODE 07</span><span class="toc-ep-name">나폴리·캄파니아 — 바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리</span><span class="toc-ep-meta">1,296자 · 03:05<span class="toc-ep-audio">🎧 02:59</span></span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep08"><span class="toc-ep-num">EPISODE 08</span><span class="toc-ep-name">로마·바티칸 &amp; 귀국 캐리어 — 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역</span><span class="toc-ep-meta">1,767자 · 04:12</span></a>
+  <a class="toc-ep-link" href="#ep08"><span class="toc-ep-num">EPISODE 08</span><span class="toc-ep-name">로마·바티칸 &amp; 귀국 캐리어 — 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역</span><span class="toc-ep-meta">1,767자 · 04:12<span class="toc-ep-audio">🎧 04:07</span></span></a>
 </div>
 <div class="toc-ep"><a class="toc-ep-link" href="#cheat"><span class="toc-ep-num">부록</span><span class="toc-ep-name">한국 귀국 캐리어 검역 체크리스트</span><span class="toc-ep-meta">APQA 반입 규정</span></a></div>
   </div>
 </aside>
 
 <div class="masthead">
-  <div class="kicker">ElevenLabs-Ready Narration + Archival Plates · Layer 2 · v2</div>
+  <div class="kicker">ElevenLabs Synthesized Narration (10/10) + Archival Plates · Layer 2 · v2</div>
   <h1>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트</h1>
-  <p>거리에서 눈치채는 생활 문화 절반, 마트에서 장을 보며 쓸 식재료 번역 절반. 전국 공통 2편(생존·예절·식당·교통 / 마트·정육·채소·쌀·치즈)과 권역 8편으로, 이탈리아의 겨울 일상과 장바구니를 한 편씩 따라갑니다. 나레이션은 한국어 다큐 보이스 <b>Italy2027-DocuNarrator-v4</b>에 넣을 수 있게 구어체로만 썼고, [대본 복사] 버튼은 나레이션만 담습니다.</p>
+  <p>거리에서 눈치채는 생활 문화 절반, 마트에서 장을 보며 쓸 식재료 번역 절반. 전국 공통 2편(생존·예절·식당·교통 / 마트·정육·채소·쌀·치즈)과 권역 8편으로, 이탈리아의 겨울 일상과 장바구니를 한 편씩 따라갑니다. 나레이션은 한국어 다큐 보이스 <b>Italy2027-DocuNarrator-v4</b>로 열 편을 모두 합성해 각 편 카드에 재생 바를 달았고, [대본 복사] 버튼은 나레이션만 담습니다.</p>
   <div class="spec-row">
     <div>10개 에피소드 <span>전국 공통 2편 + 권역 8편 · 생활·문화 50% + 마트·정육·채소 50%</span></div>
     <div>예상 러닝타임 <span>약 36분 (15,007자 · 420자/분)</span></div>
     <div>톤 <span>다큐 도슨트 · 구어체</span></div>
+    <div>나레이션 오디오 <span>10편 합성 완료 · 실측 34:17 · 64kbps mono 24kHz MP3 16.5MB</span></div>
   </div>
   <div class="mast-actions">
     <button class="toc-btn" id="allCopyBtn" data-allcopy>전체 대본 복사</button>
     <button class="toc-btn" id="openTocMast">☰ 목차 열기 — 10개 에피소드</button>
+    <button class="toc-btn" id="autoNextMast" aria-pressed="true" title="한 편이 끝나면 다음 편을 자동으로 이어 재생">전편 이어 듣기 · 켜짐</button>
   </div>
-  <div class="mast-note">에피소드마다 나레이션 아래에 <b>👀 거리에서 눈치챌 것</b>·<b>🛒 마트에서 찾을 단어</b>·<b>🧾 식당 계급·결제 치트시트</b>·<b>근거 / 전승·실화 구분</b>이 따로 붙어 있습니다. 복사 버튼은 나레이션 본문만 복사합니다.</div>
+  <div class="mast-note">에피소드마다 제목 아래에 <b>▶ 재생</b> 바가 있고, 재생하면 화면 하단 <b>미니 플레이어</b>(이전·다음 편 · 속도 · 전편 이어 듣기 · 닫기)가 뜹니다. 나레이션 아래에는 <b>👀 거리에서 눈치챌 것</b>·<b>🛒 마트에서 찾을 단어</b>·<b>🧾 식당 계급·결제 치트시트</b>·<b>근거 / 전승·실화 구분</b>이 따로 붙어 있습니다. 복사 버튼은 나레이션 본문만 복사합니다.</div>
 </div>
 
 <!-- ================= EPISODE 00-A ================= -->
@@ -340,8 +436,13 @@
     <span class="ch-year">ITALIA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">2,205자 · 약 5분 15초 (420자/분)</span>
+    <span class="ep-meta">2,205자 · 약 5분 15초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 04:44</span></span>
     <button class="copy-btn" data-epcopy="ep00a">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep00a" data-audio="ep00a" data-src="culture_audio/ep00a.mp3" data-ep="EPISODE 00-A" data-region="전국 공통" data-title="이탈리아 전역 생존·예절·식당·교통 총정리" data-dur="04:44">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">04:44</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_bar_roma.jpg" alt="로마의 한 커피 바 카운터와 에스프레소 머신">
@@ -403,8 +504,13 @@
     <span class="ch-year">ITALIA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,433자 · 약 3분 25초 (420자/분)</span>
+    <span class="ep-meta">1,433자 · 약 3분 25초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:18</span></span>
     <button class="copy-btn" data-epcopy="ep00b">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep00b" data-audio="ep00b" data-src="culture_audio/ep00b.mp3" data-ep="EPISODE 00-B" data-region="전국 공통" data-title="이탈리아 전역 마트·정육·채소·쌀·치즈 번역기" data-dur="03:18">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:18</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_esselunga.jpg" alt="이탈리아 에슬룽가 슈퍼마켓 외관">
@@ -469,8 +575,13 @@
     <span class="ch-year">TOSCANA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,412자 · 약 3분 22초 (420자/분)</span>
+    <span class="ep-meta">1,412자 · 약 3분 22초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:17</span></span>
     <button class="copy-btn" data-epcopy="ep01">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep01" data-audio="ep01" data-src="culture_audio/ep01.mp3" data-ep="EPISODE 01" data-region="토스카나 · 오르비에토·시에나·발도르차" data-title="평생 공동체 콘트라다와 무염 빵, 친타 세네세" data-dur="03:17">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:17</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_valdorcia.jpg" alt="발도르차 구릉 풍경">
@@ -528,8 +639,13 @@
     <span class="ch-year">FIRENZE</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,459자 · 약 3분 28초 (420자/분)</span>
+    <span class="ep-meta">1,459자 · 약 3분 28초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:25</span></span>
     <button class="copy-btn" data-epcopy="ep02">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep02" data-audio="ep02" data-src="culture_audio/ep02.mp3" data-ep="EPISODE 02" data-region="피렌체" data-title="올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점" data-dur="03:25">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:25</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_firenze.jpg" alt="피렌체 베키오 다리와 아르노 강">
@@ -589,8 +705,13 @@
     <span class="ch-year">EMILIA-ROMAGNA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,372자 · 약 3분 16초 (420자/분)</span>
+    <span class="ep-meta">1,372자 · 약 3분 16초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:11</span></span>
     <button class="copy-btn" data-epcopy="ep03">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep03" data-audio="ep03" data-src="culture_audio/ep03.mp3" data-ep="EPISODE 03" data-region="에밀리아-로마냐 · 볼로냐·모데나" data-title="62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕" data-dur="03:11">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:11</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_bologna.jpg" alt="볼로냐 포르티치 회랑이 있는 궁전 입면">
@@ -654,8 +775,13 @@
     <span class="ch-year">ABRUZZO</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,273자 · 약 3분 2초 (420자/분)</span>
+    <span class="ep-meta">1,273자 · 약 3분 2초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 02:53</span></span>
     <button class="copy-btn" data-epcopy="ep04">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep04" data-audio="ep04" data-src="culture_audio/ep04.mp3" data-ep="EPISODE 04" data-region="아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐" data-title="펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니" data-dur="02:53">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">02:53</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_fara.jpg" alt="파라 산 마르티노의 드 체코 파스타 공장">
@@ -718,8 +844,13 @@
     <span class="ch-year">PUGLIA · MATERA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,342자 · 약 3분 12초 (420자/분)</span>
+    <span class="ep-meta">1,342자 · 약 3분 12초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:05</span></span>
     <button class="copy-btn" data-epcopy="ep05">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep05" data-audio="ep05" data-src="culture_audio/ep05.mp3" data-ep="EPISODE 05" data-region="풀리아 &amp; 마테라" data-title="하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차" data-dur="03:05">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:05</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_matera.jpg" alt="마테라 사시 전경">
@@ -784,8 +915,13 @@
     <span class="ch-year">COSTIERA AMALFITANA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,448자 · 약 3분 27초 (420자/분)</span>
+    <span class="ep-meta">1,448자 · 약 3분 27초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:19</span></span>
     <button class="copy-btn" data-epcopy="ep06">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep06" data-audio="ep06" data-src="culture_audio/ep06.mp3" data-ep="EPISODE 06" data-region="아말피·소렌토 해안" data-title="절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라" data-dur="03:19">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:19</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_amalfi.jpg" alt="아말피 해안 절벽 도로">
@@ -846,8 +982,13 @@
     <span class="ch-year">NAPOLI</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,296자 · 약 3분 5초 (420자/분)</span>
+    <span class="ep-meta">1,296자 · 약 3분 5초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 02:59</span></span>
     <button class="copy-btn" data-epcopy="ep07">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep07" data-audio="ep07" data-src="culture_audio/ep07.mp3" data-ep="EPISODE 07" data-region="나폴리·캄파니아" data-title="바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리" data-dur="02:59">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">02:59</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_maradona.jpg" alt="나폴리 콰르티에리 스파뇰리 골목의 마라도나 벽화">
@@ -907,8 +1048,13 @@
     <span class="ch-year">ROMA · VATICANO</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,767자 · 약 4분 12초 (420자/분)</span>
+    <span class="ep-meta">1,767자 · 약 4분 12초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 04:07</span></span>
     <button class="copy-btn" data-epcopy="ep08">대본 복사</button>
+  </div>
+  <div class="aud" id="audio-ep08" data-audio="ep08" data-src="culture_audio/ep08.mp3" data-ep="EPISODE 08" data-region="로마·바티칸 &amp; 귀국 캐리어" data-title="나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역" data-dur="04:07">
+    <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
+    <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">04:07</span></span>
+    <span class="aud-track" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="aud-fill"></span></span>
   </div>
   <figure class="plate">
     <img loading="lazy" decoding="async" src="img/c1_trevi.jpg" alt="로마 트레비 분수">
@@ -990,8 +1136,28 @@
 <footer>
   <div>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트 v2 — 10개 에피소드(전국 공통 2편 + 권역 8편) · 나레이션 15,007자 · 예상 약 36분 (35:44, 420자/분 기준).</div>
   <div>이미지는 모두 Wikimedia Commons의 퍼블릭 도메인·CC 라이선스 사진이며, 생성형 AI 이미지는 쓰지 않았습니다. 각 사진 아래에 작가·라이선스를 적었습니다. 특정 숙소·연락처·예약 정보는 담지 않았습니다.</div>
+  <div>나레이션 음성은 ElevenLabs Italy2027-DocuNarrator-v4(eleven_v4)로 합성한 10편 · 실측 34:17 · 64kbps mono 24kHz MP3 16.5MB.</div>
   <div>자매 문서: <a href="./index.html">역사 다큐 대본 v5</a></div>
 </footer>
+
+<div class="mp" id="miniPlayer" role="region" aria-label="나레이션 미니 플레이어" aria-hidden="true">
+  <div class="mp-scrub" id="mpScrub" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <span class="mp-track"></span><span class="mp-fill" id="mpFill"></span>
+  </div>
+  <div class="mp-row">
+    <button type="button" class="mp-btn mp-play" id="mpPlay" aria-label="일시정지">II</button>
+    <div class="mp-info">
+      <div class="mp-title" id="mpTitle">—</div>
+      <div class="mp-sub"><span id="mpCur">00:00</span> / <span id="mpDur">00:00</span> · <span id="mpEp"></span></div>
+    </div>
+    <button type="button" class="mp-btn mp-prev" id="mpPrev" aria-label="이전 에피소드">‹</button>
+    <button type="button" class="mp-btn mp-next" id="mpNext" aria-label="다음 에피소드">›</button>
+    <button type="button" class="mp-btn mp-spd" id="mpSpd" aria-label="재생 속도">1×</button>
+    <button type="button" class="mp-btn mp-auto" id="mpAuto" aria-label="전편 이어 듣기" aria-pressed="true" title="전편 이어 듣기 — 한 편이 끝나면 다음 편 자동 재생">이어듣기</button>
+    <button type="button" class="mp-btn mp-close" id="mpClose" aria-label="플레이어 닫기">×</button>
+  </div>
+</div>
+<audio id="aud" preload="metadata"></audio>
 
 <script>
   const btn = document.getElementById('themeBtn');
@@ -1071,6 +1237,278 @@
     const h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
   }, { passive: true });
+
+  // ================= narration audio player (10 episodes) =================
+  (function () {
+    var au = document.getElementById('aud');
+    var bars = Array.prototype.slice.call(document.querySelectorAll('.aud[data-audio]'));
+    if (!au || !bars.length) return;
+    var order = bars.map(function (b) { return b.dataset.audio; });
+    var byId = {};
+    bars.forEach(function (b) { byId[b.dataset.audio] = b; });
+    var mp = document.getElementById('miniPlayer');
+    var mpPlay = document.getElementById('mpPlay');
+    var mpPrev = document.getElementById('mpPrev');
+    var mpNext = document.getElementById('mpNext');
+    var mpSpd = document.getElementById('mpSpd');
+    var mpAuto = document.getElementById('mpAuto');
+    var mpClose = document.getElementById('mpClose');
+    var mpTitle = document.getElementById('mpTitle');
+    var mpCur = document.getElementById('mpCur');
+    var mpDur = document.getElementById('mpDur');
+    var mpEp = document.getElementById('mpEp');
+    var mpFill = document.getElementById('mpFill');
+    var mpScrub = document.getElementById('mpScrub');
+    var mastAuto = document.getElementById('autoNextMast');
+    var cur = null;
+    var RATES = [1, 1.25, 1.5];
+    var rateIdx = 0, autoNext = true, mpDrag = false;
+    try {
+      var sr = parseFloat(localStorage.getItem('c1_rate'));
+      var ri = RATES.indexOf(sr);
+      if (ri >= 0) rateIdx = ri;
+      if (localStorage.getItem('c1_autonext') === '0') autoNext = false;
+    } catch (e) {}
+
+    function fmt(t) {
+      if (!isFinite(t) || t < 0) t = 0;
+      t = Math.floor(t);
+      var m = Math.floor(t / 60), s = t % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function frac() {
+      return (isFinite(au.duration) && au.duration > 0) ? Math.max(0, Math.min(1, au.currentTime / au.duration)) : 0;
+    }
+    function idxOf(id) { return order.indexOf(id); }
+    function applyRate() {
+      au.playbackRate = RATES[rateIdx];
+      au.defaultPlaybackRate = RATES[rateIdx];
+      mpSpd.textContent = (RATES[rateIdx] === 1 ? '1' : String(RATES[rateIdx])) + '×';
+    }
+    function applyAuto() {
+      mpAuto.classList.toggle('on', autoNext);
+      mpAuto.setAttribute('aria-pressed', autoNext ? 'true' : 'false');
+      if (mastAuto) {
+        mastAuto.textContent = '전편 이어 듣기 · ' + (autoNext ? '켜짐' : '꺼짐');
+        mastAuto.setAttribute('aria-pressed', autoNext ? 'true' : 'false');
+      }
+      try { localStorage.setItem('c1_autonext', autoNext ? '1' : '0'); } catch (e) {}
+    }
+    function setBarState(id, playing, f, curT) {
+      var b = byId[id]; if (!b) return;
+      var btn = b.querySelector('.aud-btn');
+      b.classList.toggle('playing', !!playing);
+      var label = playing ? 'II 일시정지' : '▶ 재생';
+      if (btn.textContent !== label) btn.textContent = label;
+      btn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      b.querySelector('.aud-fill').style.width = (Math.max(0, Math.min(1, f || 0)) * 100) + '%';
+      if (curT != null) b.querySelector('.aud-cur').textContent = fmt(curT);
+    }
+    function resetBar(id) {
+      if (!id || !byId[id]) return;
+      setBarState(id, false, 0, 0);
+    }
+    function setMediaState(st) {
+      if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = st; } catch (e) {} }
+    }
+    function playScene(id, autoplay) {
+      var b = byId[id]; if (!b) return;
+      if (cur === id && au.getAttribute('src')) {
+        if (au.paused) {
+          var pr = au.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        } else {
+          au.pause();
+        }
+        return;
+      }
+      if (cur) resetBar(cur);
+      cur = id;
+      au.src = b.dataset.src;
+      applyRate();
+      mp.classList.add('on');
+      mp.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('has-mp');
+      mpTitle.textContent = b.dataset.region + ' — ' + b.dataset.title;
+      mpTitle.title = mpTitle.textContent;
+      mpEp.textContent = b.dataset.ep;
+      mpDur.textContent = b.dataset.dur;
+      mpCur.textContent = '00:00';
+      mpFill.style.width = '0%';
+      mpScrub.setAttribute('aria-valuenow', '0');
+      var i = idxOf(id);
+      mpPrev.disabled = i <= 0;
+      mpNext.disabled = i >= order.length - 1;
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: b.dataset.title,
+            artist: b.dataset.region,
+            album: '이탈리아 2027 문화 도슨트 v2 · ' + b.dataset.ep
+          });
+        } catch (e) {}
+      }
+      if (autoplay !== false) {
+        var p = au.play();
+        if (p && p.catch) p.catch(function () {
+          setBarState(id, false, 0, 0);
+          mpPlay.textContent = '▶'; mpPlay.setAttribute('aria-label', '재생');
+          setMediaState('paused');
+        });
+      }
+    }
+    function step(d) {
+      if (!cur) return;
+      var i = idxOf(cur) + d;
+      if (i < 0 || i >= order.length) return;
+      cur = null;
+      playScene(order[i], true);
+    }
+
+    // ---- audio element events ----
+    au.addEventListener('play', function () {
+      if (cur) setBarState(cur, true, frac(), au.currentTime);
+      mpPlay.textContent = 'II'; mpPlay.setAttribute('aria-label', '일시정지');
+      setMediaState('playing');
+    });
+    au.addEventListener('pause', function () {
+      if (cur) setBarState(cur, false, frac(), au.currentTime);
+      mpPlay.textContent = '▶'; mpPlay.setAttribute('aria-label', '재생');
+      setMediaState('paused');
+    });
+    function render() {
+      if (!cur) return;
+      var f = frac();
+      if (!mpDrag) {
+        mpFill.style.width = (f * 100) + '%';
+        mpScrub.setAttribute('aria-valuenow', Math.round(f * 100));
+      }
+      mpCur.textContent = fmt(au.currentTime);
+      if (isFinite(au.duration) && au.duration > 0) mpDur.textContent = fmt(au.duration);
+      setBarState(cur, !au.paused && !au.ended, f, au.currentTime);
+    }
+    au.addEventListener('timeupdate', render);
+    au.addEventListener('loadedmetadata', function () {
+      if (isFinite(au.duration) && au.duration > 0) mpDur.textContent = fmt(au.duration);
+    });
+    au.addEventListener('ended', function () {
+      if (!cur) return;
+      var id = cur;
+      setBarState(id, false, 1, au.duration || 0);
+      mpPlay.textContent = '▶'; mpPlay.setAttribute('aria-label', '재생');
+      setMediaState('paused');
+      if (autoNext) {
+        var i = idxOf(id);
+        if (i >= 0 && i < order.length - 1) {
+          cur = null;
+          playScene(order[i + 1], true);
+          return;
+        }
+      }
+      mpFill.style.width = '100%';
+      mpCur.textContent = mpDur.textContent;
+    });
+
+    // ---- inline bars ----
+    bars.forEach(function (b) {
+      var id = b.dataset.audio;
+      b.querySelector('.aud-btn').addEventListener('click', function () { playScene(id, true); });
+    });
+
+    // ---- scrub / seek (inline + mini) ----
+    function ratioFrom(e, el) {
+      var r = el.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    }
+    function attachScrub(el, isMini) {
+      var active = false;
+      function seekTo(e) {
+        var f = ratioFrom(e, el);
+        if (!cur) return;
+        if (isMini) {
+          mpFill.style.width = (f * 100) + '%';
+          mpScrub.setAttribute('aria-valuenow', Math.round(f * 100));
+          if (isFinite(au.duration) && au.duration > 0) mpCur.textContent = fmt(f * au.duration);
+        } else {
+          var b = byId[cur]; if (!b) return;
+          b.querySelector('.aud-fill').style.width = (f * 100) + '%';
+          if (isFinite(au.duration) && au.duration > 0) b.querySelector('.aud-cur').textContent = fmt(f * au.duration);
+        }
+        if (active && isFinite(au.duration) && au.duration > 0) au.currentTime = f * au.duration;
+      }
+      el.addEventListener('pointerdown', function (e) {
+        if (!cur) {
+          if (isMini) return;
+          var bb = el.closest('.aud');
+          if (!bb) return;
+          playScene(bb.dataset.audio, true);
+        }
+        active = true;
+        if (isMini) mpDrag = true;
+        if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+        seekTo(e);
+      });
+      el.addEventListener('pointermove', function (e) { if (active) seekTo(e); });
+      el.addEventListener('pointerup', function (e) {
+        if (!active) return;
+        active = false;
+        if (isMini) mpDrag = false;
+        seekTo(e);
+      });
+      el.addEventListener('pointercancel', function () { active = false; if (isMini) mpDrag = false; });
+      el.addEventListener('keydown', function (e) {
+        if (!cur) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); au.currentTime = Math.min(au.duration || 0, au.currentTime + 5); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); au.currentTime = Math.max(0, au.currentTime - 5); }
+        else if (e.key === 'Home') { e.preventDefault(); au.currentTime = 0; }
+        else if (e.key === 'End') { e.preventDefault(); if (isFinite(au.duration)) au.currentTime = Math.max(0, au.duration - 0.3); }
+      });
+    }
+    attachScrub(mpScrub, true);
+    bars.forEach(function (b) { attachScrub(b.querySelector('.aud-track'), false); });
+
+    // ---- mini-player controls ----
+    mpPlay.addEventListener('click', function () {
+      if (!cur) return;
+      if (au.paused) { var p = au.play(); if (p && p.catch) p.catch(function () {}); }
+      else au.pause();
+    });
+    mpPrev.addEventListener('click', function () { step(-1); });
+    mpNext.addEventListener('click', function () { step(1); });
+    mpSpd.addEventListener('click', function () {
+      rateIdx = (rateIdx + 1) % RATES.length;
+      applyRate();
+      try { localStorage.setItem('c1_rate', String(RATES[rateIdx])); } catch (e) {}
+    });
+    mpAuto.addEventListener('click', function () { autoNext = !autoNext; applyAuto(); });
+    if (mastAuto) mastAuto.addEventListener('click', function () { autoNext = !autoNext; applyAuto(); });
+    mpClose.addEventListener('click', function () {
+      au.pause();
+      if (cur) resetBar(cur);
+      cur = null;
+      au.removeAttribute('src');
+      try { au.load(); } catch (e) {}
+      mp.classList.remove('on');
+      mp.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('has-mp');
+      setMediaState('none');
+    });
+
+    if ('mediaSession' in navigator) {
+      var ms = navigator.mediaSession;
+      var guard = function (name, fn) { try { ms.setActionHandler(name, fn); } catch (e) {} };
+      guard('play', function () { var p = au.play(); if (p && p.catch) p.catch(function () {}); });
+      guard('pause', function () { au.pause(); });
+      guard('seekto', function (d) { if (d && d.seekTime != null && isFinite(au.duration)) au.currentTime = Math.min(au.duration, d.seekTime); });
+      guard('seekbackward', function (d) { au.currentTime = Math.max(0, au.currentTime - ((d && d.seekOffset) || 10)); });
+      guard('seekforward', function (d) { au.currentTime = Math.min(au.duration || 0, au.currentTime + ((d && d.seekOffset) || 10)); });
+      guard('previoustrack', function () { step(-1); });
+      guard('nexttrack', function () { step(1); });
+    }
+    applyRate();
+    applyAuto();
+  })();
 </script>
 
 </body>
