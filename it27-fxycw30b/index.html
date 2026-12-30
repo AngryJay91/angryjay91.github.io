@@ -400,6 +400,9 @@ details.pkblk>summary i{font-style:normal;font-size:10px;color:var(--tx3);font-w
 .v3d-s{margin-top:3px;font-size:11px;color:var(--tx3);line-height:1.4;font-variant-numeric:tabular-nums}
 .v3d-open{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:500;color:var(--tx2);text-decoration:underline;text-underline-offset:2px}
 .v3d-open:hover{color:var(--tx)}
+.v3d-other .v3d-frame,.v3d-other .v3d-body{opacity:.5;transition:opacity .2s}
+.v3d-note{padding:8px 12px 10px;border-top:1px dashed var(--hair2);font-size:11px;line-height:1.45;color:var(--tx2);overflow-wrap:anywhere}
+.v3d-note[hidden]{display:none}
 .adoc{margin:8px 2px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);padding:9px 10px 4px}
 .adoc-h{display:flex;align-items:baseline;gap:8px;padding:0 3px 2px}
 .adoc-t{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
@@ -411,7 +414,10 @@ details.pkblk>summary i{font-style:normal;font-size:10px;color:var(--tx3);font-w
 .adoc-row.on .adoc-ic{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
 .adoc-x{min-width:0}
 .adoc-x b{display:block;font-size:12px;font-weight:500;line-height:1.42;color:var(--tx);overflow-wrap:anywhere}
-.adoc-x i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.adoc-m{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin-top:2px;min-width:0}
+.adoc-x i{display:inline-block;font-style:normal;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.adoc-b{display:inline-flex;align-items:center;font-size:9.5px;font-weight:600;line-height:1;letter-spacing:.04em;padding:3px 6px;border-radius:999px;border:1px solid var(--hair);color:var(--tx3);white-space:nowrap}
+.adoc-b.has{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent;font-weight:700}
 details.docday{margin:8px 2px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden}
 .daybody details.docday{margin:2px 6px 8px}
 details.docday>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:12px;font-weight:600;color:var(--tx)}
@@ -656,15 +662,16 @@ let foodG = 'all', foodS = 'all';
 
 /* ── 3D history docs (YouTube unlisted) + audio docent (hist27 v5 manifest) ── */
 const DOC3D = [
-  {ep:"EP01", id:"qt-LrPeH7dI", dur:"1:45", place:"orvieto", places:["orvieto", "orvieto_duomo", "pozzo"], day:"1-0", when:"1월 13일 · 오르비에토", whenEn:"Jan 13 · Orvieto", title:"오르비에토 01 — 1527년 5월 6일, 안개 속에서 무너진 로마"},
-  {ep:"EP02", id:"DE1Am9rK-pU", dur:"2:06", place:"siena", places:["siena"], day:"2-2", when:"1월 16일 · 시에나", whenEn:"Jan 16 · Siena (option A)", title:"시에나 01 — 1260년 몬타페르티, 일 라찬테와 보카 델리 아바티"},
-  {ep:"EP03", id:"XT-tJiXWQ4Y", dur:"2:08", place:"bologna", places:["bologna", "san_petronio"], day:"3-0", when:"1월 18일 · 볼로냐", whenEn:"Jan 18 · Bologna", title:"볼로냐 02 — 산 페트로니오, 1530 대관식·1655 자오선·1944"},
-  {ep:"EP04", id:"y0kpw1TFj-A", dur:"2:01", place:"roccascalegna", places:["roccascalegna", "rocca_castle"], day:"5-0", when:"1월 21일 · 로카스칼레냐", whenEn:"Jan 21 · Roccascalegna", title:"로카스칼레냐 01 — 1645 매장 기록과 '피 묻은 손자국' 전설"},
-  {ep:"EP05", id:"Xv-Jwmgl-Qs", dur:"2:15", place:"otranto", places:["otranto", "duomo_otranto", "castello_aragonese_otranto"], day:"5-1", when:"1월 22일 · 오트란토", whenEn:"Jan 22 · Otranto", title:"오트란토 01 — 1480년 8월 14일, 813인의 목소리"},
-  {ep:"EP06", id:"ZNdOf4N6Uyk", dur:"1:41", place:"pompei", places:["pompei"], day:"6-1", when:"1월 24일 · 폼페이", whenEn:"Jan 24 · Pompeii", title:"폼페이 01 — 서기 79년, 소 플리니우스의 편지"},
-  {ep:"EP07", id:"vhnxthjxvuA", dur:"1:29", place:"ercolano", places:["ercolano"], day:"7-1", when:"1월 26일 · 에르콜라노", whenEn:"Jan 26 · Herculaneum", title:"에르콜라노 02 — 2023년, 탄화 두루마리 'ΠΟΡΦΥΡΑΣ' 첫 판독"},
-  {ep:"EP08", id:"HMgixnWAXOU", dur:"1:51", place:"roma", places:["roma"], day:"8-1", when:"1월 28일 · 로마", whenEn:"Jan 28 · Rome", title:"로마 02 — 판테온, 철근 없는 지름 43.3미터 돔"}
+  {ep:"EP01", id:"qt-LrPeH7dI", audioId:"ep01-orvieto-s01", dur:"1:45", place:"orvieto", places:["orvieto", "orvieto_duomo", "pozzo"], day:"1-0", when:"1월 13일 · 오르비에토", whenEn:"Jan 13 · Orvieto", title:"오르비에토 01 — 1527년 5월 6일, 안개 속에서 무너진 로마"},
+  {ep:"EP02", id:"DE1Am9rK-pU", audioId:"ep02-siena-s01", dur:"2:06", place:"siena", places:["siena"], day:"2-2", when:"1월 16일 · 시에나", whenEn:"Jan 16 · Siena (option A)", title:"시에나 01 — 1260년 몬타페르티, 일 라찬테와 보카 델리 아바티"},
+  {ep:"EP03", id:"XT-tJiXWQ4Y", audioId:"ep03-bologna-s02", dur:"2:08", place:"bologna", places:["bologna", "san_petronio"], day:"3-0", when:"1월 18일 · 볼로냐", whenEn:"Jan 18 · Bologna", title:"볼로냐 02 — 산 페트로니오, 1530 대관식·1655 자오선·1944"},
+  {ep:"EP04", id:"y0kpw1TFj-A", audioId:"ep04-roccascalegna-s01", dur:"2:01", place:"roccascalegna", places:["roccascalegna", "rocca_castle"], day:"5-0", when:"1월 21일 · 로카스칼레냐", whenEn:"Jan 21 · Roccascalegna", title:"로카스칼레냐 01 — 1645 매장 기록과 '피 묻은 손자국' 전설"},
+  {ep:"EP05", id:"Xv-Jwmgl-Qs", audioId:"ep05-otranto-s01", dur:"2:15", place:"otranto", places:["otranto", "duomo_otranto", "castello_aragonese_otranto"], day:"5-1", when:"1월 22일 · 오트란토", whenEn:"Jan 22 · Otranto", title:"오트란토 01 — 1480년 8월 14일, 813인의 목소리"},
+  {ep:"EP06", id:"ZNdOf4N6Uyk", audioId:"ep06-pompei-s01", dur:"1:41", place:"pompei", places:["pompei"], day:"6-1", when:"1월 24일 · 폼페이", whenEn:"Jan 24 · Pompeii", title:"폼페이 01 — 서기 79년, 소 플리니우스의 편지"},
+  {ep:"EP07", id:"vhnxthjxvuA", audioId:"ep07-ercolano-s02", dur:"1:29", place:"ercolano", places:["ercolano"], day:"7-1", when:"1월 26일 · 에르콜라노", whenEn:"Jan 26 · Herculaneum", title:"에르콜라노 02 — 2023년, 탄화 두루마리 'ΠΟΡΦΥΡΑΣ' 첫 판독"},
+  {ep:"EP08", id:"HMgixnWAXOU", audioId:"ep08-roma-s02", dur:"1:51", place:"roma", places:["roma"], day:"8-1", when:"1월 28일 · 로마", whenEn:"Jan 28 · Rome", title:"로마 02 — 판테온, 철근 없는 지름 43.3미터 돔"}
 ];
+const DOC3D_BY_AUDIO = (() => { const m = {}; DOC3D.forEach(v => { if (v.audioId) m[v.audioId] = v; }); return m; })();
 const DOC_AUDIO = [
   {id:"ep01-orvieto-s01", key:"orvieto", city:"오르비에토", t:"1527년 5월 6일, 안개 속에서 무너진 로마", d:99},
   {id:"ep01-orvieto-s02", key:"orvieto", city:"오르비에토", t:"구약의 두 구절과 세 사람의 외통수", d:100},
@@ -739,7 +746,7 @@ function videoCardHTML(v, light){
   const label = v.ep + ' · ' + tr('3D 다큐', '3D doc');
   const src = light ? YT_TH_FB(v.id) : YT_TH(v.id);
   const onerr = light ? ' onerror="this.style.display=\'none\'"' : ' onerror="if(this.dataset.fb){this.style.display=\'none\'}else{this.dataset.fb=1;this.src=\'' + YT_TH_FB(v.id) + '\'}"';
-  return '<article class="v3d">'
+  return '<article class="v3d" data-vaudio="' + esc(v.audioId || '') + '">'
     + '<div class="v3d-frame" data-vid="' + v.id + '" data-vtitle="' + esc(v.title) + '">'
     + '<button type="button" class="v3d-fac" data-vplay="' + v.id + '" aria-label="' + esc(tr('3D 다큐 재생', 'Play 3D doc') + ' — ' + v.title) + '">'
     + '<img src="' + src + '" alt="" loading="lazy" decoding="async"' + onerr + '>'
@@ -750,12 +757,17 @@ function videoCardHTML(v, light){
     + '<div class="v3d-body"><div class="v3d-t">' + esc(v.title) + '</div>'
     + '<div class="v3d-s">' + esc(LANG === 'en' ? v.whenEn : v.when) + '</div>'
     + '<a class="v3d-open" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">' + esc(tr('YouTube 앱에서 열기', 'Open in YouTube app')) + ' ↗</a>'
-    + '</div></article>';
+    + '</div>'
+    + '<div class="v3d-note" hidden>※ ' + esc(tr('지금 재생 중은 음성 전용 장면 — 위 3D 영상은 다른 장면만 해당', 'Now playing: audio-only scene — video above is for a different scene')) + '</div>'
+    + '</article>';
 }
 function audioRowHTML(sc){
+  const badge = DOC3D_BY_AUDIO[sc.id]
+    ? '<span class="adoc-b has">🎬 ' + esc(tr('영상', 'Video')) + '</span>'
+    : '<span class="adoc-b">' + esc(tr('음성 전용', 'Audio only')) + '</span>';
   return '<button type="button" class="adoc-row" data-aplay="' + sc.id + '" data-adur="' + fmtS(sc.d) + '">'
     + '<i class="adoc-ic" aria-hidden="true">▶</i>'
-    + '<span class="adoc-x"><b>' + esc(sc.t) + '</b><i>' + fmtS(sc.d) + '</i></span></button>';
+    + '<span class="adoc-x"><b>' + esc(sc.t) + '</b><span class="adoc-m"><i>' + fmtS(sc.d) + '</i>' + badge + '</span></span></button>';
 }
 function audioBlockHTML(scenes){
   if (!scenes.length) return '';
@@ -774,7 +786,10 @@ function renderPlaceMedia(k){
   const meta = stripTags(p.m || '') || stripTags(p.d || '');
   if (meta) h += '<p class="d3-lede" style="margin:0 4px 2px">' + esc(meta.slice(0, 180)) + '</p>';
   if (vids.length){
-    h += '<div class="dr-h">🎬 ' + esc(tr('3D 역사 다큐', '3D History Docs')) + '</div>';
+    const vh = (vids.length && auds.length)
+      ? '🎬 ' + tr('3D 대표 영상 (' + vids.length + '/' + auds.length + '장면)', 'Featured 3D video (' + vids.length + '/' + auds.length + ' scenes)')
+      : '🎬 ' + tr('3D 역사 다큐', '3D History Docs');
+    h += '<div class="dr-h">' + esc(vh) + '</div>';
     vids.forEach(v => { h += videoCardHTML(v); });
   }
   if (auds.length){
@@ -830,9 +845,10 @@ function audioEl(){
 function toggleAudio(id){
   const a = audioEl();
   if (DOC_AUDIO_ID === id){
-    if (a.paused){ a.play().catch(() => {}); } else { a.pause(); }
+    if (a.paused){ stopAllVideo(); a.play().catch(() => {}); } else { a.pause(); }
     syncAudioRows(); return;
   }
+  stopAllVideo();
   DOC_AUDIO_ID = id;
   a.src = AUDIO_BASE + id + '.mp3';
   try { a.currentTime = 0; } catch (e) {}
@@ -851,6 +867,24 @@ function syncAudioRows(){
     row.classList.toggle('on', on);
     const ic = row.querySelector('.adoc-ic'); if (ic) ic.textContent = (on && a && !a.paused) ? '❚❚' : '▶';
     const ti = row.querySelector('.adoc-x i'); if (ti) ti.textContent = (on && a && a.currentTime > 0) ? (fmtS(a.currentTime) + ' / ' + row.dataset.adur) : row.dataset.adur;
+  });
+  syncVideoDim();
+}
+function syncVideoDim(){
+  const id = DOC_AUDIO_ID, a = DOC_AUDIO_EL;
+  const playing = !!id && !!a && !a.paused;
+  const placeAuds = STATE.drawer === 'place' ? audioForPlace(STATE.mediaPlace) : null;
+  $$('#drBody .v3d').forEach(card => {
+    let inScope = false;
+    if (playing && placeAuds){
+      inScope = placeAuds.some(sc => sc.id === id);
+    } else if (playing && STATE.drawer === 'itinerary'){
+      const day = card.closest('details.day');
+      if (day) inScope = !!day.querySelector('.adoc-row[data-aplay="' + id + '"]');
+    }
+    const other = inScope && (card.dataset.vaudio || '') !== id;
+    card.classList.toggle('v3d-other', other);
+    const note = card.querySelector('.v3d-note'); if (note) note.hidden = !other;
   });
 }
 
@@ -1628,7 +1662,7 @@ const DRAWERS = {
   pass: { title: () => tr('항공·차', 'Flights·Car'), sub: () => (LANG === 'en' ? '4 flights · car · parking' : '항공 4편 · 렌터카 · 주차'), render: renderPass },
   overview: { title: () => tr('총람', 'Overview'), sub: () => (LANG === 'en' ? '00–08 · 16 nights · 17 days' : '00–08 · 16박 17일'), render: renderOverview },
   place: { title: () => { const p = PLACES[STATE.mediaPlace] || {}; return p.n || tr('미디어', 'Media'); },
-    sub: () => { const k = STATE.mediaPlace, v = docForPlace(k).length, a = audioForPlace(k).length, bits = []; if (v) bits.push(tr('3D 다큐', '3D doc')); if (a) bits.push(tr('음성 도슨트', 'Audio docent') + ' ' + a); return bits.join(' · '); },
+    sub: () => { const k = STATE.mediaPlace, v = docForPlace(k).length, a = audioForPlace(k).length; if (v && a) return tr('3D 영상 ' + v + '편 · 음성 ' + a + '장면', v + ' 3D video · ' + a + ' audio'); if (v) return tr('3D 영상 ' + v + '편', v + ' 3D video'); if (a) return tr('음성 ' + a + '장면', a + ' audio'); return ''; },
     render: () => renderPlaceMedia(STATE.mediaPlace) }
 };
 function fillDrawer(name){
