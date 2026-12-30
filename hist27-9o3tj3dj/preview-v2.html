@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>시안 v2 — 오르비에토 · 시에나</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FCFCFA;
+    --ink: #1A1917;
+    --muted: #6C6962;
+    --hair: #E6E3DC;
+    --accent: #8C1D2C;
+    --soft: #F3F1EC;
+    --nav-bg: rgba(252,252,250,0.92);
+  }
+  [data-theme="dark"] {
+    --bg: #111214;
+    --ink: #EBE9E4;
+    --muted: #9D9A93;
+    --hair: #2A2B2F;
+    --accent: #D96C7A;
+    --soft: #1B1C20;
+    --nav-bg: rgba(17,18,20,0.92);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background 0.2s, color 0.2s;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 48px; padding: 0 18px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .topbar-title {
+    font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em;
+  }
+  .topbar-title strong { color: var(--ink); font-weight: 700; }
+  .theme-btn {
+    appearance: none; border: 1px solid var(--hair); background: transparent;
+    color: var(--ink); border-radius: 999px; width: 32px; height: 32px;
+    font-size: 14px; cursor: pointer; display: grid; place-items: center;
+  }
+  .progress {
+    position: absolute; bottom: -1px; left: 0; height: 2px; width: 0%;
+    background: var(--accent); pointer-events: none;
+  }
+  .cover-note {
+    max-width: 620px; margin: 0 auto;
+    padding: 22px 22px 10px;
+    font-size: 12.5px; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .jump-links { display: flex; gap: 14px; }
+  .jump-links a {
+    color: var(--ink); text-decoration: none; font-weight: 600;
+    border-bottom: 1px solid var(--hair); padding-bottom: 2px;
+  }
+  article {
+    max-width: 620px; margin: 0 auto;
+    padding: 0 0 64px;
+  }
+  .hero-img {
+    margin: 12px 0 0; padding: 0;
+  }
+  .hero-img img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover;
+  }
+  .cap {
+    padding: 8px 22px 0;
+    font-size: 12.5px; line-height: 1.5; color: var(--muted);
+  }
+  header.city-head {
+    padding: 28px 22px 10px;
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-weight: 700; font-size: clamp(23px, 5.9vw, 30px);
+    line-height: 1.34; letter-spacing: -0.025em;
+    color: var(--ink); word-break: keep-all; text-wrap: balance;
+  }
+  .deck {
+    margin: 12px 0 0;
+    font-size: 15.5px; line-height: 1.62;
+    color: var(--muted); word-break: keep-all;
+  }
+  .prose {
+    padding: 16px 22px 0;
+  }
+  .prose p {
+    margin: 0 0 20px;
+    font-size: 16.5px; line-height: 1.88;
+    letter-spacing: -0.015em; color: var(--ink);
+    word-break: keep-all;
+  }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose b { font-weight: 700; color: var(--ink); }
+  figure.plate {
+    margin: 28px 0; padding: 0;
+  }
+  figure.plate img {
+    display: block; width: 100%; height: auto; object-fit: cover;
+  }
+  figure.diagram {
+    margin: 28px 22px; padding: 14px 12px 12px;
+    background: #FFFFFF; border: 1px solid var(--hair); border-radius: 10px;
+    overflow: hidden;
+  }
+  [data-theme="dark"] figure.diagram {
+    background: #F4F2ED;
+  }
+  figure.diagram svg {
+    display: block; width: 100%; height: auto;
+  }
+  figure.diagram figcaption {
+    margin-top: 8px; font-size: 12px; line-height: 1.5; color: #5E5B55;
+  }
+  blockquote {
+    margin: 26px 22px; padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--accent);
+  }
+  blockquote p {
+    margin: 0;
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 17px; line-height: 1.68; font-weight: 600;
+    color: var(--ink); word-break: keep-all;
+  }
+  blockquote cite {
+    display: block; margin-top: 8px;
+    font-style: normal; font-size: 12.5px; color: var(--muted);
+  }
+  .kid-note {
+    margin: 30px 22px 0;
+    padding: 16px 18px;
+    background: var(--soft);
+    border-radius: 10px;
+  }
+  .kid-note .klabel {
+    font-size: 11.5px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.04em; margin-bottom: 5px;
+  }
+  .kid-note p {
+    margin: 0; font-size: 14.5px; line-height: 1.68;
+    color: var(--ink); word-break: keep-all;
+  }
+  .divider {
+    max-width: 620px; margin: 12px auto 0;
+    padding: 36px 22px 20px;
+    display: flex; align-items: center; gap: 14px;
+    color: var(--muted); font-size: 12px; letter-spacing: 0.12em;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px; background: var(--hair);
+  }
+  footer {
+    max-width: 620px; margin: 0 auto;
+    padding: 28px 22px 60px;
+    border-top: 1px solid var(--hair);
+    font-size: 12.5px; line-height: 1.7; color: var(--muted);
+  }
+  @media (min-width: 680px) {
+    .hero-img, figure.plate { padding: 0 22px; }
+    .hero-img img, figure.plate img { border-radius: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title"><strong>시안 v2</strong> · 도슨트 에피소드 (2곳)</div>
+  <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">☾</button>
+  <div class="progress" id="prog"></div>
+</div>
+
+<div class="cover-note">
+  <span>칩·번호 제거 · 1분 30초 호흡</span>
+  <div class="jump-links">
+    <a href="#orvieto">오르비에토</a>
+    <a href="#siena">시에나</a>
+  </div>
+</div>
+
+<!-- 1. 오르비에토 -->
+<article id="orvieto">
+  <figure class="hero-img">
+    <img src="img/02_orvieto.jpg" alt="오르비에토 두오모">
+    <figcaption class="cap">오르비에토 두오모 정면 · 금빛 모자이크와 22각형 장미창 (Wikimedia Commons · CC BY 4.0)</figcaption>
+  </figure>
+
+  <header class="city-head">
+    <div class="eyebrow">01 · 오르비에토 · 1527</div>
+    <h1>월급 밀린 황제군이 로마를 불태우자, 교황이 숨어 들어간 절벽</h1>
+    <p class="deck">신성로마황제 카를 5세의 약탈, 영국 국교회의 씨앗, 그리고 두 줄로 엇갈려 평생 안 만나는 53m 우물.</p>
+  </header>
+
+  <div class="prose">
+    <p>1527년 5월 6일, 신성로마제국 황제 <b>카를 5세</b>의 군대가 로마 성벽을 넘었다. 월급조차 받지 못한 용병들이 도시를 약탈하고 불태웠다. 교황 <b>클레멘스 7세</b>는 바티칸에서 성 안젤로 성으로 피해 일곱 달을 갇혀 지내다가, 그해 12월 6일 밤 빠져나와 이틀 뒤 오르비에토 절벽 위로 올라갔다.</p>
+    <p>이곳은 사방이 깎아지른 화산재 절벽이라 쳐들어오긴 어려웠다. 진짜 문제는 적군이 아니라 <b>물</b>이었다. 오래 포위돼 빗물 저수조가 마르면 성벽이 아무리 튼튼해도 버틸 수 없었기 때문이다. 그래서 교황은 피렌체 출신 군사공학자 <b>상갈로</b>를 불러, 절벽 밑 지하수까지 닿는 깊은 우물을 파게 했다.</p>
+  </div>
+
+  <figure class="plate">
+    <img src="img/01_pozzo.jpg" alt="성 파트리치오 우물 내부">
+    <figcaption class="cap">성 파트리치오 우물 수갱 · 깊이 53.15m, 창 72개 (Wikimedia Commons · CC BY-SA 4.0)</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>상갈로의 진짜 발명은 깊이가 아니라 <b>동선</b>이었다. 53m 원통 벽을 따라 나선형 계단을 <b>두 줄</b>로 감아, 빈 물동이를 들고 내려가는 노새와 물이 가득 찬 노새가 한 번도 안 부딪히게 만들었다. 창은 72개를 뚫어 깊어질수록 줄어드는 빛을 끌어당겼다. 1532년 깊이 60m에 닿았을 땐 5천 년 전 선사 시대 무덤까지 튀어나왔다.</p>
+    <p>그 사이 1528년 3월, 영국 왕 <b>헨리 8세</b>의 특사들이 이 절벽 위 방으로 숨어들었다. 형수 카테리나와의 혼인을 무효로 만들 교황의 서명이 필요했던 것이다. 그런데 공교롭게도 카테리나의 조카가 바로 로마를 짓밟은 그 황제, <b>카를 5세</b>였다. 황제 눈치를 보던 교황은 결정을 미룰 수밖에 없었고, 몇 해 뒤 헨리 8세는 로마와 갈라져 잉글랜드 교회를 세웠다.</p>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="900" height="560" fill="#F8F5EE"/><text x="0.0" y="20.0" font-family="NotoSerifKR, serif" font-size="16.5" fill="#1A1E24" text-anchor="start" font-weight="600" letter-spacing="0" >성 파트리치오 우물(1527–1537) — 이중 나선 개념도</text><text x="0.0" y="37.0" font-family="NotoSerifKR, serif" font-size="10.3" fill="#525864" text-anchor="start" font-weight="400" letter-spacing="0" >안토니오 다 상갈로(소) 설계 · 하행 전용 램프와 상행 전용 램프가 한 번도 만나지 않는다</text><rect x="70" y="80" width="420" height="360" fill="#FBF8F0" stroke="#CFC7B6" stroke-width="0.8"/><line x1="70" y1="80.0" x2="490" y2="80.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="84.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >0</text><line x1="70" y1="152.0" x2="490" y2="152.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="156.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >11m</text><line x1="70" y1="224.0" x2="490" y2="224.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="228.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >21m</text><line x1="70" y1="296.0" x2="490" y2="296.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="300.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >32m</text><line x1="70" y1="368.0" x2="490" y2="368.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="372.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >42m</text><line x1="70" y1="440.0" x2="490" y2="440.0" stroke="#CFC7B6" stroke-width="0.5" stroke-dasharray="2 3"/><text x="62.0" y="444.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >53m</text><text x="62.0" y="72.0" font-family="NotoSerifKR, serif" font-size="9.5" fill="#525864" text-anchor="end" font-weight="400" letter-spacing="0" >깊이</text><text x="70.0" y="456.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >0°</text><text x="175.0" y="456.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >90°</text><text x="280.0" y="456.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >180°</text><text x="385.0" y="456.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >270°</text><text x="490.0" y="456.0" font-family="'EB Garamond', serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >360°</text><text x="280.0" y="474.0" font-family="NotoSerifKR, serif" font-size="9.5" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >우물 둘레를 한 바퀴 도는 각도(펼친 도해)</text><path d="M70.0,80.0 L73.4,81.8 L76.7,83.6 L80.1,85.4 L83.4,87.2 L86.8,89.0 L90.2,90.8 L93.5,92.6 L96.9,94.4 L100.2,96.2 L103.6,98.0 L107.0,99.8 L110.3,101.6 L113.7,103.4 L117.0,105.2 L120.4,107.0 L123.8,108.8 L127.1,110.6 L130.5,112.4 L133.8,114.2 L137.2,116.0 L140.6,117.8 L143.9,119.6 L147.3,121.4 L150.6,123.2 L154.0,125.0 L157.4,126.8 L160.7,128.6 L164.1,130.4 L167.4,132.2 L170.8,134.0 L174.2,135.8 L177.5,137.6 L180.9,139.4 L184.2,141.2 L187.6,143.0 L191.0,144.8 L194.3,146.6 L197.7,148.4 L201.0,150.2 L204.4,152.0 L207.8,153.8 L211.1,155.6 L214.5,157.4 L217.8,159.2 L221.2,161.0 L224.6,162.8 L227.9,164.6 L231.3,166.4 L234.6,168.2 L238.0,170.0 L241.4,171.8 L244.7,173.6 L248.1,175.4 L251.4,177.2 L254.8,179.0 L258.2,180.8 L261.5,182.6 L264.9,184.4 L268.2,186.2 L271.6,188.0 L275.0,189.8 L278.3,191.6 L281.7,193.4 L285.0,195.2 L288.4,197.0 L291.8,198.8 L295.1,200.6 L298.5,202.4 L301.8,204.2 L305.2,206.0 L308.6,207.8 L311.9,209.6 L315.3,211.4 L318.6,213.2 L322.0,215.0 L325.4,216.8 L328.7,218.6 L332.1,220.4 L335.4,222.2 L338.8,224.0 L342.2,225.8 L345.5,227.6 L348.9,229.4 L352.2,231.2 L355.6,233.0 L359.0,234.8 L362.3,236.6 L365.7,238.4 L369.0,240.2 L372.4,242.0 L375.8,243.8 L379.1,245.6 L382.5,247.4 L385.8,249.2 L389.2,251.0 L392.6,252.8 L395.9,254.6 L399.3,256.4 L402.6,258.2 L406.0,260.0 L409.4,261.8 L412.7,263.6 L416.1,265.4 L419.4,267.2 L422.8,269.0 L426.2,270.8 L429.5,272.6 L432.9,274.4 L436.2,276.2 L439.6,278.0 L443.0,279.8 L446.3,281.6 L449.7,283.4 L453.0,285.2 L456.4,287.0 L459.8,288.8 L463.1,290.6 L466.5,292.4 L469.8,294.2 L473.2,296.0 L476.6,297.8 L479.9,299.6 L483.3,301.4 L486.6,303.2" fill="none" stroke="#6E1F28" stroke-width="3.2" stroke-dasharray="" stroke-linecap="round"/><path d="M70.0,305.0 L73.4,306.8 L76.7,308.6 L80.1,310.4 L83.4,312.2 L86.8,314.0 L90.2,315.8 L93.5,317.6 L96.9,319.4 L100.2,321.2 L103.6,323.0 L107.0,324.8 L110.3,326.6 L113.7,328.4 L117.0,330.2 L120.4,332.0 L123.8,333.8 L127.1,335.6 L130.5,337.4 L133.8,339.2 L137.2,341.0 L140.6,342.8 L143.9,344.6 L147.3,346.4 L150.6,348.2 L154.0,350.0 L157.4,351.8 L160.7,353.6 L164.1,355.4 L167.4,357.2 L170.8,359.0 L174.2,360.8 L177.5,362.6 L180.9,364.4 L184.2,366.2 L187.6,368.0 L191.0,369.8 L194.3,371.6 L197.7,373.4 L201.0,375.2 L204.4,377.0 L207.8,378.8 L211.1,380.6 L214.5,382.4 L217.8,384.2 L221.2,386.0 L224.6,387.8 L227.9,389.6 L231.3,391.4 L234.6,393.2 L238.0,395.0 L241.4,396.8 L244.7,398.6 L248.1,400.4 L251.4,402.2 L254.8,404.0 L258.2,405.8 L261.5,407.6 L264.9,409.4 L268.2,411.2 L271.6,413.0 L275.0,414.8 L278.3,416.6 L281.7,418.4 L285.0,420.2 L288.4,422.0 L291.8,423.8 L295.1,425.6 L298.5,427.4 L301.8,429.2 L305.2,431.0 L308.6,432.8 L311.9,434.6 L315.3,436.4 L318.6,438.2 L322.0,440.0" fill="none" stroke="#6E1F28" stroke-width="3.2" stroke-dasharray="" stroke-linecap="round"/><path d="M280.0,80.0 L283.4,81.8 L286.7,83.6 L290.1,85.4 L293.4,87.2 L296.8,89.0 L300.2,90.8 L303.5,92.6 L306.9,94.4 L310.2,96.2 L313.6,98.0 L317.0,99.8 L320.3,101.6 L323.7,103.4 L327.0,105.2 L330.4,107.0 L333.8,108.8 L337.1,110.6 L340.5,112.4 L343.8,114.2 L347.2,116.0 L350.6,117.8 L353.9,119.6 L357.3,121.4 L360.6,123.2 L364.0,125.0 L367.4,126.8 L370.7,128.6 L374.1,130.4 L377.4,132.2 L380.8,134.0 L384.2,135.8 L387.5,137.6 L390.9,139.4 L394.2,141.2 L397.6,143.0 L401.0,144.8 L404.3,146.6 L407.7,148.4 L411.0,150.2 L414.4,152.0 L417.8,153.8 L421.1,155.6 L424.5,157.4 L427.8,159.2 L431.2,161.0 L434.6,162.8 L437.9,164.6 L441.3,166.4 L444.6,168.2 L448.0,170.0 L451.4,171.8 L454.7,173.6 L458.1,175.4 L461.4,177.2 L464.8,179.0 L468.2,180.8 L471.5,182.6 L474.9,184.4 L478.2,186.2 L481.6,188.0 L485.0,189.8 L488.3,191.6" fill="none" stroke="#243A4A" stroke-width="3.0" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M71.7,193.4 L75.0,195.2 L78.4,197.0 L81.8,198.8 L85.1,200.6 L88.5,202.4 L91.8,204.2 L95.2,206.0 L98.6,207.8 L101.9,209.6 L105.3,211.4 L108.6,213.2 L112.0,215.0 L115.4,216.8 L118.7,218.6 L122.1,220.4 L125.4,222.2 L128.8,224.0 L132.2,225.8 L135.5,227.6 L138.9,229.4 L142.2,231.2 L145.6,233.0 L149.0,234.8 L152.3,236.6 L155.7,238.4 L159.0,240.2 L162.4,242.0 L165.8,243.8 L169.1,245.6 L172.5,247.4 L175.8,249.2 L179.2,251.0 L182.6,252.8 L185.9,254.6 L189.3,256.4 L192.6,258.2 L196.0,260.0 L199.4,261.8 L202.7,263.6 L206.1,265.4 L209.4,267.2 L212.8,269.0 L216.2,270.8 L219.5,272.6 L222.9,274.4 L226.2,276.2 L229.6,278.0 L233.0,279.8 L236.3,281.6 L239.7,283.4 L243.0,285.2 L246.4,287.0 L249.8,288.8 L253.1,290.6 L256.5,292.4 L259.8,294.2 L263.2,296.0 L266.6,297.8 L269.9,299.6 L273.3,301.4 L276.6,303.2 L280.0,305.0 L283.4,306.8 L286.7,308.6 L290.1,310.4 L293.4,312.2 L296.8,314.0 L300.2,315.8 L303.5,317.6 L306.9,319.4 L310.2,321.2 L313.6,323.0 L317.0,324.8 L320.3,326.6 L323.7,328.4 L327.0,330.2 L330.4,332.0 L333.8,333.8 L337.1,335.6 L340.5,337.4 L343.8,339.2 L347.2,341.0 L350.6,342.8 L353.9,344.6 L357.3,346.4 L360.6,348.2 L364.0,350.0 L367.4,351.8 L370.7,353.6 L374.1,355.4 L377.4,357.2 L380.8,359.0 L384.2,360.8 L387.5,362.6 L390.9,364.4 L394.2,366.2 L397.6,368.0 L401.0,369.8 L404.3,371.6 L407.7,373.4 L411.0,375.2 L414.4,377.0 L417.8,378.8 L421.1,380.6 L424.5,382.4 L427.8,384.2 L431.2,386.0 L434.6,387.8 L437.9,389.6 L441.3,391.4 L444.6,393.2 L448.0,395.0 L451.4,396.8 L454.7,398.6 L458.1,400.4 L461.4,402.2 L464.8,404.0 L468.2,405.8 L471.5,407.6 L474.9,409.4 L478.2,411.2 L481.6,413.0 L485.0,414.8 L488.3,416.6" fill="none" stroke="#243A4A" stroke-width="3.0" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M71.7,418.4 L75.0,420.2 L78.4,422.0 L81.8,423.8 L85.1,425.6 L88.5,427.4 L91.8,429.2 L95.2,431.0 L98.6,432.8 L101.9,434.6 L105.3,436.4 L108.6,438.2 L112.0,440.0" fill="none" stroke="#243A4A" stroke-width="3.0" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="76" cy="84" r="5" fill="#6E1F28"/><text x="86.0" y="76.0" font-family="NotoSerifKR, serif" font-size="10.5" fill="#6E1F28" text-anchor="start" font-weight="600" letter-spacing="0" >입구 A · 하행(노새와 빈 물동이)</text><circle cx="484" cy="84" r="5" fill="#243A4A"/><text x="474.0" y="76.0" font-family="NotoSerifKR, serif" font-size="10.5" fill="#243A4A" text-anchor="end" font-weight="600" letter-spacing="0" >입구 B · 상행(물동이를 싣고)</text><line x1="70" y1="440" x2="490" y2="440" stroke="#243A4A" stroke-width="6" stroke-opacity="0.35"/><text x="280.0" y="492.0" font-family="NotoSerifKR, serif" font-size="9.8" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >바닥의 연결 다리 — 내려온 램프와 올라가는 램프가 여기서 이어진다</text><rect x="584" y="84" width="112" height="340" fill="#F3EEE2" stroke="#525864" stroke-width="1"/><rect x="594" y="88" width="92" height="332" fill="#F8F5EE" stroke="#CFC7B6" stroke-width="0.6"/><rect x="584" y="110" width="4" height="10" fill="#243A4A"/><rect x="694" y="110" width="4" height="10" fill="#243A4A"/><rect x="584" y="136" width="4" height="10" fill="#243A4A"/><rect x="694" y="136" width="4" height="10" fill="#243A4A"/><rect x="584" y="162" width="4" height="10" fill="#243A4A"/><rect x="694" y="162" width="4" height="10" fill="#243A4A"/><rect x="584" y="188" width="4" height="10" fill="#243A4A"/><rect x="694" y="188" width="4" height="10" fill="#243A4A"/><rect x="584" y="214" width="4" height="10" fill="#243A4A"/><rect x="694" y="214" width="4" height="10" fill="#243A4A"/><rect x="584" y="240" width="4" height="10" fill="#243A4A"/><rect x="694" y="240" width="4" height="10" fill="#243A4A"/><rect x="584" y="266" width="4" height="10" fill="#243A4A"/><rect x="694" y="266" width="4" height="10" fill="#243A4A"/><rect x="584" y="292" width="4" height="10" fill="#243A4A"/><rect x="694" y="292" width="4" height="10" fill="#243A4A"/><rect x="584" y="318" width="4" height="10" fill="#243A4A"/><rect x="694" y="318" width="4" height="10" fill="#243A4A"/><rect x="584" y="344" width="4" height="10" fill="#243A4A"/><rect x="694" y="344" width="4" height="10" fill="#243A4A"/><rect x="584" y="370" width="4" height="10" fill="#243A4A"/><rect x="694" y="370" width="4" height="10" fill="#243A4A"/><rect x="584" y="396" width="4" height="10" fill="#243A4A"/><rect x="694" y="396" width="4" height="10" fill="#243A4A"/><rect x="595" y="384" width="90" height="35" fill="#B9CBD6"/><text x="640.0" y="376.0" font-family="NotoSerifKR, serif" font-size="9.5" fill="#243A4A" text-anchor="middle" font-weight="600" letter-spacing="0" >지하수면</text><line x1="730" y1="84" x2="730" y2="424" stroke="#1A1E24" stroke-width="0.8"/><line x1="724" y1="84" x2="736" y2="84" stroke="#1A1E24" stroke-width="0.8"/><line x1="724" y1="424" x2="736" y2="424" stroke="#1A1E24" stroke-width="0.8"/><text x="742.0" y="250.0" font-family="'EB Garamond', serif" font-size="11.5" fill="#1A1E24" text-anchor="start" font-weight="600" letter-spacing="0" >53.15 m</text><text x="742.0" y="266.0" font-family="NotoSerifKR, serif" font-size="9.5" fill="#525864" text-anchor="start" font-weight="400" letter-spacing="0" >깊이</text><line x1="584" y1="70" x2="696" y2="70" stroke="#1A1E24" stroke-width="0.8"/><text x="640.0" y="64.0" font-family="'EB Garamond', serif" font-size="10.5" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >지름 13 m</text><text x="576.0" y="120.0" font-family="NotoSerifKR, serif" font-size="10.5" fill="#243A4A" text-anchor="end" font-weight="600" letter-spacing="0" >← 72개의 창</text><text x="640.0" y="446.0" font-family="NotoSerifKR, serif" font-size="9" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >단면 개념도 (비례 근사)</text><text x="640.0" y="460.0" font-family="NotoSerifKR, serif" font-size="8.8" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >위쪽은 터프, 물기 많은 점토층을 만나면 벽돌로 내려 쌓았다</text><rect x="0" y="516" width="892" height="34" fill="#243A4A"/><text x="14.0" y="537.0" font-family="NotoSerifKR, serif" font-size="11" fill="#F3EEDF" text-anchor="start" font-weight="600" letter-spacing="0" >248계단 × 2개 램프   ·   53.15 m 깊이   ·   지름 13 m   ·   72개 창   ·   1527 착공 → 1537 완성 (파울루스 3세 치하)</text></svg>
+    <figcaption>이중 나선 개념도 — 붉은 선(하행)과 푸른 점선(상행)이 바닥 다리에서만 만난다.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>절벽 한가운데 선 두오모도 출발은 한 사건이었다. 1263년 이웃 볼세나 성당에서 미사를 집전하던 사제가 성체 변화를 의심하다 성체에서 피가 흘러 제대보를 적셨다는 기록이 남았다. 이 소식을 오르비에토에서 들은 교황 우르바노 4세는 이듬해 성체 축일을 제정했고, 1290년 그 기적을 담을 성당을 올리기 시작했다. 안쪽 산 브리치오 예배당엔 르네상스 화가 <b>시뇨렐리</b>가 그린 〈최후의 심판〉이 남아 있다.</p>
+  </div>
+
+  <aside class="kid-note">
+    <div class="klabel">아이에게 한마디</div>
+    <p>옛날에 큰 도시가 불에 타서, 왕이 높은 돌산 위로 숨었어. 물이 모자라서 산속에 깊은 우물을 팠는데, 계단을 두 줄로 만들어서 올라오는 당나귀랑 내려가는 당나귀가 절대 안 부딪혔대.</p>
+  </aside>
+</article>
+
+<div class="divider">NEXT · 02</div>
+
+<!-- 2. 시에나 -->
+<article id="siena">
+  <figure class="hero-img">
+    <img src="img/siena_campo.jpg" alt="시에나 캄포 광장">
+    <figcaption class="cap">시에나 캄포 광장 · 열 개의 석조 선으로 정확히 아홉 칸으로 나뉜 바닥 (Wikimedia Commons)</figcaption>
+  </figure>
+
+  <header class="city-head">
+    <div class="eyebrow">02 · 시에나 · 1260–1348</div>
+    <h1>숙적 피렌체를 꺾은 아홉 칸의 광장, 그리고 흑사병이 멈춰 세운 거대한 벽</h1>
+    <p class="deck">아르비아 강을 붉게 물들인 배신과 역전승, 그 승리 위에 지은 유럽 최대 성당의 미완성 폐허.</p>
+  </header>
+
+  <div class="prose">
+    <p>1260년 9월 4일, 오랜 숙적인 <b>시에나와 피렌체</b>가 몬타페르티에서 맞붙었다. 병력은 피렌체가 훨씬 많았다. 하지만 전장의 지형과 피렌체 쪽 배신자가 승부를 뒤집었다. 도망치던 피렌체군이 건넌 아르비아 강물이 피로 붉어졌다는 말이 남을 만큼 참혹한 대패였다.</p>
+  </div>
+
+  <blockquote>
+    <p>“아르비아를 붉게 물들인 그 참혹함과 그 거대한 학살을…”</p>
+    <cite>단테 알리기에리, 《신곡》 〈지옥편〉 제10곡</cite>
+  </blockquote>
+
+  <div class="prose">
+    <p>이 승리 위에 선 시에나를 60여 년 동안 다스린 건 상인·귀족으로 이뤄진 평의회 <b>‘아홉 사람(Nove)’</b>이었다. 1327년쯤 깔아 마친 조개껍데기 모양의 캄포 광장은 흰 돌줄 열 개로 정확히 <b>아홉 칸</b>으로 나뉜다. 광장 바닥 자체가 “이 나라를 누가 다스리는가” 보여 주는 지도였던 셈이다.</p>
+  </div>
+
+  <figure class="plate">
+    <img src="img/04_lorenzetti.jpg" alt="로렌체티 선정의 효과">
+    <figcaption class="cap">암브로조 로렌체티, 〈선정의 효과〉 부분 (1338–39 · Public Domain) — 그림 속 지붕과 실제 골목이 거의 그대로다.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>기세가 오른 시에나는 1339년 지금 있는 두오모를 고작 ‘옆 복도’로 줄여 버리고, 그보다 몇 배 큰 유럽 최대 성당을 직각으로 짓겠다고 결의했다. 그런데 공사 9년째인 <b>1348년 5월</b>, <b>흑사병</b>이 덮쳤다. 시민의 3분의 1에서 절반 가까이가 죽었다. 총감독도 그해 숨졌고, 급히 올린 큰 아치마저 균열이 가면서 1357년 공사는 결국 멈췄다. 오늘 지붕 없이 하늘만 받친 거대한 벽 <b>‘파차토네’</b>가 바로 그 자리다.</p>
+    <p>그 참혹한 시절을 살아남은 <b>시에나의 카타리나</b>는 교황이 프랑스 아비뇽에 머물던 시절, 로마 복귀와 성직 개혁을 촉구하는 편지 수백 통을 남겼다. 그 뒤 200년이 지나 시에나가 <b>피렌체·스페인 연합군</b>에 항복하던 1555년에도 600가문이 남쪽 <b>몬탈치노</b>로 떠나 4년 1개월을 더 버텼다.</p>
+  </div>
+
+  <figure class="plate">
+    <img src="img/05_facciatone.jpg" alt="시에나 파차토네">
+    <figcaption class="cap">파차토네 전망대에서 본 시에나 — 짓다 만 거대한 벽 옆으로 구시가지가 펼쳐진다 (Wikimedia Commons · CC BY-SA 4.0)</figcaption>
+  </figure>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="900" height="250" fill="#F8F5EE"/><text x="0.0" y="20.0" font-family="NotoSerifKR, serif" font-size="16" fill="#1A1E24" text-anchor="start" font-weight="600" letter-spacing="0" >시에나 공화국의 마지막 4년 — 1554년 8월에서 1559년 8월까지</text><text x="0.0" y="36.0" font-family="NotoSerifKR, serif" font-size="10.2" fill="#525864" text-anchor="start" font-weight="400" letter-spacing="0" >시에나(1555년 4월 함락) → 몬탈치노(4년 망명정부) → 라디코파니(1559년 8월 17일 최후 항복)</text><line x1="30" y1="140" x2="870" y2="140" stroke="#1A1E24" stroke-width="1.4"/><circle cx="60.0" cy="140" r="6" fill="#243A4A" stroke="#F8F5EE" stroke-width="2"/><text x="60.0" y="122.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#243A4A" text-anchor="middle" font-weight="600" letter-spacing="0" >1554.8.2</text><text x="60.0" y="164.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >스칸나갈로 패배</text><text x="60.0" y="178.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >프랑스-시에나 동맹군 붕괴</text><line x1="60.0" y1="132" x2="60.0" y2="128" stroke="#243A4A" stroke-width="0.8"/><circle cx="216.0" cy="140" r="6" fill="#1A1E24" stroke="#F8F5EE" stroke-width="2"/><text x="216.0" y="170.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >1555.4.15</text><text x="216.0" y="188.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >시에나 항복 협정</text><text x="216.0" y="202.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >피렌체에서 조인</text><line x1="216.0" y1="148" x2="216.0" y2="154" stroke="#1A1E24" stroke-width="0.8"/><circle cx="372.0" cy="140" r="6" fill="#6E1F28" stroke="#F8F5EE" stroke-width="2"/><text x="372.0" y="122.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#6E1F28" text-anchor="middle" font-weight="600" letter-spacing="0" >1555.4.21</text><text x="372.0" y="164.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >몬탈치노 망명정부</text><text x="372.0" y="178.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >몽뤽 퇴장 · 600가문 이주</text><line x1="372.0" y1="132" x2="372.0" y2="128" stroke="#6E1F28" stroke-width="0.8"/><circle cx="528.0" cy="140" r="6" fill="#1A1E24" stroke="#F8F5EE" stroke-width="2"/><text x="528.0" y="170.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >1557.7.3</text><text x="528.0" y="188.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >시에나, 메디치 봉지</text><text x="528.0" y="202.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >필리페 2세가 코시모 1세에게</text><line x1="528.0" y1="148" x2="528.0" y2="154" stroke="#1A1E24" stroke-width="0.8"/><circle cx="684.0" cy="140" r="6" fill="#243A4A" stroke="#F8F5EE" stroke-width="2"/><text x="684.0" y="122.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#243A4A" text-anchor="middle" font-weight="600" letter-spacing="0" >1559.4.3</text><text x="684.0" y="164.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >카토-캉브레지 조약</text><text x="684.0" y="178.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >프랑스-스페인 전쟁 종결</text><line x1="684.0" y1="132" x2="684.0" y2="128" stroke="#243A4A" stroke-width="0.8"/><circle cx="840.0" cy="140" r="6" fill="#6E1F28" stroke="#F8F5EE" stroke-width="2"/><text x="840.0" y="170.0" font-family="'EB Garamond', 'NotoSerifKR', serif" font-size="12.5" fill="#6E1F28" text-anchor="middle" font-weight="600" letter-spacing="0" >1559.8.17</text><text x="840.0" y="188.0" font-family="NotoSerifKR, serif" font-size="10.6" fill="#1A1E24" text-anchor="middle" font-weight="600" letter-spacing="0" >라디코파니 강하</text><text x="840.0" y="202.0" font-family="NotoSerifKR, serif" font-size="9.3" fill="#525864" text-anchor="middle" font-weight="400" letter-spacing="0" >마지막 발자나 요새 항복</text><line x1="840.0" y1="148" x2="840.0" y2="154" stroke="#6E1F28" stroke-width="0.8"/><path d="M372.0,94 L372.0,88 L684.0,88 L684.0,94" fill="none" stroke="#6E1F28" stroke-width="1"/><text x="528.0" y="82.0" font-family="NotoSerifKR, serif" font-size="10" fill="#6E1F28" text-anchor="middle" font-weight="600" letter-spacing="0" >몬탈치노 망명정부 = 4년 1개월</text><text x="0.0" y="232.0" font-family="NotoSerifKR, serif" font-size="8.5" fill="#525864" text-anchor="start" font-weight="400" letter-spacing="0" >자료: 이탈리아어 위키백과 《Repubblica di Siena Ritirata in Montalcino》 · fortezzadiradicofani.com · 도판 4</text></svg>
+    <figcaption>1555년 시에나가 넘어간 뒤에도 몬탈치노·라디코파니에서 4년 1개월 이어진 망명 공화국.</figcaption>
+  </figure>
+
+  <aside class="kid-note">
+    <div class="klabel">아이에게 한마디</div>
+    <p>이 광장이 왜 아홉 조각인지 알아? 옛날에 아홉 명의 아저씨가 힘을 합쳐 나라를 돌봤거든. 큰 성당을 짓다 무서운 병이 돌아서 멈춘 거대한 벽도 꼭 봐 봐.</p>
+  </aside>
+</article>
+
+<footer>
+  이 페이지는 <b>오르비에토·시에나 2곳 시안(v2)</b>이다.<br>
+  기존 <code>hist27-9o3tj3dj</code> 메인·75쪽 PDF 원본·<code>it27-fxycw30b</code> 가족 일정 웹은 변경하지 않았다.<br>
+  확인 후 OK면 나머지 23개 도시도 같은 호흡으로 확장한다.
+</footer>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  function setTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀'; }
+    else { root.removeAttribute('data-theme'); btn.textContent = '☾'; }
+    try { localStorage.setItem('proof_v2_theme', t); } catch(e) {}
+  }
+  try { if (localStorage.getItem('proof_v2_theme') === 'dark') setTheme('dark'); } catch(e) {}
+  btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>
