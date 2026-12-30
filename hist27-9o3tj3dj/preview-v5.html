@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>v5 다큐 대본 + 아카이벌 비주얼 — 오르비에토 · 시에나</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F1E8;
+    --paper: #FBF9F4;
+    --ink: #1C1A17;
+    --muted: #666057;
+    --rule: #D3CCC0;
+    --vermilion: #9A2B26;
+    --prussian: #1E4E74;
+    --ochre: #8C6A2E;
+    --nav-bg: rgba(245,241,232,0.94);
+  }
+  [data-theme="dark"] {
+    --bg: #161513;
+    --paper: #1F1E1B;
+    --ink: #ECE8DF;
+    --muted: #A39D92;
+    --rule: #34322D;
+    --vermilion: #D96B65;
+    --prussian: #77A8D1;
+    --ochre: #D6B06C;
+    --nav-bg: rgba(22,21,19,0.94);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    height: 48px; padding: 0 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand {
+    font-family: 'Noto Serif KR', serif; font-size: 13.5px; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-right a {
+    font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none;
+  }
+  .nav-right a:hover { color: var(--ink); }
+  .theme-btn {
+    appearance: none; background: transparent; border: 1px solid var(--rule);
+    color: var(--ink); width: 28px; height: 28px; border-radius: 50%;
+    font-size: 13px; cursor: pointer; display: grid; place-items: center;
+  }
+  .prog {
+    position: absolute; bottom: -1px; left: 0; height: 2px; width: 0%;
+    background: var(--vermilion); pointer-events: none;
+  }
+
+  .masthead {
+    max-width: 680px; margin: 0 auto; padding: 30px 20px 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .masthead .kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    color: var(--vermilion); text-transform: uppercase;
+  }
+  .masthead h1 {
+    margin: 8px 0 8px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(23px, 5.8vw, 31px); font-weight: 700;
+    line-height: 1.32; letter-spacing: -0.03em; word-break: keep-all; text-wrap: balance;
+  }
+  .masthead p {
+    margin: 0; font-size: 14px; color: var(--muted); line-height: 1.62;
+  }
+  .spec-row {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px;
+    font-size: 12px; color: var(--ink); font-weight: 600;
+  }
+  .spec-row span { color: var(--muted); font-weight: 400; margin-left: 4px; }
+
+  section.chapter {
+    max-width: 680px; margin: 0 auto; padding: 36px 18px 8px;
+  }
+  .ch-head {
+    margin-bottom: 26px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  }
+  .ch-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--vermilion);
+  }
+  .ch-title {
+    margin: 4px 0 0; font-family: 'Noto Serif KR', serif;
+    font-size: 21px; font-weight: 700; letter-spacing: -0.025em; word-break: keep-all;
+  }
+  .ch-year {
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  .beat {
+    margin-bottom: 46px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 32px;
+  }
+  .beat:last-child { border-bottom: none; }
+  .beat-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .beat-label {
+    font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink);
+  }
+  .beat-label span { color: var(--vermilion); margin-right: 7px; font-variant-numeric: tabular-nums; }
+  .beat-time {
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  .tabs {
+    display: flex; gap: 18px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule); overflow-x: auto;
+  }
+  .tab {
+    appearance: none; background: transparent; border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 0 8px; margin-bottom: -1px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { color: var(--ink); border-bottom-color: var(--vermilion); }
+
+  .plate {
+    position: relative; background: var(--paper); border: 1px solid var(--rule); overflow: hidden;
+  }
+  .plate img, .plate svg { display: block; width: 100%; height: auto; }
+  .credit {
+    margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: var(--muted);
+  }
+
+  /* Narration script block — built specifically for ElevenLabs reading */
+  .script-box {
+    margin-top: 16px;
+  }
+  .script-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 6px; margin-bottom: 12px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .script-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--vermilion);
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    appearance: none; background: transparent; border: 1px solid var(--rule);
+    color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 4px 10px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--ink); }
+  .copy-btn.done { background: var(--vermilion); color: #FFF; border-color: var(--vermilion); }
+
+  .narration p {
+    margin: 0 0 14px;
+    font-size: 16px; line-height: 1.84;
+    color: var(--ink); letter-spacing: -0.015em; word-break: keep-all;
+  }
+  .narration p:last-child { margin-bottom: 0; }
+  .narration b { font-weight: 700; }
+  .narration em {
+    font-style: normal; font-weight: 600;
+    box-shadow: inset 0 -0.45em 0 rgba(154,43,38,0.13);
+  }
+  .quote-in {
+    margin: 14px 0; padding: 8px 0 8px 14px;
+    border-left: 2.5px solid var(--vermilion);
+    font-family: 'Noto Serif KR', serif; font-size: 15.5px; line-height: 1.72;
+    color: var(--ink); word-break: keep-all;
+  }
+  .source-line {
+    margin-top: 12px; font-size: 11.5px; line-height: 1.5; color: var(--muted);
+  }
+  .source-line b { color: var(--ink); font-weight: 600; }
+
+  /* Portrait triptych */
+  .triptych {
+    background: var(--paper); border: 1px solid var(--rule); padding: 16px 12px 14px;
+  }
+  .p-top { display: flex; justify-content: center; margin-bottom: 10px; }
+  .p-card { text-align: center; transition: opacity 0.25s; }
+  .p-card.dim { opacity: 0.28; }
+  .p-frame {
+    width: 100%; aspect-ratio: 4/5; overflow: hidden;
+    border: 1px solid var(--ink); background: #222; margin: 0 auto 6px;
+  }
+  .p-top .p-card { width: 124px; }
+  .p-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+  .p-name { font-family: 'Noto Serif KR', serif; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .p-role { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .p-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .p-arrow {
+    font-size: 11.5px; line-height: 1.4; padding: 6px 8px;
+    border-top: 2px solid var(--prussian); color: var(--ink);
+    background: rgba(30,78,116,0.06); text-align: center; transition: opacity 0.25s;
+  }
+  .p-arrow.red { border-top-color: var(--vermilion); background: rgba(154,43,38,0.06); }
+  .p-arrow.dim { opacity: 0.22; }
+  .p-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .p-stamp {
+    margin-top: 12px; padding: 8px 10px; text-align: center;
+    border: 1.5px solid var(--vermilion); color: var(--vermilion);
+    font-family: 'Noto Serif KR', serif; font-size: 12.5px; font-weight: 700;
+    transition: opacity 0.25s;
+  }
+  .p-stamp.dim { opacity: 0.2; }
+
+  .dual-photo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dual-photo figure { margin: 0; }
+  .dual-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border: 1px solid var(--rule); }
+  .dual-photo figcaption { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  .inset-photo {
+    margin-top: 12px;
+    display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center;
+    padding-top: 12px; border-top: 1px dashed var(--rule);
+  }
+  .inset-photo img { width: 120px; height: 74px; object-fit: cover; display: block; border: 1px solid var(--rule); }
+  .inset-photo div { font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .inset-photo strong { color: var(--ink); }
+
+  .force-bars {
+    padding: 12px 14px; background: var(--paper); border: 1px solid var(--rule); border-top: none;
+  }
+  .f-row {
+    display: grid; grid-template-columns: 64px 1fr 82px; gap: 10px; align-items: center;
+    font-size: 12px; margin-bottom: 7px;
+  }
+  .f-row:last-child { margin-bottom: 0; }
+  .f-bar { height: 10px; background: rgba(0,0,0,0.06); }
+  [data-theme="dark"] .f-bar { background: rgba(255,255,255,0.08); }
+  .f-fill { height: 100%; }
+
+  .ink-dash { stroke-dasharray: 9 6; animation: march 1.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -30; } }
+  .dim { opacity: 0.14; transition: opacity 0.25s; }
+  .lit { opacity: 1; transition: opacity 0.25s; }
+
+  footer {
+    max-width: 680px; margin: 12px auto 0; padding: 22px 18px 60px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px; line-height: 1.7; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">다큐 대본 · 아카이벌 v5</div>
+  <div class="nav-right">
+    <a href="#orvieto">오르비에토</a>
+    <a href="#siena">시에나</a>
+    <button class="theme-btn" id="themeBtn" aria-label="테마 전환">☾</button>
+  </div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<div class="masthead">
+  <div class="kicker">ElevenLabs-Ready Narration + Archival Plates · v5</div>
+  <h1>사건의 ‘결정적 행동’까지 파고드는 다큐 대본</h1>
+  <p>두리뭉실한 요약(“배신자 때문에 졌다”)을 걷어내고, 누가 어느 순간 무슨 행동을 했고 그 대가가 무엇이었는지 1차 사료 근거로 채웠습니다. 각 장면의 <b>[대본 복사]</b>를 누르면 ElevenLabs에 바로 붙여 넣을 수 있는 순수 나레이션만 복사됩니다.</p>
+  <div class="spec-row">
+    <div>2개 도시 <span>6장면</span></div>
+    <div>예상 러닝타임 <span>약 9분 30초 (3,982자)</span></div>
+    <div>톤 <span>다큐 스토리텔링</span></div>
+  </div>
+</div>
+
+<!-- 1. ORVIETO -->
+<section class="chapter" id="orvieto">
+  <div class="ch-head">
+    <div>
+      <div class="ch-num">EPISODE 01</div>
+      <h2 class="ch-title">오르비에토 — 교황의 절벽 피신기</h2>
+    </div>
+    <span class="ch-year">1527–1537</span>
+  </div>
+
+  <!-- SCENE 1 -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>01</span>1527년 5월 6일, 안개 속에서 무너진 로마</div>
+      <div class="beat-time">00:00 – 01:15</div>
+    </div>
+    <div class="tabs" data-group="map">
+      <button class="tab active" data-step="1">5월 · 황제군 약탈</button>
+      <button class="tab" data-step="2">7개월 · 성 안젤로 포위</button>
+      <button class="tab" data-step="3">12월 · 절벽 탈출</button>
+    </div>
+    <div class="plate">
+      <svg viewBox="0 0 984 740" aria-label="1527년 로마 약탈과 오르비에토 탈출 실제 지형도">
+        <defs>
+          <marker id="mRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#9A2B26"/></marker>
+          <marker id="mBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1E4E74"/></marker>
+        </defs>
+        <image href="img/v4_italy_parchment.jpg" x="0" y="-80" width="984" height="968"/>
+        <text x="150" y="540" fill="#5D707D" font-family="Noto Serif KR, serif" font-size="28" font-weight="600" letter-spacing="8">티레니아 해</text>
+        <circle cx="302" cy="26" r="8" fill="#1C1A17"/><text x="322" y="34" fill="#1C1A17" font-size="24" font-weight="700">피렌체</text>
+        <circle cx="322" cy="196" r="7" fill="#5A5349"/><text x="340" y="204" fill="#4C463D" font-size="21" font-weight="600">시에나</text>
+        <circle cx="536" cy="420" r="10" fill="#1E4E74" stroke="#FBF9F4" stroke-width="3"/><text x="558" y="427" fill="#1E4E74" font-family="Noto Serif KR, serif" font-size="29" font-weight="700">오르비에토</text>
+        <circle cx="641" cy="702" r="10" fill="#9A2B26" stroke="#FBF9F4" stroke-width="3"/><text x="665" y="709" fill="#1C1A17" font-family="Noto Serif KR, serif" font-size="30" font-weight="700">로마</text>
+        <g id="mS1" class="lit">
+          <path d="M 308,42 C 420,250 560,460 634,682" fill="none" stroke="#9A2B26" stroke-width="6.5" marker-end="url(#mRed)" class="ink-dash"/>
+          <text x="498" y="220" fill="#9A2B26" font-family="Noto Serif KR, serif" font-size="24" font-weight="700">카를 5세 황제군 남하</text>
+          <text x="498" y="252" fill="#4A2B28" font-size="20" font-weight="600">(독일 1.4만 + 스페인 6천)</text>
+        </g>
+        <g id="mS2" class="lit">
+          <circle cx="641" cy="702" r="34" fill="rgba(154,43,38,0.16)" stroke="#9A2B26" stroke-width="3.5" stroke-dasharray="8 6"/>
+          <text x="292" y="714" fill="#9A2B26" font-family="Noto Serif KR, serif" font-size="23" font-weight="700">성 안젤로 성 · 7개월 포위 →</text>
+        </g>
+        <g id="mS3" class="lit">
+          <path d="M 624,688 Q 528,572 536,438" fill="none" stroke="#1E4E74" stroke-width="7" marker-end="url(#mBlue)" class="ink-dash"/>
+          <text x="200" y="422" fill="#1E4E74" font-family="Noto Serif KR, serif" font-size="24" font-weight="700">12월 6일 밤 탈출</text>
+          <text x="200" y="454" fill="#2A4458" font-size="20" font-weight="600">오르비에토 절벽 위 피신 →</text>
+        </g>
+      </svg>
+    </div>
+    <div class="credit">실측 아펜니노 산맥 지형도 (Esri World Physical Map)</div>
+    <div class="inset-photo">
+      <img src="img/v4_sack_rome.jpg" alt="로마 약탈 1527 유화">
+      <div><strong>요하네스 링겔바흐, 〈1527년 로마 약탈〉</strong> (17세기, Public Domain).</div>
+    </div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 01</span>
+        <button class="copy-btn" data-copy="sc1">대본 복사</button>
+      </div>
+      <div class="narration" id="sc1">
+        <p>1527년 5월 6일 새벽, 로마에 짙은 안개가 깔립니다. 성벽 밖에는 신성로마황제 카를 5세가 보낸 군대 2만여 명이 서 있었는데요. 독일 용병 1만 4천 명, 그중 상당수는 교황을 적대하던 루터파였고, 스페인 병사 6천 명이 뒤를 받쳤습니다.</p>
+        <p>원래 황제는 로마를 불태울 생각이 없었습니다. 교황 클레멘스 7세에게 겁만 줘서 협상 테이블로 끌어내려 했죠. 그런데 문제가 터집니다. 수개월째 월급을 못 받은 용병들이 폭동을 일으켰고, 하필 공성 첫날, 지휘관 샤를 드 부르봉 공작이 눈에 띄는 흰 망토를 입고 사다리를 잡았다가 총에 맞아 즉사한 겁니다. 르네상스 조각가 벤베누토 첼리니가 나중에 자기 총에 맞았다고 떠벌렸던 바로 그 한 발이었죠. 마지막 브레이크가 사라지자, 굶주린 2만 명이 도시로 쏟아져 들어옵니다.</p>
+        <p>그 순간 바티칸에서 기도하던 교황에게 남은 시간은 몇 분뿐이었습니다. 주치의 파올로 조비오는 교황의 흰 옷이 눈에 띌까 봐 자기 붉은 망토를 급히 덮어 씌웠고, 교황은 성 안젤로 성으로 이어진 800미터 비밀 공중 회랑, <em>파세토 디 보르고</em>를 따라 숨차게 뛰었습니다. 뒤를 막아 선 <b>스위스 근위대 189명 중 147명</b>이 그날 성 베드로 광장에서 그대로 전사합니다. 남은 42명이 교황을 성 안으로 밀어 넣었고, 교황은 거기서 반년 넘게 갇혀 있다가 12월 6일 밤 몰래 빠져나와 오르비에토 절벽 위로 도망친 겁니다.</p>
+      </div>
+      <div class="source-line"><b>근거</b> 스위스 국립박물관(2023) · Wikipedia <i>Sack of Rome (1527)</i> · Medievalists.net (시지스몬도 델라 토레·파올로 조비오 기록)</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>02</span>구약의 두 구절과 세 사람의 외통수</div>
+      <div class="beat-time">01:15 – 02:30</div>
+    </div>
+    <div class="triptych">
+      <div class="p-top">
+        <div class="p-card">
+          <div class="p-frame"><img src="img/v4_clement7.jpg" alt="교황 클레멘스 7세"></div>
+          <div class="p-name">클레멘스 7세</div>
+          <div class="p-role">교황 · 오르비에토 피신 중</div>
+        </div>
+      </div>
+      <div class="p-links">
+        <div class="p-arrow">↑ 레위기 20:21<br>“형수와의 혼인은 무효”</div>
+        <div class="p-arrow red">↑ 신명기 25:5 + 무력<br>“그 왕비, 내 이모요”</div>
+      </div>
+      <div class="p-bottom">
+        <div class="p-card">
+          <div class="p-frame"><img src="img/v4_henry8.jpg" alt="헨리 8세"></div>
+          <div class="p-name">헨리 8세</div>
+          <div class="p-role">영국 국왕 · 특사 비밀 파견</div>
+        </div>
+        <div class="p-card">
+          <div class="p-frame"><img src="img/v4_charles5.jpg" alt="카를 5세"></div>
+          <div class="p-name">카를 5세</div>
+          <div class="p-role">황제 · 로마 점령</div>
+        </div>
+      </div>
+      <div class="p-stamp">결국 교황이 시간을 끌자 → 1534년 영국국교회, 로마에서 분리</div>
+    </div>
+    <div class="credit">세바스티아노 델 피옴보 · 한스 홀바인 공방 · 알테 피나코테크 소장 (모두 Public Domain)</div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 02</span>
+        <button class="copy-btn" data-copy="sc2">대본 복사</button>
+      </div>
+      <div class="narration" id="sc2">
+        <p>오르비에토에서 숨을 고르던 1528년 3월 20일, 뜻밖의 손님 두 명이 절벽 위로 올라옵니다. 영국 왕 헨리 8세가 극비리에 보낸 특사, 스티븐 가디너와 에드워드 폭스였습니다. 그들의 용무는 단 하나. 헨리 8세와 왕비 캐서린의 결혼을 아예 ‘처음부터 없던 일’로 무효 선언해 달라는 것이었습니다.</p>
+        <p>캐서린은 원래 일찍 죽은 형의 아내, 그러니까 형수였습니다. 왕비가 아들을 낳지 못하자 헨리 8세는 성경을 펼쳐 들고 <em>레위기 20장 21절</em>을 들이밉니다. “형수의 아내를 취하면 자손이 없으리라.” 이게 하나님의 저주라는 논리였죠. 하지만 반대편에도 만만치 않은 근거가 있었습니다. 구약 <em>신명기 25장 5절</em>의 형사취수법, 그리고 무엇보다 25년 전 교황 율리오 2세가 이미 발급해 둔 공식 허가서가 버티고 있었거든요.</p>
+        <p>신학 논쟁보다 교황을 더 짓누른 건 따로 있었습니다. 헨리 8세가 버리려는 그 왕비 캐서린의 조카가, 바로 몇 달 전 로마를 불바다로 만든 황제 <b>카를 5세</b>였다는 사실입니다. 교황이 영국 왕 편을 들면 당장 로마가 다시 짓밟힐 판이었고, 황제 편을 들면 영국을 잃을 판이었죠. 결국 교황은 특사들 앞에서 <b>서명도 안 하고, 거절도 안 한 채</b> 판을 끝없이 질질 끕니다. 그 침묵이 폭발한 결과가 바로 1534년 영국 수장령, 서방 기독교가 또 한 번 갈라지는 순간이었습니다.</p>
+      </div>
+      <div class="source-line"><b>근거</b> Oxford <i>Journal of International Dispute Settlement</i> (Ian Ward, 2016) · 만토바 대사 곤차가 보고서(1528)</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>03</span>무너지는 점토층을 뚫고 판 53미터 우물</div>
+      <div class="beat-time">02:30 – 03:30</div>
+    </div>
+    <div class="dual-photo">
+      <figure>
+        <img src="img/01_pozzo.jpg" alt="성 파트리치오 우물 수갱">
+        <figcaption><b>수갱 내부</b> — 깊이 53.15m, 빛을 끌어들이는 창 72개</figcaption>
+      </figure>
+      <figure>
+        <img src="img/v4_pozzo_ramp.jpg" alt="성 파트리치오 우물 실제 램프 창">
+        <figcaption><b>계단 내부</b> — 맞은편 창 너머가 또 다른 통로다</figcaption>
+      </figure>
+    </div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 03</span>
+        <button class="copy-btn" data-copy="sc3">대본 복사</button>
+      </div>
+      <div class="narration" id="sc3">
+        <p>정치적 줄타기를 하는 동안에도 교황이 하루도 잊지 못한 고민이 있었습니다. 바로 <b>물</b>입니다. 오르비에토는 사방이 수직 응회암 절벽이라 쳐들어오긴 어렵지만, 반대로 적군이 길만 막아 버리면 하늘에서 비가 안 올 땐 그 안에서 말라 죽는 도시였거든요.</p>
+        <p>교황이 불러들인 사람은 피렌체 출신 군사공학자 <b>안토니오 다 상갈로</b>였습니다. 그의 해법은 단순한 우물이 아니었습니다. 지름 13미터, 깊이 53미터 원통 둘레에 248계단짜리 나선형 램프를 <em>아예 두 줄</em>로 꼬아 넣은 겁니다. 입구도 둘, 바닥에만 작은 다리 하나. 빈 물동이를 메고 내려가는 노새와 가득 채워 올라오는 노새가 좁은 통로에서 뒤엉키지 않도록, 일방통행 입체 교차로를 지하에 뚫은 셈이죠. 안쪽 벽엔 72개의 창을 엇갈리게 뚫어 깊어질수록 사라지는 햇빛을 끌어당겼습니다.</p>
+        <p>공사가 순탄했던 것도 아닙니다. 응회암을 파고 내려가다 물기를 잔뜩 머금은 점토와 포졸라나 층을 만나자, 벽이 그대로 주저앉기 시작했거든요. 상갈로는 무너질 구간을 벽돌로 꼼꼼히 다시 쌓으며 한 칸씩 버텼고, 1532년 깊이 60미터 지점에선 무려 5천 년 전 선사 시대 무덤까지 드러났습니다. 정작 우물을 지시한 클레멘스 7세는 1534년 완성을 보지 못하고 눈을 감았고, 3년 뒤 후임 파울루스 3세가 마무리했죠. 그래서 지금도 우물 입구엔 파르네세 가문의 백합 문장이 남아 있습니다.</p>
+      </div>
+      <div class="source-line"><b>근거</b> 오르비에토 성 파트리치오 우물 실측 기록(53.15m · 248계단 · 72창) · 입구 라틴어 명문(1537)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SIENA -->
+<section class="chapter" id="siena">
+  <div class="ch-head">
+    <div>
+      <div class="ch-num">EPISODE 02</div>
+      <h2 class="ch-title">시에나 — 한 번의 칼질과 멈춰 선 벽</h2>
+    </div>
+    <span class="ch-year">1260–1357</span>
+  </div>
+
+  <!-- SCENE 4: BOCCA DEGLI ABATI -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>01</span>보카 델리 아바티, 아군 기수의 오른손을 자르다</div>
+      <div class="beat-time">03:30 – 05:00</div>
+    </div>
+    <div class="plate">
+      <img src="img/v4_montaperti.jpg" alt="몬타페르티 전투 중세 필사본 채색화">
+    </div>
+    <div class="force-bars">
+      <div class="f-row">
+        <strong style="color:var(--vermilion)">시에나</strong>
+        <div class="f-bar"><div class="f-fill" style="width:60%; background:var(--vermilion);"></div></div>
+        <span style="text-align:right; color:var(--muted);">약 20,000</span>
+      </div>
+      <div class="f-row">
+        <strong style="color:var(--prussian)">피렌체</strong>
+        <div class="f-bar"><div class="f-fill" style="width:100%; background:var(--prussian);"></div></div>
+        <span style="text-align:right; color:var(--muted);">약 33,000</span>
+      </div>
+    </div>
+    <div class="credit">조반니 빌라니 《연대기》 필사본 채색화 (Public Domain) · 붉은 백합 깃발이 피렌체, 종 수레(카로초)가 전선</div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 04</span>
+        <button class="copy-btn" data-copy="sc4">대본 복사</button>
+      </div>
+      <div class="narration" id="sc4">
+        <p>1260년 9월 4일 화요일, 토스카나의 두 숙적 피렌체와 시에나가 몬타페르티 언덕에서 정면으로 충돌합니다. 숫자만 보면 게임이 안 됐습니다. 피렌체와 동맹군은 약 3만 3천 명, 시에나 쪽은 독일 기병까지 긁어모아도 2만 명 수준이었거든요. 심지어 피렌체 내부에선 이미 내통자가 말을 타고 시에나 진영으로 넘어가 “성문을 열어 주겠다”는 거짓 정보와 진짜 균열을 동시에 흘려 둔 상태였습니다.</p>
+        <p>낮 동안 피렌체의 공세를 버텨 낸 시에나 쪽이 마침내 두 배 임금을 약속받은 독일 기병대를 선봉에 세워 역습을 겁니다. 독일 기병이 피렌체 본군 기병대를 맹렬하게 들이받던 바로 그 순간, 전장의 운명을 바꾼 칼 한 번이 <b>피렌체 진영 안쪽에서</b> 터집니다.</p>
+        <p>피렌체 기병대 안에 숨어 있던 기벨린파 귀족, <b>보카 델리 아바티</b>. 그는 같은 부대 바로 옆에서 피렌체 기병대의 거대한 군기를 들고 있던 기수, <em>야코포 데 파치</em>에게 말을 바짝 붙입니다. 그리고는 칼을 치켜들어 야코포가 깃발을 쥐고 있던 <b>오른손을 그대로 잘라 버립니다.</b> 야코포는 그 자리에서 쓰러졌고, 피렌체의 상징이던 깃발이 흙바닥으로 고꾸라졌죠.</p>
+        <p>중세 전장에서 도시의 깃발이 사라진다는 건 단 한 가지 뜻이었습니다. “지휘부가 무너졌다.” 바로 옆 동료가 아군의 손목을 잘랐다는 공포까지 번지자, 수적으로 압도하던 피렌체 전열은 불과 몇 분 만에 산산조각 나 버립니다. 빌라니 연대기 기록만으로도 현장에 2,500명 넘게 쓰러졌고 1,500명 이상이 포로로 잡혔으며, 도시의 자존심이던 종 수레 ‘마르티넬라’까지 빼앗겼습니다. 40년 뒤 단테는 이 배신을 얼마나 치떨리게 증오했는지, 《신곡》 지옥편 가장 밑바닥 얼음 지옥 <em>안테노라</em>에 보카를 목만 내놓고 얼려 둔 뒤, 화자가 직접 그의 머리채를 한 줌 쥐어뜯는 장면을 써 넣었습니다.</p>
+      </div>
+      <div class="source-line"><b>근거</b> Giovanni Villani 《연대기》 VI.78 · Treccani <i>Dizionario Biografico (Bocca Abati)</i> · Dante 《신곡》 지옥편 XXXII.103–105</div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: GOVERNO DEI NOVE -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>02</span>왜 권력을 9명이서, 고작 2개월만 잡았을까</div>
+      <div class="beat-time">05:00 – 06:00</div>
+    </div>
+    <div class="tabs" data-group="campo">
+      <button class="tab active" data-step="0">원본 항공 사진</button>
+      <button class="tab" data-step="1">9칸 구획 번호 보기</button>
+    </div>
+    <div class="plate">
+      <img src="img/v4_campo_torre.jpg" alt="토레 델 만자 꼭대기에서 내려다본 시에나 캄포 광장">
+      <svg id="campoOverlay" viewBox="0 0 1000 750" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity 0.25s;">
+        <g font-family="Noto Serif KR, serif" font-size="38" font-weight="700" text-anchor="middle">
+          <circle cx="95" cy="510" r="24" fill="rgba(154,43,38,0.9)"/><text x="95" y="523" fill="#FFF">1</text>
+          <circle cx="215" cy="480" r="24" fill="rgba(154,43,38,0.9)"/><text x="215" y="493" fill="#FFF">2</text>
+          <circle cx="322" cy="458" r="24" fill="rgba(154,43,38,0.9)"/><text x="322" y="471" fill="#FFF">3</text>
+          <circle cx="430" cy="465" r="24" fill="rgba(154,43,38,0.9)"/><text x="430" y="478" fill="#FFF">4</text>
+          <circle cx="530" cy="480" r="24" fill="rgba(154,43,38,0.9)"/><text x="530" y="493" fill="#FFF">5</text>
+          <circle cx="635" cy="500" r="24" fill="rgba(154,43,38,0.9)"/><text x="635" y="513" fill="#FFF">6</text>
+          <circle cx="745" cy="520" r="24" fill="rgba(154,43,38,0.9)"/><text x="745" y="533" fill="#FFF">7</text>
+          <circle cx="850" cy="565" r="24" fill="rgba(154,43,38,0.9)"/><text x="850" y="578" fill="#FFF">8</text>
+          <circle cx="928" cy="645" r="24" fill="rgba(154,43,38,0.9)"/><text x="928" y="658" fill="#FFF">9</text>
+        </g>
+      </svg>
+    </div>
+    <div class="credit">토레 델 만자 탑에서 내려다본 실제 캄포 광장 바닥 (Wikimedia Commons · 번호는 근사 표시)</div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 05</span>
+        <button class="copy-btn" data-copy="sc5">대본 복사</button>
+      </div>
+      <div class="narration" id="sc5">
+        <p>피비린내 나는 파벌 싸움 끝에, 1287년 시에나는 완전히 다른 통치 실험을 시작합니다. 대귀족도 하층민도 아닌, 도시의 돈을 돌리던 상인과 장인 계급이 <b>‘아홉 사람’, 고베르노 데이 노베</b>라는 위원회를 세운 겁니다.</p>
+        <p>이들이 가장 무서워한 건 독재였습니다. 그래서 만든 규칙이 놀라울 만큼 치밀했죠. 아홉 명의 임기는 고작 <em>딱 두 달</em>. 한 번 자리를 거치면 20개월 동안은 다시 못 들어왔고, 같은 가문 친척이나 동업자는 동시에 앉을 수조차 없었습니다. 1318년부터는 아예 후보들 이름을 적은 쪽지를 밀랍 구슬 안에 넣어 두 달마다 제비뽑기로 꺼냈죠. 이 덕분에 약 70년 동안 무려 2천 명에서 3천 명 가까운 시민이 돌아가며 도시의 최고 권력을 경험합니다.</p>
+        <p>지금 탑 위에서 내려다보는 캄포 광장의 아홉 칸은 단순한 무늬가 아닙니다. “이 도시는 어느 한 귀족의 성이 아니라, 저 아홉 자리가 끊임없이 돌고 도는 공화국이다.” 700년 전 시에나 상인들이 바닥 전체에 새겨 둔 헌법인 셈이죠.</p>
+      </div>
+      <div class="source-line"><b>근거</b> <i>Governo dei Nove</i> (1287–1355) · E. G. Gardner, <i>The Story of Siena and San Gimignano</i> (1902)</div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: PLAGUE & STRUCTURAL CRACK -->
+  <div class="beat">
+    <div class="beat-head">
+      <div class="beat-label"><span>03</span>다섯 아이를 묻은 해, 하늘만 받친 벽</div>
+      <div class="beat-time">06:00 – 07:05</div>
+    </div>
+    <div class="plate">
+      <img src="img/05_facciatone.jpg" alt="시에나 파차토네 미완성 벽">
+    </div>
+    <div class="credit">파차토네 전망대 — 왼쪽 붉은 벽돌이 멈춘 새 성당 정면벽, 오른쪽 줄무늬가 기존 두오모 (CC BY-SA 4.0)</div>
+
+    <div class="script-box">
+      <div class="script-bar">
+        <span class="script-tag">나레이션 대본 · SCENE 06</span>
+        <button class="copy-btn" data-copy="sc6">대본 복사</button>
+      </div>
+      <div class="narration" id="sc6">
+        <p>전성기의 시에나는 1339년 8월 23일, 과감한 결정을 내립니다. 지금도 충분히 아름다운 기존 두오모를 고작 ‘옆 복도’로 줄여 버리고, 거기에 직각으로 훨씬 거대한 <em>유럽 최대의 새 성당</em>을 붙이기로 한 겁니다.</p>
+        <p>그런데 공사가 속도를 내던 1348년 5월, 흑사병이 시에나 성문 안으로 들어옵니다. 도시 인구의 3분의 1에서 절반 가까이가 그해에 사라졌고, 공사를 몰아붙이던 총감독 조반니 다고스티노도 병으로 숨집니다. 당시 시민 아골로 디 투라는 연대기에 떨리는 손으로 딱 한 문장을 남겼습니다.</p>
+        <div class="quote-in">“나는 내 손으로 다섯 아이를 묻었다.”</div>
+        <p>흥미로운 건 공사가 멈춘 이유가 돈이나 병 때문만은 아니었다는 점입니다. 서둘러 높게 올린 거대한 아치들이 기초와 기둥의 무게를 버티지 못하고 <b>구조적으로 금이 가기 시작한 겁니다.</b> 결국 1357년 시 정부는 “무너질 위험이 크다”며 공사를 완전히 접고 일부를 철거했습니다. 저 왼쪽에 지붕도 없이 하늘을 받친 붉은 벽, 파차토네는 단순한 폐허가 아닙니다. 인간의 가장 큰 야망이 재앙과 물리의 한계 앞에서 정확히 어느 줄에서 멈췄는지 보여 주는 기념비인 셈이죠.</p>
+      </div>
+      <div class="source-line"><b>근거</b> 아골로 디 투라 흑사병 연대기 · 1339년 결의 및 1357년 구조 균열 중단 결정</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>다큐 대본 + 아카이벌 비주얼 v5</b> — 오르비에토 3장면 · 시에나 3장면 (순수 나레이션 3,982자 · 약 9분 30초).<br>
+  각 장면 <b>[대본 복사]</b>로 ElevenLabs에 바로 넣어 음성 테스트 가능.<br>
+  기존 <code>hist27-9o3tj3dj</code> 메인 · v2 · v3 · v4 · 75쪽 PDF · <code>it27-fxycw30b</code> 가족웹 무변경.
+</footer>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  function setTheme(t) {
+    if (t === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀'; }
+    else { root.removeAttribute('data-theme'); btn.textContent = '☾'; }
+    try { localStorage.setItem('v5_theme', t); } catch(e) {}
+  }
+  try { if (localStorage.getItem('v5_theme') === 'dark') setTheme('dark'); } catch(e) {}
+  btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  document.querySelectorAll('[data-group="map"] .tab').forEach(t => {
+    t.addEventListener('click', () => {
+      const s = Number(t.dataset.step);
+      t.parentElement.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+      ['mS1','mS2','mS3'].forEach((id, i) => document.getElementById(id).setAttribute('class', i+1 <= s ? 'lit' : 'dim'));
+    });
+  });
+  document.querySelectorAll('[data-group="campo"] .tab').forEach(t => {
+    t.addEventListener('click', () => {
+      const show = t.dataset.step === '1';
+      t.parentElement.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === t));
+      document.getElementById('campoOverlay').style.opacity = show ? '1' : '0';
+    });
+  });
+
+  // Copy narration text cleanly for ElevenLabs
+  document.querySelectorAll('.copy-btn').forEach(b => {
+    b.addEventListener('click', async () => {
+      const el = document.getElementById(b.dataset.copy);
+      const txt = Array.from(el.querySelectorAll('p, .quote-in')).map(n => n.innerText.trim()).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(txt);
+        b.textContent = '복사됨 ✓'; b.classList.add('done');
+        setTimeout(() => { b.textContent = '대본 복사'; b.classList.remove('done'); }, 1800);
+      } catch(e) {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        b.textContent = '복사됨 ✓'; b.classList.add('done');
+        setTimeout(() => { b.textContent = '대본 복사'; b.classList.remove('done'); }, 1800);
+      }
+    });
+  });
+
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>
