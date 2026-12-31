@@ -1046,7 +1046,7 @@ function renderCulture(){
   let h = '<div class="cvx-top">';
   h += '<div class="cvx-filters" role="group" aria-label="' + esc(tr('필터', 'Filter')) + '">'
     + fl.map(f => '<button type="button" class="chip2' + (CULT_FILTER === f[0] ? ' on' : '') + '" data-cvf="' + f[0] + '" aria-pressed="' + (CULT_FILTER === f[0]) + '">' + esc(f[1]) + ' <b>' + f[2] + '</b></button>').join('')
-    + '<a class="cvx-pl" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('재생목록', 'Playlist')) + ' ↗</a></div>';
+    + '<a class="cvx-pl" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('YouTube 재생목록', 'YouTube playlist')) + ' ↗</a></div>';
   const nowEps = STATE.stage !== null ? (CULT_BY_STAGE[STATE.stage] || []) : [];
   if (nowEps.length){
     const s = STAGES[STATE.stage];
