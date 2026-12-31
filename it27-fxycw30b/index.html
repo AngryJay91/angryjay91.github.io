@@ -117,8 +117,8 @@ html[data-theme="light"] .stepper button{text-shadow:0 1px 8px rgba(255,255,255,
 .pitem{appearance:none;background:none;border:0;color:var(--tx2);font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.01em;padding:0 10px;height:28px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none;transition:background .18s,color .18s}
 .pitem:hover{color:var(--tx);background:var(--chip);text-decoration:none}
 .pitem.on{background:var(--btn-bg);color:var(--btn-tx);font-weight:600}
-.pitem.budget{color:var(--tx);font-weight:600}
-.pitem.budget .ar{font-size:11px;opacity:.7}
+.pitem.budget,.pitem.culture{color:var(--tx);font-weight:600}
+.pitem.budget .ar,.pitem.culture .ar{font-size:11px;opacity:.7}
 .pdiv{width:1px;height:16px;background:var(--hair);margin:0 4px;flex:none}
 .lang{display:inline-flex;align-items:center}
 .lang button{appearance:none;background:none;border:0;padding:0 7px;height:26px;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--tx3);cursor:pointer;border-radius:999px}
@@ -448,22 +448,23 @@ details.docep>summary b{font-weight:700}
 details.docep>summary span{font-weight:500;color:var(--tx3);font-size:10.5px}
 details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 
-/* ── culture docent 10 (YouTube unlisted · PLASEaQrOdF6M) · square corners ── */
+/* ── culture docent 10 (YouTube unlisted · PLASEaQrOdF6M) · v3d family round ── */
 .cv-total{color:var(--tx2)!important;font-weight:500}
+.ovjump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 4px 4px}
 .cv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px;padding:0 2px}
-.cvcard{margin:0;border:1px solid var(--hair2);border-radius:0;background:var(--chip);overflow:hidden;min-width:0}
+.cvcard{margin:0;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden;min-width:0}
 .cv-body{padding:10px 12px 11px;min-width:0}
-.cv-t{font-size:13px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--tx);overflow-wrap:anywhere}
-.cv-sub{margin-top:3px;font-size:10.5px;color:var(--tx3);line-height:1.42;font-variant-numeric:tabular-nums}
-.cv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px}
+.cv-t{font-size:13.5px;font-weight:600;line-height:1.36;letter-spacing:-.01em;color:var(--tx);overflow-wrap:anywhere}
+.cv-sub{margin-top:3px;font-size:11px;color:var(--tx3);line-height:1.4;font-variant-numeric:tabular-nums}
+.cv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:9px}
 .cv-open{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--tx2);text-decoration:underline;text-underline-offset:2px}
 .cv-open:hover{color:var(--tx)}
-.cvideo{margin:8px 2px 8px;border:1px solid var(--hair2);border-radius:0;background:var(--chip);overflow:hidden}
+.cvideo{margin:8px 2px 8px;border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden}
 .daybody .cvideo{margin:2px 6px 8px}
 .docday-in .cvideo,.docep-in .cvideo{margin:8px 0 0}
 .cvrow{appearance:none;background:none;border:0;width:100%;display:flex;align-items:center;gap:9px;text-align:left;font-family:inherit;color:var(--tx);padding:8px 10px;cursor:pointer}
 .cvrow:hover{background:var(--hair2)}
-.cv-ic{width:22px;height:22px;border-radius:0;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;color:var(--tx);flex:none;font-style:normal}
+.cv-ic{width:22px;height:22px;border-radius:999px;border:1px solid var(--hair);display:inline-flex;align-items:center;justify-content:center;font-size:8.5px;line-height:1;color:var(--tx);flex:none;font-style:normal}
 .cvideo.open .cv-ic{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
 .cv-x{flex:1;min-width:0}
 .cv-x b{display:block;font-size:12px;font-weight:600;line-height:1.42;color:var(--tx);overflow-wrap:anywhere}
@@ -474,11 +475,11 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 .cvideo.open .cv-frame{display:block}
 .cv-fac{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#0b0d10;cursor:pointer;text-align:left;color:#F6F0E2;font-family:inherit;overflow:hidden}
 .cv-fac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv-fac::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,10,.82) 0,rgba(6,8,10,.06) 52%,rgba(6,8,10,.32) 100%);pointer-events:none}
-.cv-tag{position:absolute;left:9px;top:9px;z-index:2;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(12,14,17,.78);color:#F6F0E2;border:1px solid rgba(246,240,226,.28);border-radius:0;padding:3px 7px;line-height:1.2}
-.cv-dur{position:absolute;right:9px;top:9px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;background:rgba(12,14,17,.82);color:#F6F0E2;border-radius:0;padding:3px 6px;line-height:1.2}
-.cv-play{position:absolute;left:9px;bottom:9px;z-index:2;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 3px;border-radius:0;background:var(--btn-bg);color:var(--btn-tx);font-size:11px;font-weight:700;letter-spacing:.01em}
-.cv-play i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:0;background:var(--btn-tx);color:var(--btn-bg);font-size:9px;line-height:1}
+.cv-fac::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,10,.8) 0,rgba(6,8,10,.08) 52%,rgba(6,8,10,.3) 100%);pointer-events:none}
+.cv-tag{position:absolute;left:10px;top:10px;z-index:2;font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;background:rgba(12,14,17,.74);color:#F6F0E2;border:1px solid rgba(246,240,226,.22);border-radius:999px;padding:3px 8px;line-height:1.2}
+.cv-dur{position:absolute;right:10px;top:10px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;background:rgba(12,14,17,.78);color:#F6F0E2;border-radius:6px;padding:3px 6px;line-height:1.2}
+.cv-play{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 4px;border-radius:999px;background:var(--btn-bg);color:var(--btn-tx);font-size:11.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.cv-play i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--btn-tx);color:var(--btn-bg);font-size:9px;line-height:1}
 .cv-fac:hover .cv-play{opacity:.92}
 
 /* ── responsive: ≤640px ──────────────────────────────────── */
@@ -529,9 +530,11 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
   .kv2{grid-template-columns:60px 1fr}
   .dl .dl-d{width:56px}
 }
-@media (max-width:360px){
-  .pitem{padding:0 7px;font-size:10.5px}
+@media (max-width:420px){
+  .pitem{padding:0 6px;font-size:10.5px}
   .stepper button{min-width:22px}
+  .ovjump{gap:5px}
+  .ovjump .act2{padding:0 8px;font-size:11px}
 }
 </style>
 </head>
@@ -573,6 +576,7 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
         <button class="pitem" id="tabPass" type="button" data-tab="pass" aria-pressed="false">항공·차</button>
         <button class="pitem" id="tabOverview" type="button" data-tab="overview" aria-pressed="false">총람</button>
         <a class="pitem budget ko-only" href="budget.html" aria-label="결제 가계부">가계부 <span class="ar" aria-hidden="true">↗</span></a>
+        <a class="pitem culture" id="pillCulture" href="../hist27-9o3tj3dj/culture.html" aria-label="문화 도슨트"><span id="pillCultureTx">문화</span> <span class="ar" aria-hidden="true">↗</span></a>
       </div>
       <span class="pdiv" aria-hidden="true"></span>
       <div class="lang" role="group" aria-label="Language">
@@ -1534,7 +1538,8 @@ function applyKoOnly(){
   });
 }
 const STATIC_TXT = {
-  tabItin: ['일정', 'Itinerary'], tabStays: ['숙소', 'Stays'], tabFood: ['먹거리', 'Food'], tabPass: ['항공·차', 'Flights·Car'], tabOverview: ['총람', 'Overview'],
+  tabItin: ['일정', 'Itinerary'], tabStays: ['숙소', 'Stays'], tabFood: ['먹거리', 'Food'], tabPass: ['항공·차', 'Flights'], tabOverview: ['총람', 'Overview'],
+  pillCultureTx: ['문화', 'Culture'],
   actItin: ['↑ 일정 전체', '↑ Full itinerary'], actCopy: ['주소 복사', 'Copy address'], dockDirLbl: ['길찾기', 'Directions']
 };
 function applyStatic(){
@@ -1796,11 +1801,12 @@ function renderPass(){
 }
 
 function renderOverview(){
-  let h = '<div class="acts-row" style="padding:2px 4px 4px"><button type="button" class="act2 solid" data-ovall="1">' + tr('지도 전체 보기', 'Show full map') + ' ↗</button><button type="button" class="act2" data-gostage="0">' + tr('00 출국부터', 'From 00 Departure') + '</button></div>';
+  let h = '<div class="acts-row" style="padding:2px 4px 4px"><button type="button" class="act2 solid" data-ovall="1">' + tr('지도 전체 보기', 'Show full map') + ' ↗</button><button type="button" class="act2" data-gostage="0">' + tr('00 출국부터', 'From 00 Departure') + '</button><a class="act2" href="../hist27-9o3tj3dj/culture.html">' + esc(tr('문화 도슨트', 'Culture docent')) + ' ↗</a></div>';
   const d3s = DOCS.filter(d => d.fmt === '3d');
   h += '<div class="dr-h">🎬 ' + esc(tr('통합 영상 총람', 'All films')) + ' · ' + esc(tr('총 ' + TOTAL_FILMS + '편 완비', TOTAL_FILMS + ' films complete')) + '</div>';
   h += '<p class="d3-lede cv-total">' + esc(tr('역사 49편 + 문화 10편 = 총 59편 완비 — 역사 영상 49편(3D 다큐 8 + 아카이벌 41)과 문화 도슨트 10편이 모두 이 화면에서 재생됩니다. 유튜브 일부공개 재생목록 2종: 역사 PLGU5U-502NK0 · 문화 PLASEaQrOdF6M', 'History 49 + Culture 10 = 59 films complete — 49 history films (8 3D docs + 41 archival) and 10 culture docents play right here. YouTube unlisted playlists: history PLGU5U-502NK0 · culture PLASEaQrOdF6M')) + '</p>';
-  h += '<div class="dr-h">🎬 ' + esc(tr('역사 영상', 'History films')) + ' · ' + DOCS.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
+  h += '<div class="ovjump" role="group" aria-label="' + esc(tr('영상 바로가기', 'Film shortcuts')) + '"><button type="button" class="act2" data-ovjump="hist">' + esc(tr('역사 ' + DOCS.length + '편 ↓', 'History ' + DOCS.length + ' ↓')) + '</button><button type="button" class="act2" data-ovjump="cult">' + esc(tr('문화 ' + CULT.length + '편 ↓', 'Culture ' + CULT.length + ' ↓')) + '</button><a class="act2 solid" href="../hist27-9o3tj3dj/culture.html">' + esc(tr('문화 도슨트 전문·치트시트', 'Culture docent scripts & cheat sheet')) + ' ↗</a></div>';
+  h += '<div class="dr-h" id="ovHist">🎬 ' + esc(tr('역사 영상', 'History films')) + ' · ' + DOCS.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
   h += '<p class="d3-lede">' + esc(tr('49편 · 전편 영상 완비 — 3D 다큐 8편 + 아카이벌 영상 41편 · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', '49 films, all on video — 8 3D docs + 41 archival films · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
   h += '<div class="d3-grid">' + d3s.map(v => videoCardHTML(v, true)).join('') + '</div>';
   h += '<div class="acts-row" style="padding:9px 2px 2px"><a class="act2 solid" href="https://www.youtube.com/playlist?list=PLGU5U-502NK0" target="_blank" rel="noopener">▶ ' + esc(tr('역사 재생목록 전체 열기 (PLGU5U-502NK0)', 'Open history playlist (PLGU5U-502NK0)')) + ' ↗</a><a class="act2" href="../hist27-9o3tj3dj/" target="_blank" rel="noopener">🎧 ' + esc(tr('전체 34곳 역사 대본·음성 열기', 'All 34 cities · script & audio')) + ' ↗</a></div>';
@@ -1812,7 +1818,7 @@ function renderOverview(){
     h += '<details class="docep"><summary><b>' + esc(g.ep) + '</b><span>' + esc(docCountTx(g.items.length)) + (n3 ? ' · 3D ' + n3 : '') + '</span><em>' + esc(fmtS(gt)) + '</em></summary><div class="docep-in">' + mediaBlockHTML(g.items, 'ep-' + g.ep, cover) + '</div></details>';
   });
   h += '</div></details>';
-  h += '<div class="dr-h">🎬 ' + esc(tr('문화 도슨트', 'Culture docents')) + ' · ' + CULT.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
+  h += '<div class="dr-h" id="ovCult">🎬 ' + esc(tr('문화 도슨트', 'Culture docents')) + ' · ' + CULT.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
   h += '<p class="d3-lede">' + esc(tr('문화 도슨트 10편 — 전국 공통 2편(EP00-A·B) + 권역 8편(EP01–EP08) · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', 'Culture docents — 2 nationwide (EP00-A/B) + 8 regional (EP01–EP08) · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
   h += '<div class="cv-grid">' + CULT.map(c => cvCardHTML(c)).join('') + '</div>';
   h += '<div class="acts-row" style="padding:9px 2px 2px"><a class="act2 solid" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('문화 도슨트 재생목록 전체 열기 (PLASEaQrOdF6M)', 'Open culture playlist (PLASEaQrOdF6M)')) + ' ↗</a><a class="act2" href="../hist27-9o3tj3dj/culture.html" target="_blank" rel="noopener">📖 ' + esc(tr('문화 도슨트 원문·치트시트 (culture.html)', 'Culture docent scripts & cheat sheet')) + ' ↗</a></div>';
@@ -1928,9 +1934,10 @@ function bindEvents(){
   });
   const drBody = document.getElementById('drBody');
   drBody.addEventListener('click', e => {
-    const el = e.target.closest('[data-stop],[data-place-go],[data-gostage],[data-ovstage],[data-ovall],[data-jump],[data-fg],[data-fs],[data-lb-src]');
+    const el = e.target.closest('[data-stop],[data-place-go],[data-gostage],[data-ovstage],[data-ovall],[data-ovjump],[data-jump],[data-fg],[data-fs],[data-lb-src]');
     if (!el) return;
     const ds = el.dataset;
+    if (ds.ovjump){ const jt = document.getElementById(ds.ovjump === 'hist' ? 'ovHist' : 'ovCult'); if (jt) jt.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (ds.lbSrc !== undefined){ openLb(ds.lbSrc, el.getAttribute('alt') || ''); return; }
     if (ds.stop !== undefined){ closeDrawer(); selectStop(+ds.stop, 'zoom'); return; }
     if (ds.placeGo){ closeDrawer(); showPlace(ds.placeGo, true); return; }
