@@ -482,6 +482,81 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 .cv-play i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--btn-tx);color:var(--btn-bg);font-size:9px;line-height:1}
 .cv-fac:hover .cv-play{opacity:.92}
 
+/* ── native culture tab (cvx) · 16px / 999px / 6px · it27 family ── */
+.cv-openb{appearance:none;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:left}
+.cv-foot{display:flex;justify-content:flex-end;padding:0 10px 8px}
+.cv-foot .cv-open{font-size:10.5px;color:var(--tx2)}
+.cvx-top{display:flex;flex-direction:column;gap:8px;padding:0 2px 4px}
+.cvx-filters{display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:2px 2px 2px}
+.cvx-filters::-webkit-scrollbar{display:none}
+.cvx-filters .chip2{flex:none}
+.cvx-filters .chip2 b{font-weight:700;font-variant-numeric:tabular-nums;margin-left:2px;opacity:.7}
+.cvx-pl{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);color:var(--tx2);font-size:11px;font-weight:500;text-decoration:none;white-space:nowrap}
+.cvx-pl:hover{color:var(--tx);text-decoration:none}
+.cvx-now{display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 2px}
+.cvx-now::-webkit-scrollbar{display:none}
+.cvx-now .cnow-l{flex:none;font-size:11px;font-weight:600;color:var(--tx2);letter-spacing:.02em}
+.cvx-now .cnow{appearance:none;flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;background:var(--btn-bg);color:var(--btn-tx);border:0;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cvx-now .cnow:hover{opacity:.9}
+.cvx-list{display:flex;flex-direction:column;gap:12px;padding:6px 2px 8px}
+.cvx-card{border:1px solid var(--hair2);border-radius:16px;background:var(--chip);overflow:hidden;min-width:0;scroll-margin-top:6px}
+.cvx-card[hidden]{display:none}
+.cvx-frame{aspect-ratio:16/9;background:#0b0d10}
+.cvx-body{padding:10px 12px 12px;min-width:0}
+.cvx-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cvx-ep{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--btn-bg);color:var(--btn-tx);font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1}
+.cvx-reg{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.cvx-dur{margin-left:auto;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.cvx-t{margin-top:7px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--tx);overflow-wrap:anywhere}
+.cvx-s{margin-top:2px;font-size:11.5px;color:var(--tx2);line-height:1.45;overflow-wrap:anywhere}
+.cvx-ch{display:flex;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin:9px -2px 0;padding:1px 2px 2px}
+.cvx-ch::-webkit-scrollbar{display:none}
+.cch{appearance:none;flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--chipLine);background:var(--chip);color:var(--tx2);font-family:inherit;font-size:10.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.cch b{font-weight:600;font-variant-numeric:tabular-nums;opacity:.7}
+.cch:hover{color:var(--tx)}
+.cch.on{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent;font-weight:700}
+.cch.on b{opacity:.85}
+.cvx-bar{margin-top:10px;padding:10px 11px 9px;border-radius:16px;border:1px solid var(--hair2);background:var(--chip);display:flex;flex-direction:column;gap:7px}
+.cb-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cb-l{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--tx2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-v{flex:none;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
+.cb-track{position:relative;height:9px;border-radius:6px;background:var(--hair2);overflow:hidden}
+.cb-track i{display:block;height:100%;border-radius:6px;background:var(--btn-bg);min-width:6px}
+.cb-track.zero i{display:none}
+.cb-track.zero::after{content:'✕';position:absolute;left:3px;top:-3px;font-size:9px;font-weight:700;color:var(--tx3);line-height:1}
+.cb-cap{font-size:10px;color:var(--tx3);line-height:1.4}
+.cb-scale{position:relative;height:9px;border-radius:6px;background:linear-gradient(90deg,var(--tx3),var(--btn-bg));opacity:.95}
+.cb-stops{position:relative;height:31px}
+.cb-stop{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}
+.cb-stop:first-child{transform:none;align-items:flex-start}
+.cb-stop:last-child{transform:translateX(-100%);align-items:flex-end}
+.cb-stop b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
+.cb-stop span{font-size:9.5px;color:var(--tx3)}
+.cb-stack{display:flex;height:9px;border-radius:6px;overflow:hidden;background:var(--hair2)}
+.cb-stack i{display:block;height:100%}
+.cb-stack i:first-child{background:var(--btn-bg)}
+.cb-stack i+i{background:var(--tx3)}
+.cb-legend{display:flex;gap:10px;flex-wrap:wrap}
+.cb-legend span{font-size:10.5px;font-weight:600;color:var(--tx2);display:inline-flex;align-items:center;gap:4px}
+.cb-legend span b{font-weight:700;color:var(--tx)}
+.cb-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--btn-bg)}
+.cb-legend span+span i{background:var(--tx3)}
+.cvx-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.wchip{appearance:none;text-align:left;font-family:inherit;border:1px solid var(--chipLine);background:var(--chip);border-radius:16px;padding:8px 10px 8px;cursor:pointer;display:flex;flex-direction:column;gap:1px;min-width:0;color:var(--tx);position:relative;transition:border-color .18s,background .18s,color .18s}
+.wchip:hover{border-color:var(--hair)}
+.wchip b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--tx);overflow-wrap:anywhere;padding-right:16px}
+.wchip .wm{display:block;font-size:11px;font-weight:600;color:var(--tx2);line-height:1.35}
+.wchip em{display:block;font-style:normal;font-size:10px;color:var(--tx3);line-height:1.35;margin-top:1px}
+.wchip .wcp{position:absolute;right:9px;top:8px;font-style:normal;font-size:9.5px;font-weight:700;opacity:0;color:var(--tx3);line-height:1}
+.wchip.copied{border-color:var(--tx3);background:var(--btn-bg)}
+.wchip.copied b,.wchip.copied .wm{color:var(--btn-tx)}
+.wchip.copied em{color:var(--btn-tx);opacity:.72}
+.wchip.copied .wcp{opacity:1;color:var(--btn-tx)}
+.cvx-qks{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.qk{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;border:1px dashed var(--hair);font-size:10.5px;font-weight:500;color:var(--tx2);white-space:nowrap}
+@media (min-width:700px){ .cvx-words{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:400px){ .qk{font-size:10px;padding:0 8px} }
+
 /* ── responsive: ≤640px ──────────────────────────────────── */
 @media (max-width:640px){
   .top{left:14px;right:14px;top:12px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"wm mini" "step step" "pills pills";gap:8px 8px;align-items:center}
@@ -575,8 +650,8 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
         <button class="pitem" id="tabFood" type="button" data-tab="food" aria-pressed="false">먹거리</button>
         <button class="pitem" id="tabPass" type="button" data-tab="pass" aria-pressed="false">항공·차</button>
         <button class="pitem" id="tabOverview" type="button" data-tab="overview" aria-pressed="false">총람</button>
+        <button class="pitem" id="tabCulture" type="button" data-tab="culture" aria-pressed="false">문화</button>
         <a class="pitem budget ko-only" href="budget.html" aria-label="결제 가계부">가계부 <span class="ar" aria-hidden="true">↗</span></a>
-        <a class="pitem culture" id="pillCulture" href="../hist27-9o3tj3dj/culture.html" aria-label="문화 도슨트"><span id="pillCultureTx">문화</span> <span class="ar" aria-hidden="true">↗</span></a>
       </div>
       <span class="pdiv" aria-hidden="true"></span>
       <div class="lang" role="group" aria-label="Language">
@@ -862,6 +937,9 @@ const CULT = [{"ep": "EP00-A", "vid": "coJGqjydAZU", "dur": "8:01", "title": "[�
 const CULT_BY_EP = (() => { const m = {}; CULT.forEach(c => { m[c.ep] = c; }); return m; })();
 const CULT_BY_STAGE = { 0: ['EP00-A', 'EP00-B'], 1: ['EP01'], 2: ['EP02'], 3: ['EP03'], 4: ['EP04'], 5: ['EP05'], 6: ['EP06'], 7: ['EP07'], 8: ['EP08'] };
 const TOTAL_FILMS = DOCS.length + CULT.length;
+/* ── native culture tab data: 10 EPs · 1-line summary · visual bar · copy words · quick checks ── */
+const CULT_X = [{"ep": "EP00-A", "grp": "nation", "rg": ["전국 공통", "Nationwide"], "ttl": ["전역 생존·예절·식당 계급·교통", "Nationwide — survival, etiquette, restaurant tiers"], "sum": ["식당 간판·계산·카페·로톤다만 알면 첫날 통과", "Signage, bill, bar and roundabout — enough for day one"], "ch": [["00:24", 24, "거리", "Streets"], ["02:09", 129, "식당", "Restaurants"], ["03:52", 232, "계산", "Bill & tip"], ["05:22", 322, "카페", "Café"], ["05:58", 358, "교통", "Transport"]], "bar": {"k": "ratio", "bars": [{"l": ["AL BANCO · 서서", "AL BANCO · standing"], "v": "×1", "w": 34}, {"l": ["AL TAVOLO · 앉아서", "AL TAVOLO · seated"], "v": "×2–3", "w": 100}], "cap": ["카페 가격 — 서서 마시면 ×1", "Bar price — standing ×1"]}, "words": [{"it": "Il conto, per favore", "ko": ["계산서", "the bill"], "h": ["요청할 때 갖고 옴", "asked for, not brought"]}, {"it": "Fare la scarpetta", "ko": ["빵으로 소스", "bread for the sauce"], "h": ["트라토리아선 찬사", "praised at a trattoria"]}, {"it": "Coperto", "ko": ["€1~3 자릿세", "€1–3 cover charge"], "h": ["팁 아님 · 1인", "not a tip · per person"]}, {"it": "Mancia", "ko": ["팁", "tip"], "h": ["의무 아님 · €1~5", "optional · €1–5"]}, {"it": "Buongiorno", "ko": ["안녕하세요", "good morning"], "h": ["들어갈 때 (오전)", "on entering, morning"]}, {"it": "Prego", "ko": ["천만에요", "you're welcome"], "h": ["어서 오세요도 같은 말", "also means come in"]}], "qk": [["🟢 초록 십자등=야간 약국", "Green cross = pharmacy"], ["🚌 검은 T=버스표·우표", "Black T = bus tickets"], ["🚗 로톤다 회전차 우선", "Roundabout: circling car first"]]}, {"ep": "EP00-B", "grp": "nation", "rg": ["전국 공통", "Nationwide"], "ttl": ["마트·정육·채소·쌀·치즈 번역기", "Market, butcher, veg, rice & cheese"], "sum": ["etto(100g) 주문·부위별 조리법·라벨 읽기", "Order by etto (100g), cut by cut, read labels"], "ch": [["00:41", 41, "입구", "Entrance"], ["02:25", 145, "정육", "Butcher"], ["04:26", 266, "쌀", "Rice"], ["05:38", 338, "채소", "Veg"], ["06:49", 409, "치즈", "Cheese"]], "bar": {"k": "ratio", "bars": [{"l": ["센 불 · 짧게 (2cm)", "High heat · short (2cm)"], "v": "구이", "w": 22}, {"l": ["뭉근 · 오래", "Low & slow"], "v": "1~3시간", "w": 100}], "cap": ["콘트로필레토·코스티네 — 부위별 조리법", "Controfiletto vs costine — cut by cut"]}, "words": [{"it": "Un etto di…", "ko": ["100g", "100 g"], "h": ["due etti = 200g", "due etti = 200 g"]}, {"it": "Controfiletto", "ko": ["채끝·등심", "sirloin / ribeye"], "h": ["2cm · 센 불 짧게", "2 cm · high heat, short"]}, {"it": "Costine", "ko": ["등갈비", "spare ribs"], "h": ["뭉근 1~3시간", "low & slow 1–3h"]}, {"it": "Pecorino Romano", "ko": ["양젖 경성 치즈", "sheep's hard cheese"], "h": ["소금 4.7g/100g", "salt 4.7 g/100 g"]}, {"it": "Cavolo nero", "ko": ["흑배추", "Tuscan kale"], "h": ["줄기째 볶음·수프", "stems too — sauté, soup"]}, {"it": "Salsiccia", "ko": ["살시차", "Italian sausage"], "h": ["회향 씨 = 남부식", "fennel seed = southern"]}], "qk": [["🥬 비닐장갑 → 저울 라벨", "Glove → weigh → label"], ["🟡 노란 offerta=할인", "Yellow offerta = sale"], ["🛍️ 봉지 €0.10~", "Bag €0.10–"]]}, {"ep": "EP01", "grp": "region", "rg": ["토스카나 · 오르비에토·시에나", "Tuscany · Orvieto & Siena"], "ttl": ["콘트라다·무염 빵·친타 세네세", "Contrada, saltless bread, Cinta Senese"], "sum": ["무염 빵엔 짠 살루미, 피엔차 치즈와 피치", "Saltless bread with salty salumi, pecorino & pici"], "ch": [["00:35", 35, "콘트라다", "Contrada"], ["01:49", 109, "말투", "Tone"], ["02:57", 177, "오르비에토", "Orvieto"], ["04:44", 284, "무염빵", "Bread"], ["06:15", 375, "친타", "Cinta Senese"]], "bar": {"k": "scale", "title": ["Pecorino di Pienza — 숙성", "Pecorino di Pienza — ageing"], "stops": [{"p": 0, "v": "fresco", "l": ["부드럽고 담백", "soft & mild"]}, {"p": 100, "v": "stagionato", "l": ["단단하고 짭조름", "firm & salty"]}], "cap": ["부드럽고 담백 ↔ 단단하고 짭조름", "Soft & mild ↔ firm & salty"]}, "words": [{"it": "Pane sciocco", "ko": ["무염 빵", "saltless bread"], "h": ["짠 살루미·페코리노와", "with salty salumi & pecorino"]}, {"it": "Pecorino di Pienza", "ko": ["피엔차 치즈", "Pienza pecorino"], "h": ["fresco vs stagionato", "fresco vs stagionato"]}, {"it": "Cinta Senese", "ko": ["검은 돼지", "black pig"], "h": ["아리스타·코파·코스티네", "arista, coppa, costine"]}, {"it": "Pici", "ko": ["손 꼬임 면", "hand-rolled pasta"], "h": ["굵고 쫄깃", "thick & chewy"]}, {"it": "Fagioli zolfino", "ko": ["토스카나 콩", "Tuscan bean"], "h": ["3~4시간 끓이면 크리미", "3–4h boil → creamy"]}, {"it": "Contrada", "ko": ["콘트라다", "contrada"], "h": ["17개 동네 평생 소속", "17 districts, for life"]}], "qk": [["🏇 17개 콘트라다 평생 소속", "17 contrade, for life"], ["⛪ 팔리오 땐 남의 색 금지", "Palio: skip other colours"], ["🧥 겨울엔 울 코트", "Winter: wool coat"]]}, {"ep": "EP02", "grp": "region", "rg": ["피렌체", "Florence"], "ttl": ["올트라르노 공방·와인 창·정육점", "Oltrarno workshops, wine windows, butcher"], "sum": ["진짜 공방은 작업대에 도구가 보인다 · 비스테카", "A real workshop shows tools · bistecca alla fiorentina"], "ch": [["00:29", 29, "공방", "Workshops"], ["02:15", 135, "와인창", "Wine windows"], ["03:42", 222, "비스테카", "Bistecca"], ["05:35", 335, "살루미", "Salumi"], ["06:32", 392, "채소", "Veg"]], "bar": {"k": "ratio", "bars": [{"l": ["Fiorentina 두께", "Fiorentina thickness"], "v": "3–5cm", "w": 100}, {"l": ["콘트로필레토 두께", "Controfiletto thickness"], "v": "2–3cm", "w": 60}], "cap": ["비스테카는 kg당 €60~95 · 1kg↑", "Bistecca: €60–95/kg · 1kg+"]}, "words": [{"it": "Fiorentina", "ko": ["T본 스테이크", "T-bone steak"], "h": ["1kg↑ · 3~5cm · 핏기", "1kg+ · 3–5cm · rare"]}, {"it": "Tagliata", "ko": ["얇게 썬 스테이크", "sliced steak"], "h": ["구운 뒤 얇게 썰어 냄", "grilled, then sliced thin"]}, {"it": "Controfiletto", "ko": ["채끝·등심", "sirloin / ribeye"], "h": ["팬 구이 2~3cm", "pan-grill 2–3cm"]}, {"it": "Schiacciata", "ko": ["납작 포카차", "Tuscan flatbread"], "h": ["아침·간식", "breakfast, snack"]}, {"it": "Prosciutto Toscano", "ko": ["토스카나 햄", "Tuscan prosciutto"], "h": ["짠 편 → 무염 빵과", "salty → with saltless bread"]}, {"it": "Buchette del vino", "ko": ["와인 창", "wine windows"], "h": ["16세기 창구 · 180개", "16th-c. hatches · ~180"]}], "qk": [["🪟 부케테 델 비노 180개", "~180 wine windows"], ["🔨 작업대에 도구=현역 공방", "Tools on bench = working shop"], ["🚫 ZTL 골목 진입 금지", "No cars in ZTL lanes"]]}, {"ep": "EP03", "grp": "region", "rg": ["에밀리아 · 볼로냐·모데나", "Emilia · Bologna & Modena"], "ttl": ["62km 포르티치·모터 밸리·발사믹", "Porticoes, Motor Valley, balsamic"], "sum": ["포르티치 62km · 파르미지아노 18/24/36개월", "62 km of porticoes · Parmigiano 18/24/36 months"], "ch": [["00:32", 32, "포르티치", "Porticoes"], ["02:32", 152, "모터밸리", "Motor Valley"], ["03:58", 238, "치즈", "Cheese"], ["05:20", 320, "발사믹", "Balsamic"], ["06:39", 399, "잠포네", "Zampone"]], "bar": {"k": "scale", "title": ["Parmigiano Reggiano — mesi", "Parmigiano Reggiano — mesi"], "stops": [{"p": 0, "v": "18", "l": ["우유향", "milky"]}, {"p": 50, "v": "24", "l": ["균형", "balanced"]}, {"p": 100, "v": "30–36", "l": ["감칠맛·입자감", "umami, crystals"]}], "cap": ["숙성 기간이 맛을 바꾼다", "Months of ageing change the taste"]}, "words": [{"it": "Parmigiano Reggiano", "ko": ["파르미지아노", "Parmigiano"], "h": ["18 / 24 / 36 mesi", "18 / 24 / 36 mesi"]}, {"it": "Mortadella", "ko": ["모르타델라", "mortadella"], "h": ["피스타치오 든 것", "with pistachio"]}, {"it": "Aceto Balsamico", "ko": ["발사믹 식초", "balsamic vinegar"], "h": ["첫 줄 mosto d'uva", "first line: mosto d'uva"]}, {"it": "Prosciutto di Parma", "ko": ["파르마 햄", "Parma ham"], "h": ["달콤한 편", "on the sweet side"]}, {"it": "Zampone", "ko": ["잠포네", "stuffed trotter"], "h": ["겨울 별미 · 15~20분", "winter · precotto 15–20 min"]}, {"it": "Zucca Mantovana", "ko": ["만토바 호박", "Mantua pumpkin"], "h": ["수프·리소토·구이", "soup, risotto, roast"]}], "qk": [["☔ 우산 없이 62km 회랑", "62 km, umbrella-free in Jan"], ["🏎️ 모터밸리=정비·장인 가업", "Motor Valley = family craft"], ["🔍 발사믹=라벨 첫 줄 확인", "Balsamic: read first line"]]}, {"ep": "EP04", "grp": "region", "rg": ["아브루초 · 팔롬바로", "Abruzzo · Palombaro"], "ttl": ["펠릿 난로 산악 마을·아로스티치니", "Pellet-stove winter, arrosticini"], "sum": ["겨울 산악 리듬과 양꼬치 30~40g · 사프란 1g", "Mountain winter rhythm · 30–40g skewers · 1g saffron"], "ch": [["00:37", 37, "펠릿난로", "Pellet stove"], ["01:37", 97, "트란수만차", "Transhumance"], ["03:36", 216, "산악도로", "Roads"], ["04:32", 272, "아로스티치니", "Arrosticini"], ["05:52", 352, "키타라", "Chitarra"]], "bar": {"k": "ratio", "bars": [{"l": ["아로스티치니 1꼬치", "1 arrosticino"], "v": "30–40g", "w": 14}, {"l": ["1인 10꼬치↑", "10+ per person"], "v": "350g+", "w": 100}], "cap": ["20cm · 소금만 · 팬/그릴 OK", "20 cm · salt only · pan or grill"]}, "words": [{"it": "Arrosticini", "ko": ["양꼬치", "lamb skewers"], "h": ["30~40g · 소금만", "30–40g · salt only"]}, {"it": "Costine d'agnello", "ko": ["양갈비", "lamb ribs"], "h": ["소금·팬 구이", "salt, pan-grilled"]}, {"it": "Pasta alla chitarra", "ko": ["키타라 면", "chitarra pasta"], "h": ["굵은 달걀면", "thick egg pasta"]}, {"it": "Cicoria selvatica", "ko": ["야생 치커리", "wild chicory"], "h": ["데쳐 마늘·오일에 볶음", "blanch, sauté garlic & oil"]}, {"it": "Zafferano dell'Aquila", "ko": ["사프란", "saffron"], "h": ["1g = 꽃 20만 송이", "1g = 200,000 flowers"]}, {"it": "Montepulciano d'Abruzzo", "ko": ["레드 와인", "red wine"], "h": ["가성비 좋은 레드", "good-value red"]}], "qk": [["🔥 펠릿 난로=겨울 저녁 연기", "Pellet stoves = evening smoke"], ["⛓️ 카테네 아 보르도=체인", "Catene a bordo = carry chains"], ["🍝 일요일 점심 12–16시", "Sunday lunch 12–16"]]}, {"ep": "EP05", "grp": "region", "rg": ["풀리아 · 마테라", "Puglia & Matera"], "ttl": ["하얀 골목·트룰리·칼로 다진 살시차", "White lanes, trulli, knife-cut salsiccia"], "sum": ["생석회 흰 골목, 마른 돌 트룰리, 부라타 30분", "Limewashed lanes, dry-stone trulli, burrata in 30 min"], "ch": [["00:36", 36, "칼체", "Calce"], ["01:41", 101, "트룰리", "Trulli"], ["03:01", 181, "문밖의자", "Chairs"], ["04:13", 253, "살시차", "Salsiccia"], ["05:12", 312, "포르넬로", "Fornello"]], "bar": {"k": "ratio", "bars": [{"l": ["부라타 — 실온", "Burrata — room temp"], "v": "30분", "w": 8}, {"l": ["살시차 — 건조", "Salsiccia — cured"], "v": "3–4주", "w": 100}], "cap": ["부라타는 당일 신선 · 실온 30분 후 자르기", "Burrata: same-day, 30 min then cut"]}, "words": [{"it": "Salsiccia a punta di coltello", "ko": ["칼끝 살시차", "knife-cut salsiccia"], "h": ["dolce=안 매운 것", "dolce = not spicy"]}, {"it": "Burrata di Andria", "ko": ["부라타", "burrata"], "h": ["실온 30분 후 자르기", "30 min, then cut"]}, {"it": "Bombetta", "ko": ["봄베타", "bombetta"], "h": ["돼지 목살+치즈 숯불", "pork + cheese over coals"]}, {"it": "Cime di rapa", "ko": ["겨울 쓴맛 잎채소", "winter greens"], "h": ["마늘·페페론치노 볶음", "garlic & chilli sauté"]}, {"it": "Lampascioni", "ko": ["야생 알뿌리", "wild bulbs"], "h": ["1~2일 물에 담갔다 삶아", "soak 1–2 days, boil"]}, {"it": "Olio Coratina", "ko": ["코라티나 오일", "Coratina oil"], "h": ["매콤 쌉싸름 · 냉압착", "peppery · cold-pressed"]}], "qk": [["🤍 흰 골목=생석회 도포", "White lanes = limewash"], ["🪨 트룰리=마른 돌 이중벽", "Trulli: dry-stone double wall"], ["🔥 포르넬로 프론토=즉석 숯불", "Fornello pronto: grill on the spot"]]}, {"ep": "EP06", "grp": "region", "rg": ["아말피·소렌토", "Amalfi & Sorrento"], "ttl": ["절벽 돌담·커브 경적·콜라투라", "Stone walls, curve horns, colatura"], "sum": ["무레티 돌담·SS163 경적·멸치 액젓 9개월", "Muretti walls · SS163 horns · 9-month anchovy sauce"], "ch": [["00:35", 35, "무레티", "Muretti"], ["01:43", 103, "커브경적", "Horns"], ["02:56", 176, "카드놀이", "Cards"], ["03:53", 233, "콜라투라", "Colatura"], ["05:21", 321, "레몬", "Lemons"]], "bar": {"k": "stack", "parts": [{"l": ["Alici 멸치", "Alici · anchovy"], "v": "2", "w": 67}, {"l": ["Sale 천일염", "Sale · sea salt"], "v": "1", "w": 33}], "cap": ["콜라투라 — 9개월↑ 숙성 · 소금 ≥20g/100g", "Colatura — 9+ months · salt ≥20g/100g"]}, "words": [{"it": "Colatura di Alici", "ko": ["멸치 액젓", "anchovy sauce"], "h": ["9개월↑ · 몇 방울씩", "9+ months · by the drop"]}, {"it": "Orata", "ko": ["도미", "sea bream"], "h": ["흰살 · 통구이", "white fish · whole grilled"]}, {"it": "Spigola", "ko": ["농어", "sea bass"], "h": ["흰살 · 통구이", "white fish · whole grilled"]}, {"it": "Scarola", "ko": ["겨울 엔다이브", "winter endive"], "h": ["마늘·오일 볶음", "sauté garlic & oil"]}, {"it": "Provolone del Monaco", "ko": ["프로볼로네", "smoked provolone"], "h": ["6개월↑ 숙성", "aged 6+ months"]}, {"it": "Limone Sfusato", "ko": ["아말피 레몬", "Amalfi lemon"], "h": ["저장분 · 최고 3~7월", "stored · best Mar–Jul"]}], "qk": [["🪜 무레티=마른 돌 계단밭", "Muretti: dry-stone terraces"], ["📯 SS163 경적=내가 간다", "SS163 horn = coming through"], ["🃏 1월 비수기 바=40장 카드", "Off-season bar: 40-card game"]]}, {"ep": "EP07", "grp": "region", "rg": ["나폴리·캄파니아", "Naples & Campania"], "ttl": ["바소·프레세페·손짓·카페 소스페소", "Bassi, presepe, gestures, caffè sospeso"], "sum": ["골목이 거실인 나폴리 · 미리 사두는 커피", "Naples where the lane is the living room · coffee on hold"], "ch": [["00:34", 34, "바소", "Bassi"], ["01:42", 102, "프레세페", "Presepe"], ["02:48", 168, "소스페소", "Sospeso"], ["04:00", 240, "프리아렐리", "Friarielli"], ["05:18", 318, "모차렐라", "Mozzarella"]], "bar": {"k": "gauge", "l": ["Pomodorino del Piennolo — 보존", "Pomodorino del Piennolo — kept"], "v": "7–8 / 12개월", "w": 63, "cap": ["여름 수확 → 매달아 겨울까지", "Picked in summer, hung until winter"]}, "words": [{"it": "Caffè sospeso", "ko": ["미리 사둔 커피", "coffee on hold"], "h": ["커피 한 잔의 규칙", "the rule of one coffee"]}, {"it": "Salsiccia e Friarielli", "ko": ["살시차+프리아렐리", "sausage & friarielli"], "h": ["겨울 브로콜리 라베", "winter broccoli rabe"]}, {"it": "Tracchie", "ko": ["나폴리 등갈비", "Neapolitan ribs"], "h": ["토마토 라구 3시간↑", "tomato ragù 3+ hours"]}, {"it": "Scamorza affumicata", "ko": ["훈연 스카모르차", "smoked scamorza"], "h": ["두껍게 썰어 팬 구이", "thick slices, pan-grilled"]}, {"it": "Pomodorino del Piennolo", "ko": ["피엔놀로 토마토", "Piennolo tomato"], "h": ["매달아 7~8개월 보존", "hung 7–8 months"]}, {"it": "Mozzarella di Bufala", "ko": ["물소 모차렐라", "buffalo mozzarella"], "h": ["당일 · 물째 보관", "same day · keep in its water"]}], "qk": [["🏠 바소 1층집·파나로 바구니", "Bassi: ground-floor rooms, basket on a rope"], ["🎭 프레세페 인형=정치 풍자", "Presepe figures = satire"], ["🗣️ 큰 목소리·손짓=친밀함", "Loud voices & hands = warmth"]]}, {"ep": "EP08", "grp": "region", "rg": ["로마·바티칸", "Rome & Vatican"], "ttl": ["나소네·고양이 보호법·귀국 검역", "Nasoni, cat law, return quarantine"], "sum": ["무료 식수대 3천 곳 · 법 281호 · 치즈 5kg", "3,000 free fountains · law 281/1991 · 5 kg cheese"], "ch": [["00:41", 41, "나소네", "Nasoni"], ["02:03", 123, "고양이법", "Cat law"], ["03:01", 181, "바티칸", "Vatican"], ["04:16", 256, "푼타렐레", "Puntarelle"], ["05:44", 344, "아바키오", "Abbacchio"], ["06:52", 412, "검역", "Quarantine"]], "bar": {"k": "ratio", "bars": [{"l": ["육류·살루미 VIETATO", "Meat & salumi — VIETATO"], "v": "0", "w": 0, "z": 1}, {"l": ["경성 치즈 CONSENTITO", "Hard cheese — CONSENTITO"], "v": "5kg/인", "w": 100}], "cap": ["신고 후 5kg · 미신고 과태료 최대 1,000만 원", "Declare → 5 kg · unreported fine up to ₩10M"]}, "words": [{"it": "Puntarelle", "ko": ["겨울 치커리", "winter chicory"], "h": ["11~3월 · 얼음물에", "Nov–Mar · into iced water"]}, {"it": "Guanciale", "ko": ["돼지 볼살", "pork cheek"], "h": ["귀국 반입 불가", "no bringing it home"]}, {"it": "Abbacchio Romano", "ko": ["어린 양고기", "young lamb"], "h": ["28~40일 · 갈비 구이", "28–40 days · ribs on coals"]}, {"it": "Coda alla vaccinara", "ko": ["소꼬리 조림", "oxtail stew"], "h": ["도축장 일꾼의 요리", "butchers' fifth quarter"]}, {"it": "Carciofo Romanesco", "ko": ["로마 아티초크", "Roman artichoke"], "h": ["2~5월 제철", "Feb–May in season"]}, {"it": "Porchetta", "ko": ["통돼지 구이", "roast pork"], "h": ["파니니로", "in a panino"]}], "qk": [["⛲ 나소네 도심 200곳+", "Nasoni: 200+ in the centre"], ["🐈 법 281호=길고양이 보호", "Law 281/1991: cat colonies"], ["🪨 산피에트리니=젖으면 미끄럼", "Sampietrini: slippery when wet"]]}];
+
 function cultForStage(si){ return (CULT_BY_STAGE[si] || []).map(e => CULT_BY_EP[e]).filter(Boolean); }
 const cvRegion = c => LANG === 'en' ? c.regionEn : c.region;
 const cvName = c => LANG === 'en' ? c.tEn : c.t;
@@ -880,7 +958,7 @@ function cvCardHTML(c){
     + '<div class="cv-body"><div class="cv-t">' + esc(cvName(c)) + '</div>'
     + '<div class="cv-sub">' + esc(c.ep + ' · ' + cvRegion(c) + ' · ' + c.dur) + '</div>'
     + '<div class="cv-acts"><a class="cv-open" href="https://youtu.be/' + c.vid + '" target="_blank" rel="noopener">' + esc(tr('YouTube 앱에서 열기', 'Open in YouTube app')) + ' ↗</a>'
-    + '<a class="cv-open" href="../hist27-9o3tj3dj/culture.html' + c.hash + '" target="_blank" rel="noopener">' + esc(tr('대본·치트시트', 'Script & cheat sheet')) + ' ↗</a></div></div></article>';
+    + '<button type="button" class="cv-open cv-openb" data-goculture-ep="' + c.ep + '">' + esc(tr('문화 탭에서 보기', 'Open in Culture tab')) + ' →</button></div></div></article>';
 }
 function cvRowHTML(c){
   return '<div class="cvideo" data-cv="' + c.ep + '">'
@@ -890,6 +968,7 @@ function cvRowHTML(c){
     + '<span class="cv-s">' + esc(cvRegion(c)) + '</span></span>'
     + '<span class="cv-d">' + esc(c.dur) + '</span></button>'
     + cvFacHTML(c)
+    + '<div class="cv-foot"><button type="button" class="cv-open cv-openb" data-goculture-ep="' + c.ep + '">' + esc(tr('핵심 카드 보기', 'Key card')) + ' →</button></div>'
     + '</div>';
 }
 function toggleCultureRow(btn){
@@ -901,6 +980,137 @@ function toggleCultureRow(btn){
   btn.setAttribute('aria-expanded', 'true');
   mountVideo(fr);
   setTimeout(() => { try { fr.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 80);
+}
+/* ── native culture tab (cvx) · visual cards · no prose, no external moves ── */
+let CULT_FILTER = 'all';
+let CULT_JUMP = null;
+const CULT_X_BY_EP = (() => { const m = {}; CULT_X.forEach(x => { m[x.ep] = x; }); return m; })();
+const cxL = a => Array.isArray(a) ? (LANG === 'en' ? a[1] : a[0]) : a;
+
+function cvxBarHTML(b){
+  if (!b) return '';
+  if (b.k === 'ratio'){
+    return '<div class="cvx-bar" data-bark="ratio">' + b.bars.map(x =>
+      '<div class="cb-row"><span class="cb-l">' + esc(cxL(x.l)) + '</span><span class="cb-v">' + esc(x.v) + '</span></div>'
+      + '<div class="cb-track' + (x.z ? ' zero' : '') + '" data-w="' + x.w + '"><i style="width:' + x.w + '%"></i></div>').join('')
+      + (b.cap ? '<div class="cb-cap">' + esc(cxL(b.cap)) + '</div>' : '') + '</div>';
+  }
+  if (b.k === 'scale'){
+    return '<div class="cvx-bar" data-bark="scale">'
+      + '<div class="cb-row"><span class="cb-l">' + esc(cxL(b.title)) + '</span></div>'
+      + '<div class="cb-stops">' + b.stops.map(s => '<div class="cb-stop" style="left:' + s.p + '%"><b>' + esc(s.v) + '</b><span>' + esc(cxL(s.l)) + '</span></div>').join('') + '</div>'
+      + '<div class="cb-scale"></div>'
+      + (b.cap ? '<div class="cb-cap">' + esc(cxL(b.cap)) + '</div>' : '') + '</div>';
+  }
+  if (b.k === 'stack'){
+    return '<div class="cvx-bar" data-bark="stack">'
+      + '<div class="cb-stack">' + b.parts.map(p => '<i style="width:' + p.w + '%"></i>').join('') + '</div>'
+      + '<div class="cb-legend">' + b.parts.map(p => '<span><i></i>' + esc(cxL(p.l)) + ' <b>' + esc(p.v) + '</b></span>').join('') + '</div>'
+      + (b.cap ? '<div class="cb-cap">' + esc(cxL(b.cap)) + '</div>' : '') + '</div>';
+  }
+  return '<div class="cvx-bar" data-bark="gauge">'
+    + '<div class="cb-row"><span class="cb-l">' + esc(cxL(b.l)) + '</span><span class="cb-v">' + esc(b.v) + '</span></div>'
+    + '<div class="cb-track"><i style="width:' + b.w + '%"></i></div>'
+    + (b.cap ? '<div class="cb-cap">' + esc(cxL(b.cap)) + '</div>' : '') + '</div>';
+}
+
+function cvxCardHTML(x){
+  const c = CULT_BY_EP[x.ep] || {};
+  const vid = c.vid || '';
+  let h = '<article class="cvx-card" data-cvx="' + esc(x.ep) + '" data-grp="' + esc(x.grp) + '">';
+  h += '<div class="v3d-frame cvx-frame" data-vid="' + esc(vid) + '" data-yt="' + esc(vid) + '" data-vtitle="' + esc(c.title || x.ep) + '">'
+    + '<button type="button" class="v3d-fac cvx-fac" data-cvxplay="' + esc(x.ep) + '" aria-label="' + esc(tr('재생', 'Play') + ' — ' + x.ep + ' ' + cxL(x.ttl)) + '">'
+    + '<img class="v3d-th" src="' + YT_TH(vid) + '" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + YT_TH_FB(vid) + '\'">'
+    + '<span class="v3d-tag">' + esc(tr('문화', 'Culture') + ' · ' + x.ep) + '</span>'
+    + '<span class="v3d-dur">' + esc(c.dur || '') + '</span>'
+    + '<span class="v3d-play"><i aria-hidden="true">▶</i><span>' + esc(tr('재생', 'Play')) + '</span></span>'
+    + '</button></div>';
+  h += '<div class="cvx-body">';
+  h += '<div class="cvx-head"><span class="cvx-ep">' + esc(x.ep) + '</span><span class="cvx-reg">' + esc(cxL(x.rg)) + '</span><span class="cvx-dur">' + esc(c.dur || '') + '</span></div>';
+  h += '<div class="cvx-t">' + esc(cxL(x.ttl)) + '</div>';
+  h += '<div class="cvx-s">' + esc(cxL(x.sum)) + '</div>';
+  h += '<div class="cvx-ch" role="group" aria-label="' + esc(tr('챕터 이동', 'Chapters')) + '">' + x.ch.map(ch =>
+    '<button type="button" class="cch" data-csec="' + ch[1] + '" data-ct="' + esc(ch[0]) + '" aria-pressed="false"><b>' + esc(ch[0]) + '</b>' + esc(cxL([ch[2], ch[3]])) + '</button>').join('') + '</div>';
+  h += cvxBarHTML(x.bar);
+  h += '<div class="cvx-words">' + x.words.map(w =>
+    '<button type="button" class="wchip" data-wcopy="' + esc(w.it) + '" aria-label="' + esc(tr('복사', 'Copy') + ': ' + w.it) + '"><b>' + esc(w.it) + '</b><span class="wm">' + esc(cxL(w.ko)) + '</span><em>' + esc(cxL(w.h)) + '</em><i class="wcp" aria-hidden="true">✓</i></button>').join('') + '</div>';
+  h += '<div class="cvx-qks">' + x.qk.map(q => '<span class="qk">' + esc(cxL(q)) + '</span>').join('') + '</div>';
+  h += '</div></article>';
+  return h;
+}
+
+function renderCulture(){
+  const tot = CULT_X.length;
+  const nn = CULT_X.filter(x => x.grp === 'nation').length;
+  const fl = [['all', tr('전체', 'All'), tot], ['nation', tr('전국', 'Nationwide'), nn], ['region', tr('권역', 'Regional'), tot - nn]];
+  let h = '<div class="cvx-top">';
+  h += '<div class="cvx-filters" role="group" aria-label="' + esc(tr('필터', 'Filter')) + '">'
+    + fl.map(f => '<button type="button" class="chip2' + (CULT_FILTER === f[0] ? ' on' : '') + '" data-cvf="' + f[0] + '" aria-pressed="' + (CULT_FILTER === f[0]) + '">' + esc(f[1]) + ' <b>' + f[2] + '</b></button>').join('')
+    + '<a class="cvx-pl" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('재생목록', 'Playlist')) + ' ↗</a></div>';
+  const nowEps = STATE.stage !== null ? (CULT_BY_STAGE[STATE.stage] || []) : [];
+  if (nowEps.length){
+    const s = STAGES[STATE.stage];
+    h += '<div class="cvx-now"><span class="cnow-l">📍 ' + esc(tr('지금 구간', 'Now')) + (s ? ' · ' + esc(s.num) : '') + '</span>'
+      + nowEps.map(ep => '<button type="button" class="cnow" data-cvjump="' + ep + '">' + esc(ep) + ' ↓</button>').join('') + '</div>';
+  }
+  h += '</div>';
+  h += '<div class="cvx-list" id="cvxList">' + CULT_X.map(cvxCardHTML).join('') + '</div>';
+  return h;
+}
+function applyCultureFilter(){
+  const list = document.getElementById('cvxList'); if (!list) return;
+  $$('.cvx-card', list).forEach(c => { c.hidden = !(CULT_FILTER === 'all' || c.dataset.grp === CULT_FILTER); });
+  $$('#drBody [data-cvf]').forEach(b => { const on = b.dataset.cvf === CULT_FILTER; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+}
+function jumpCulture(ep, instant){
+  const x = CULT_X_BY_EP[ep]; if (!x) return;
+  if (CULT_FILTER !== 'all' && x.grp !== CULT_FILTER){ CULT_FILTER = 'all'; applyCultureFilter(); }
+  const el = document.querySelector('.cvx-card[data-cvx="' + ep + '"]'); if (!el) return;
+  const go = () => { try { el.scrollIntoView({ block: 'start', behavior: (instant || REDUCE) ? 'auto' : 'smooth' }); } catch (e) {} };
+  if (instant) requestAnimationFrame(go); else go();
+}
+function bindCulture(){
+  applyCultureFilter();
+  if (CULT_JUMP){ const ep = CULT_JUMP; CULT_JUMP = null; jumpCulture(ep, true); }
+}
+function playCultureFacade(btn){
+  const card = btn.closest('.cvx-card'); if (!card) return;
+  const fr = card.querySelector('.cvx-frame'); if (!fr) return;
+  $$('.cch', card).forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  fr.dataset.start = '';
+  stopAudio(); unmountFrame(fr); mountVideo(fr);
+  try { fr.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+function playCultureChapter(btn){
+  const card = btn.closest('.cvx-card'); if (!card) return;
+  const fr = card.querySelector('.cvx-frame'); if (!fr) return;
+  const sec = String(btn.dataset.csec || '0');
+  const want = sec === '0' ? '' : sec;
+  const same = !!fr.querySelector('iframe') && (fr.dataset.start || '') === want;
+  $$('.cch', card).forEach(b => { const on = (b === btn) && !same; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  if (same){ unmountFrame(fr); return; }
+  fr.dataset.start = want;
+  stopAudio(); unmountFrame(fr); mountVideo(fr);
+  try { fr.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+const WORD_TIMERS = new WeakMap();
+async function copyWord(btn){
+  const text = btn.dataset.wcopy || '';
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+  if (!ok){
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy'); ta.remove();
+    } catch (e) { ok = false; }
+  }
+  if (!ok){ showToast(tr('복사가 막혀 있습니다', 'Copy is blocked')); return; }
+  showToast(tr('복사됨 ✓', 'Copied ✓'), 1200);
+  btn.classList.add('copied'); btn.dataset.copied = '1';
+  clearTimeout(WORD_TIMERS.get(btn));
+  WORD_TIMERS.set(btn, setTimeout(() => { btn.classList.remove('copied'); delete btn.dataset.copied; }, 1200));
 }
 function audBtnHTML(v){
   return '<button type="button" class="v3d-aud" data-aplay="' + v.id + '" data-adur="' + fmtS(v.d) + '" aria-label="' + esc(tr('오디오만 듣기', 'Audio only') + ' — ' + v.t) + '">'
@@ -1012,7 +1222,8 @@ function mountVideo(f){
   $$('.v3d-frame').forEach(x => { if (x !== f) unmountFrame(x); });
   if (DOC_AUDIO_EL && !DOC_AUDIO_EL.paused) DOC_AUDIO_EL.pause();
   const ifr = document.createElement('iframe');
-  ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.vid + '?autoplay=1&rel=0';
+  ifr.src = 'https://www.youtube-nocookie.com/embed/' + f.dataset.vid + '?autoplay=1&rel=0' + (f.dataset.start ? '&start=' + encodeURIComponent(f.dataset.start) : '');
+  ifr.dataset.start = f.dataset.start || '';
   ifr.title = f.dataset.vtitle || 'History film';
   ifr.dataset.yt = f.dataset.vid;
   ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
@@ -1539,7 +1750,7 @@ function applyKoOnly(){
 }
 const STATIC_TXT = {
   tabItin: ['일정', 'Itinerary'], tabStays: ['숙소', 'Stays'], tabFood: ['먹거리', 'Food'], tabPass: ['항공·차', 'Flights'], tabOverview: ['총람', 'Overview'],
-  pillCultureTx: ['문화', 'Culture'],
+  tabCulture: ['문화', 'Culture'],
   actItin: ['↑ 일정 전체', '↑ Full itinerary'], actCopy: ['주소 복사', 'Copy address'], dockDirLbl: ['길찾기', 'Directions']
 };
 function applyStatic(){
@@ -1588,10 +1799,10 @@ function setLang(lang){
 
 /* ── copy + toast + lightbox ── */
 let toastTimer = 0;
-function showToast(msg){
+function showToast(msg, ms){
   const t = document.getElementById('toast'); if (!t) return;
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1700);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 1700);
 }
 async function copyText(text, label){
   let ok = false;
@@ -1801,11 +2012,11 @@ function renderPass(){
 }
 
 function renderOverview(){
-  let h = '<div class="acts-row" style="padding:2px 4px 4px"><button type="button" class="act2 solid" data-ovall="1">' + tr('지도 전체 보기', 'Show full map') + ' ↗</button><button type="button" class="act2" data-gostage="0">' + tr('00 출국부터', 'From 00 Departure') + '</button><a class="act2" href="../hist27-9o3tj3dj/culture.html">' + esc(tr('문화 도슨트', 'Culture docent')) + ' ↗</a></div>';
+  let h = '<div class="acts-row" style="padding:2px 4px 4px"><button type="button" class="act2 solid" data-ovall="1">' + tr('지도 전체 보기', 'Show full map') + ' ↗</button><button type="button" class="act2" data-gostage="0">' + tr('00 출국부터', 'From 00 Departure') + '</button><button type="button" class="act2" data-goculture="1">' + esc(tr('문화 탭', 'Culture tab')) + '</button></div>';
   const d3s = DOCS.filter(d => d.fmt === '3d');
   h += '<div class="dr-h">🎬 ' + esc(tr('통합 영상 총람', 'All films')) + ' · ' + esc(tr('총 ' + TOTAL_FILMS + '편 완비', TOTAL_FILMS + ' films complete')) + '</div>';
   h += '<p class="d3-lede cv-total">' + esc(tr('역사 49편 + 문화 10편 = 총 59편 완비 — 역사 영상 49편(3D 다큐 8 + 아카이벌 41)과 문화 도슨트 10편이 모두 이 화면에서 재생됩니다. 유튜브 일부공개 재생목록 2종: 역사 PLGU5U-502NK0 · 문화 PLASEaQrOdF6M', 'History 49 + Culture 10 = 59 films complete — 49 history films (8 3D docs + 41 archival) and 10 culture docents play right here. YouTube unlisted playlists: history PLGU5U-502NK0 · culture PLASEaQrOdF6M')) + '</p>';
-  h += '<div class="ovjump" role="group" aria-label="' + esc(tr('영상 바로가기', 'Film shortcuts')) + '"><button type="button" class="act2" data-ovjump="hist">' + esc(tr('역사 ' + DOCS.length + '편 ↓', 'History ' + DOCS.length + ' ↓')) + '</button><button type="button" class="act2" data-ovjump="cult">' + esc(tr('문화 ' + CULT.length + '편 ↓', 'Culture ' + CULT.length + ' ↓')) + '</button><a class="act2 solid" href="../hist27-9o3tj3dj/culture.html">' + esc(tr('문화 도슨트 전문·치트시트', 'Culture docent scripts & cheat sheet')) + ' ↗</a></div>';
+  h += '<div class="ovjump" role="group" aria-label="' + esc(tr('영상 바로가기', 'Film shortcuts')) + '"><button type="button" class="act2" data-ovjump="hist">' + esc(tr('역사 ' + DOCS.length + '편 ↓', 'History ' + DOCS.length + ' ↓')) + '</button><button type="button" class="act2" data-ovjump="cult">' + esc(tr('문화 ' + CULT.length + '편 ↓', 'Culture ' + CULT.length + ' ↓')) + '</button><button type="button" class="act2 solid" data-goculture="1">📖 ' + esc(tr('문화 탭 열기', 'Open Culture tab')) + '</button></div>';
   h += '<div class="dr-h" id="ovHist">🎬 ' + esc(tr('역사 영상', 'History films')) + ' · ' + DOCS.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
   h += '<p class="d3-lede">' + esc(tr('49편 · 전편 영상 완비 — 3D 다큐 8편 + 아카이벌 영상 41편 · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', '49 films, all on video — 8 3D docs + 41 archival films · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
   h += '<div class="d3-grid">' + d3s.map(v => videoCardHTML(v, true)).join('') + '</div>';
@@ -1821,7 +2032,7 @@ function renderOverview(){
   h += '<div class="dr-h" id="ovCult">🎬 ' + esc(tr('문화 도슨트', 'Culture docents')) + ' · ' + CULT.length + esc(tr('편', '')) + ' · ' + esc(tr('전편 영상 완비', 'all on video')) + '</div>';
   h += '<p class="d3-lede">' + esc(tr('문화 도슨트 10편 — 전국 공통 2편(EP00-A·B) + 권역 8편(EP01–EP08) · 유튜브 일부공개. ▶를 누르면 이 화면에서 바로 재생됩니다.', 'Culture docents — 2 nationwide (EP00-A/B) + 8 regional (EP01–EP08) · unlisted on YouTube. Press ▶ to play right here.')) + '</p>';
   h += '<div class="cv-grid">' + CULT.map(c => cvCardHTML(c)).join('') + '</div>';
-  h += '<div class="acts-row" style="padding:9px 2px 2px"><a class="act2 solid" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('문화 도슨트 재생목록 전체 열기 (PLASEaQrOdF6M)', 'Open culture playlist (PLASEaQrOdF6M)')) + ' ↗</a><a class="act2" href="../hist27-9o3tj3dj/culture.html" target="_blank" rel="noopener">📖 ' + esc(tr('문화 도슨트 원문·치트시트 (culture.html)', 'Culture docent scripts & cheat sheet')) + ' ↗</a></div>';
+  h += '<div class="acts-row" style="padding:9px 2px 2px"><a class="act2 solid" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ ' + esc(tr('문화 도슨트 재생목록 전체 열기 (PLASEaQrOdF6M)', 'Open culture playlist (PLASEaQrOdF6M)')) + ' ↗</a><button type="button" class="act2" data-goculture="1">📖 ' + esc(tr('문화 탭 열기', 'Open Culture tab')) + '</button></div>';
   h += '<div class="dr-h">' + tr('구간 요약', 'Route summary') + '</div><div class="ledger">';
   LEDGER.forEach(r => {
     h += '<button type="button" class="lrow" data-ovstage="' + parseInt(r[0], 10) + '"><span class="ln">' + esc(r[0]) + '</span><span class="lt"><b>' + esc(r[1]) + '</b><span class="ls">' + esc(r[3]) + '</span></span><span class="lb">' + esc(r[2]) + '</span></button>';
@@ -1865,6 +2076,7 @@ const DRAWERS = {
   food: { title: () => tr('먹거리', 'Food'), sub: () => (LANG === 'en' ? FOOD_CARDS.length + ' picks' : '큐레이션 ' + FOOD_CARDS.length + '가지'), render: renderFood, after: applyFood },
   pass: { title: () => tr('항공·차', 'Flights·Car'), sub: () => (LANG === 'en' ? '4 flights · car · parking' : '항공 4편 · 렌터카 · 주차'), render: renderPass },
   overview: { title: () => tr('총람', 'Overview'), sub: () => (LANG === 'en' ? '00–08 · 16 nights · 17 days' : '00–08 · 16박 17일'), render: renderOverview },
+  culture: { title: () => tr('문화', 'Culture'), sub: () => (LANG === 'en' ? '10 films · 2 nationwide · 8 regional' : '10편 · 전국 2 · 권역 8'), render: renderCulture, after: bindCulture },
   place: { title: () => { const p = PLACES[STATE.mediaPlace] || {}; return p.n || tr('미디어', 'Media'); },
     sub: () => { const sc = scenesForPlace(STATE.mediaPlace); if (!sc.length) return ''; const n3 = sc.filter(x => x.fmt === '3d').length, na = sc.length - n3;
       const bits = []; if (n3) bits.push('3D ' + n3); if (na) bits.push(tr('아카이벌 ', 'archival ') + na);
@@ -1912,6 +2124,12 @@ function bindEvents(){
     selectStage(+b.dataset.s);
   });
   document.addEventListener('click', e => {
+    const wc = e.target.closest('[data-wcopy]');
+    if (wc){ copyWord(wc); return; }
+    const cf = e.target.closest('[data-cvxplay]');
+    if (cf){ playCultureFacade(cf); return; }
+    const cch = e.target.closest('.cch');
+    if (cch){ playCultureChapter(cch); return; }
     const cp = e.target.closest('[data-copy]');
     if (cp){ copyText(cp.dataset.copy, cp.dataset.clabel || ''); return; }
     const lg = e.target.closest('[data-lang]');
@@ -1947,6 +2165,14 @@ function bindEvents(){
     if (ds.jump !== undefined){ jumpStage(+ds.jump); return; }
     if (ds.fg !== undefined){ foodG = ds.fg; fillDrawer('food'); return; }
     if (ds.fs !== undefined){ foodS = ds.fs; fillDrawer('food'); return; }
+  });
+  drBody.addEventListener('click', e => {
+    const cvf = e.target.closest('[data-cvf]');
+    if (cvf){ CULT_FILTER = cvf.dataset.cvf; applyCultureFilter(); return; }
+    const cjp = e.target.closest('[data-cvjump]');
+    if (cjp){ jumpCulture(cjp.dataset.cvjump); return; }
+    const gcx = e.target.closest('[data-goculture],[data-goculture-ep]');
+    if (gcx){ const ep = gcx.dataset.gocultureEp || null; if (ep) CULT_JUMP = ep; openDrawer('culture'); return; }
   });
   document.getElementById('drClose').addEventListener('click', closeDrawer);
   document.getElementById('scrim').addEventListener('click', closeDrawer);
@@ -2015,6 +2241,8 @@ window.__QA = {
   selectStage: i => selectStage(i),
   openDrawer: n => openDrawer(n),
   openPlaceMedia: k => openPlaceMedia(k),
+  cultureTab: () => ({ filter: CULT_FILTER, cards: $$('.cvx-card').length, shown: $$('.cvx-card').filter(c => !c.hidden).length, iframes: $$('.cvx-frame iframe').length, src: (() => { const f = $('.cvx-frame iframe'); return f ? f.getAttribute('src') : null; })() }),
+  openCulture: ep => { if (ep) CULT_JUMP = ep; openDrawer('culture'); },
   closeDrawer: () => closeDrawer(),
   goOverview: () => goOverview()
 };
