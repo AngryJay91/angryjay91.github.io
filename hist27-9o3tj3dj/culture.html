@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트 v2</title>
-<meta name="description" content="이탈리아 2027 2층 문화 도슨트 v2 — 전국 공통 2편 + 권역 8편, 생활 문화 50% + 마트·정육·채소 50%, 10개 에피소드 ElevenLabs용 구어체 나레이션 + 아카이벌 비주얼.">
+<title>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트 — 영상 10편</title>
+<meta name="description" content="이탈리아 2027 2층 문화 도슨트 v2 — 전국 공통 2편 + 권역 8편, 생활 문화 50% + 마트·정육·채소 50%, 10개 에피소드 YouTube 문화 도슨트 영상 10편(일부 공개) + ElevenLabs 구어체 나레이션(v2 대본 음성) + 아카이벌 비주얼.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -351,11 +351,58 @@
     .toc-drawer { width: 400px; max-width: 400px; }
   }
 
+
+  /* ---------- culture docent YouTube player (zero-radius, archival hairline) ---------- */
+  a.toc-btn { display: inline-flex; align-items: center; text-decoration: none; }
+  .cvid { margin: 0 0 12px; }
+  .cv-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0b0d10; border: 1px solid var(--ink); overflow: hidden; }
+  .cv-fac {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+    padding: 0; border: 0; background: #0b0d10; cursor: pointer; text-align: left;
+    color: #F6F0E2; font-family: inherit; overflow: hidden;
+  }
+  .cv-fac img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cv-fac::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(6,8,10,0.84) 0, rgba(6,8,10,0.06) 52%, rgba(6,8,10,0.34) 100%); }
+  .cv-frame.playing .cv-fac { display: none; }
+  .cv-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .cv-tag {
+    position: absolute; left: 10px; top: 10px; z-index: 2;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; line-height: 1.1;
+    background: rgba(12,14,17,0.78); color: #F6F0E2; border: 1px solid rgba(246,240,226,0.3); padding: 4px 7px;
+  }
+  .cv-dur {
+    position: absolute; right: 10px; top: 10px; z-index: 2;
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.03em; line-height: 1.1;
+    background: rgba(12,14,17,0.82); color: #F6F0E2; padding: 4px 7px; font-variant-numeric: tabular-nums;
+  }
+  .cv-play {
+    position: absolute; left: 10px; bottom: 10px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 13px 0 4px;
+    background: #F6F0E2; color: #161513; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .cv-play i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: #161513; color: #F6F0E2; font-size: 9px; line-height: 1; }
+  .cv-fac:hover .cv-play { background: var(--vermilion); color: #FFF; }
+  .cv-fac:hover .cv-play i { background: #FFF; color: var(--vermilion); }
+  .cv-ch-label { margin: 9px 0 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+  .cv-ch { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cv-chb {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--rule);
+    color: var(--ink); font-family: inherit; font-size: 11px; font-weight: 500; line-height: 1.3;
+    padding: 5px 8px; cursor: pointer; text-align: left; font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .cv-chb:hover { border-color: var(--ink); }
+  .cv-chb.on { background: var(--vermilion); border-color: var(--vermilion); color: #FFF; }
+  .cv-chb b { font-weight: 700; margin-right: 5px; letter-spacing: 0.02em; }
+  .cv-links { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; font-size: 11px; color: var(--muted); }
+  .cv-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .aud-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; margin: 0 0 6px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+  .aud-cap b { color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">이탈리아 2027 · 문화 도슨트 v2</div>
+  <div class="brand">이탈리아 2027 · 문화 도슨트 · 영상 10편</div>
   <div class="nav-right">
     <button class="toc-btn" id="tocBtn" aria-controls="tocDrawer" aria-expanded="false">☰ 목차</button>
     <button class="theme-btn" id="themeBtn" aria-label="테마 전환">☾</button>
@@ -373,57 +420,58 @@
     <button class="toc-close" id="tocClose" aria-label="목차 닫기">✕</button>
   </div>
   <div class="toc-scroll">
-<div class="toc-sum">10개 에피소드 · 15,007자 · 약 36분 (35:44) · 🎧 34:17</div>
+<div class="toc-sum">10개 에피소드 · 영상 10편 실측 81:37 · 🎧 오디오 34:17 (v2 대본)</div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep00a"><span class="toc-ep-num">EPISODE 00-A</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 생존·예절·식당·교통 총정리</span><span class="toc-ep-meta">2,205자 · 05:15<span class="toc-ep-audio">🎧 04:44</span></span></a>
+  <a class="toc-ep-link" href="#ep00a"><span class="toc-ep-num">EPISODE 00-A</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 생존·예절·식당·교통 총정리</span><span class="toc-ep-meta">영상 8:01 · 🎧 04:44</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep00b"><span class="toc-ep-num">EPISODE 00-B</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 마트·정육·채소·쌀·치즈 번역기</span><span class="toc-ep-meta">1,433자 · 03:25<span class="toc-ep-audio">🎧 03:18</span></span></a>
+  <a class="toc-ep-link" href="#ep00b"><span class="toc-ep-num">EPISODE 00-B</span><span class="toc-ep-name">전국 공통 — 이탈리아 전역 마트·정육·채소·쌀·치즈 번역기</span><span class="toc-ep-meta">영상 8:44 · 🎧 03:18</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep01"><span class="toc-ep-num">EPISODE 01</span><span class="toc-ep-name">토스카나 · 오르비에토·시에나·발도르차 — 평생 공동체 콘트라다와 무염 빵, 친타 세네세</span><span class="toc-ep-meta">1,412자 · 03:22<span class="toc-ep-audio">🎧 03:17</span></span></a>
+  <a class="toc-ep-link" href="#ep01"><span class="toc-ep-num">EPISODE 01</span><span class="toc-ep-name">토스카나 · 오르비에토·시에나·발도르차 — 평생 공동체 콘트라다와 무염 빵, 친타 세네세</span><span class="toc-ep-meta">영상 8:33 · 🎧 03:17</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep02"><span class="toc-ep-num">EPISODE 02</span><span class="toc-ep-name">피렌체 — 올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점</span><span class="toc-ep-meta">1,459자 · 03:28<span class="toc-ep-audio">🎧 03:25</span></span></a>
+  <a class="toc-ep-link" href="#ep02"><span class="toc-ep-num">EPISODE 02</span><span class="toc-ep-name">피렌체 — 올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점</span><span class="toc-ep-meta">영상 8:00 · 🎧 03:25</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep03"><span class="toc-ep-num">EPISODE 03</span><span class="toc-ep-name">에밀리아-로마냐 · 볼로냐·모데나 — 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕</span><span class="toc-ep-meta">1,372자 · 03:16<span class="toc-ep-audio">🎧 03:11</span></span></a>
+  <a class="toc-ep-link" href="#ep03"><span class="toc-ep-num">EPISODE 03</span><span class="toc-ep-name">에밀리아-로마냐 · 볼로냐·모데나 — 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕</span><span class="toc-ep-meta">영상 8:28 · 🎧 03:11</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep04"><span class="toc-ep-num">EPISODE 04</span><span class="toc-ep-name">아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐 — 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니</span><span class="toc-ep-meta">1,273자 · 03:02<span class="toc-ep-audio">🎧 02:53</span></span></a>
+  <a class="toc-ep-link" href="#ep04"><span class="toc-ep-num">EPISODE 04</span><span class="toc-ep-name">아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐 — 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니</span><span class="toc-ep-meta">영상 8:22 · 🎧 02:53</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep05"><span class="toc-ep-num">EPISODE 05</span><span class="toc-ep-name">풀리아 &amp; 마테라 — 하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차</span><span class="toc-ep-meta">1,342자 · 03:12<span class="toc-ep-audio">🎧 03:05</span></span></a>
+  <a class="toc-ep-link" href="#ep05"><span class="toc-ep-num">EPISODE 05</span><span class="toc-ep-name">풀리아 &amp; 마테라 — 하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차</span><span class="toc-ep-meta">영상 7:43 · 🎧 03:05</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep06"><span class="toc-ep-num">EPISODE 06</span><span class="toc-ep-name">아말피·소렌토 해안 — 절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라</span><span class="toc-ep-meta">1,448자 · 03:27<span class="toc-ep-audio">🎧 03:19</span></span></a>
+  <a class="toc-ep-link" href="#ep06"><span class="toc-ep-num">EPISODE 06</span><span class="toc-ep-name">아말피·소렌토 해안 — 절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라</span><span class="toc-ep-meta">영상 7:25 · 🎧 03:19</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep07"><span class="toc-ep-num">EPISODE 07</span><span class="toc-ep-name">나폴리·캄파니아 — 바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리</span><span class="toc-ep-meta">1,296자 · 03:05<span class="toc-ep-audio">🎧 02:59</span></span></a>
+  <a class="toc-ep-link" href="#ep07"><span class="toc-ep-num">EPISODE 07</span><span class="toc-ep-name">나폴리·캄파니아 — 바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리</span><span class="toc-ep-meta">영상 7:17 · 🎧 02:59</span></a>
 </div>
 <div class="toc-ep">
-  <a class="toc-ep-link" href="#ep08"><span class="toc-ep-num">EPISODE 08</span><span class="toc-ep-name">로마·바티칸 &amp; 귀국 캐리어 — 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역</span><span class="toc-ep-meta">1,767자 · 04:12<span class="toc-ep-audio">🎧 04:07</span></span></a>
+  <a class="toc-ep-link" href="#ep08"><span class="toc-ep-num">EPISODE 08</span><span class="toc-ep-name">로마·바티칸 &amp; 귀국 캐리어 — 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역</span><span class="toc-ep-meta">영상 9:02 · 🎧 04:07</span></a>
 </div>
 <div class="toc-ep"><a class="toc-ep-link" href="#cheat"><span class="toc-ep-num">부록</span><span class="toc-ep-name">한국 귀국 캐리어 검역 체크리스트</span><span class="toc-ep-meta">APQA 반입 규정</span></a></div>
   </div>
 </aside>
 
 <div class="masthead">
-  <div class="kicker">ElevenLabs Synthesized Narration (10/10) + Archival Plates · Layer 2 · v2</div>
+  <div class="kicker">YouTube Culture Docent 10/10 (v3) + ElevenLabs Narration (v2) + Archival Plates · Layer 2</div>
   <h1>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트</h1>
-  <p>거리에서 눈치채는 생활 문화 절반, 마트에서 장을 보며 쓸 식재료 번역 절반. 전국 공통 2편(생존·예절·식당·교통 / 마트·정육·채소·쌀·치즈)과 권역 8편으로, 이탈리아의 겨울 일상과 장바구니를 한 편씩 따라갑니다. 나레이션은 한국어 다큐 보이스 <b>Italy2027-DocuNarrator-v4</b>로 열 편을 모두 합성해 각 편 카드에 재생 바를 달았고, [대본 복사] 버튼은 나레이션만 담습니다.</p>
+  <p>거리에서 눈치채는 생활 문화 절반, 마트에서 장을 보며 쓸 식재료 번역 절반. 전국 공통 2편(생존·예절·식당·교통 / 마트·정육·채소·쌀·치즈)과 권역 8편으로, 이탈리아의 겨울 일상과 장바구니를 한 편씩 따라갑니다. 10편 모두 YouTube 문화 도슨트 재생목록(일부 공개)으로 올라가 있어, 각 편 제목 아래 <b>16:9 영상 플레이어</b>에서 바로 보고 <b>챕터 버튼</b>으로 원하는 시각부터 시작할 수 있습니다. 플레이어 아래 <b>🎧 오디오만 듣기</b> 바는 나레이션을 한국어 다큐 보이스 <b>Italy2027-DocuNarrator-v4</b>로 합성한 v2 대본 음성 MP3로, 오프라인·보조용입니다. [대본 복사] 버튼은 나레이션만 담습니다.</p>
   <div class="spec-row">
     <div>10개 에피소드 <span>전국 공통 2편 + 권역 8편 · 생활·문화 50% + 마트·정육·채소 50%</span></div>
-    <div>예상 러닝타임 <span>약 36분 (15,007자 · 420자/분)</span></div>
+    <div>영상 러닝타임 <span>10편 실측 81:37 · YouTube 일부공개 재생목록 10/10 · 16:9 플레이어</span></div>
     <div>톤 <span>다큐 도슨트 · 구어체</span></div>
-    <div>나레이션 오디오 <span>10편 합성 완료 · 실측 34:17 · 64kbps mono 24kHz MP3 16.5MB</span></div>
+    <div>나레이션 오디오 <span>v2 대본 음성 10편 합성 완료 · 실측 34:17 · 64kbps mono 24kHz MP3 16.5MB</span></div>
   </div>
   <div class="mast-actions">
     <button class="toc-btn" id="allCopyBtn" data-allcopy>전체 대본 복사</button>
     <button class="toc-btn" id="openTocMast">☰ 목차 열기 — 10개 에피소드</button>
     <button class="toc-btn" id="autoNextMast" aria-pressed="true" title="한 편이 끝나면 다음 편을 자동으로 이어 재생">전편 이어 듣기 · 켜짐</button>
+    <a class="toc-btn" href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">▶ 문화 도슨트 재생목록 · 10편 전편 영상 완비 ↗</a>
   </div>
-  <div class="mast-note">에피소드마다 제목 아래에 <b>▶ 재생</b> 바가 있고, 재생하면 화면 하단 <b>미니 플레이어</b>(이전·다음 편 · 속도 · 전편 이어 듣기 · 닫기)가 뜹니다. 나레이션 아래에는 <b>👀 거리에서 눈치챌 것</b>·<b>🛒 마트에서 찾을 단어</b>·<b>🧾 식당 계급·결제 치트시트</b>·<b>근거 / 전승·실화 구분</b>이 따로 붙어 있습니다. 복사 버튼은 나레이션 본문만 복사합니다.</div>
+  <div class="mast-note">에피소드마다 제목 아래에 <b>16:9 영상 플레이어</b>(YouTube 일부공개 · 클릭 시 재생, 동시에 한 편만)와 <b>챕터 버튼</b>(누르면 해당 시각부터 재생)이 있고, 그 아래 <b>🎧 오디오만 듣기 (v2 대본 음성)</b> 바가 따로 있습니다. 오디오를 재생하면 화면 하단 <b>미니 플레이어</b>(이전·다음 편 · 속도 · 전편 이어 듣기 · 닫기)가 뜨고, 영상을 재생하면 오디오는 자동으로 멈춥니다. 나레이션 아래에는 <b>👀 거리에서 눈치챌 것</b>·<b>🛒 마트에서 찾을 단어</b>·<b>🧾 식당 계급·결제 치트시트</b>·<b>근거 / 전승·실화 구분</b>이 따로 붙어 있습니다. 복사 버튼은 나레이션 본문만 복사합니다.</div>
 </div>
 
 <!-- ================= EPISODE 00-A ================= -->
@@ -436,9 +484,23 @@
     <span class="ch-year">ITALIA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">2,205자 · 약 5분 15초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 04:44</span></span>
+    <span class="ep-meta">영상 8:01 · 오디오 04:44 · 2,205자</span>
     <button class="copy-btn" data-epcopy="ep00a">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP00-A">
+    <div class="cv-frame" data-vid="coJGqjydAZU" data-vtitle="[이탈리아 문화 EP00-A] 전역 생존·예절·식당 계급·팁·교통 총정리">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP00-A] 전역 생존·예절·식당 계급·팁·교통 총정리">
+        <img class="cv-th" src="https://i.ytimg.com/vi/coJGqjydAZU/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/coJGqjydAZU/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP00-A · 전국 공통</span>
+        <span class="cv-dur">영상 8:01</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 이탈리아 전역 5가지 생활 규칙</button><button type="button" class="cv-chb" data-cvstart="24"><b>00:24</b>CH 01 거리·하루 리듬</button><button type="button" class="cv-chb" data-cvstart="129"><b>02:09</b>CH 02 식당 간판·주문</button><button type="button" class="cv-chb" data-cvstart="232"><b>03:52</b>CH 03 계산서·팁·스카르페타</button><button type="button" class="cv-chb" data-cvstart="322"><b>05:22</b>CH 04 카페·젤라또</button><button type="button" class="cv-chb" data-cvstart="358"><b>05:58</b>CH 05 교통·운전(로톤다)·도시 규칙</button></div>
+    <div class="cv-links"><a href="https://youtu.be/coJGqjydAZU" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep00a" data-audio="ep00a" data-src="culture_audio/ep00a.mp3" data-ep="EPISODE 00-A" data-region="전국 공통" data-title="이탈리아 전역 생존·예절·식당·교통 총정리" data-dur="04:44">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">04:44</span></span>
@@ -504,9 +566,23 @@
     <span class="ch-year">ITALIA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,433자 · 약 3분 25초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:18</span></span>
+    <span class="ep-meta">영상 8:44 · 오디오 03:18 · 1,433자</span>
     <button class="copy-btn" data-epcopy="ep00b">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP00-B">
+    <div class="cv-frame" data-vid="LLVKo2Tj__E" data-vtitle="[이탈리아 문화 EP00-B] 전역 마트·정육·채소·쌀·치즈 번역기">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP00-B] 전역 마트·정육·채소·쌀·치즈 번역기">
+        <img class="cv-th" src="https://i.ytimg.com/vi/LLVKo2Tj__E/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/LLVKo2Tj__E/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP00-B · 전국 공통</span>
+        <span class="cv-dur">영상 8:44</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 마트 문 앞에서 말이 먼저다</button><button type="button" class="cv-chb" data-cvstart="41"><b>00:41</b>CH 01 마트 입구 — 카트·장바구니·할인·계산대</button><button type="button" class="cv-chb" data-cvstart="145"><b>02:25</b>CH 02 에토와 정육 코너 번역기</button><button type="button" class="cv-chb" data-cvstart="266"><b>04:26</b>CH 03 쌀 코너 — 밥맛 대결</button><button type="button" class="cv-chb" data-cvstart="338"><b>05:38</b>CH 04 겨울 채소 진열대</button><button type="button" class="cv-chb" data-cvstart="409"><b>06:49</b>CH 05 치즈·살시차·우유·달걀</button></div>
+    <div class="cv-links"><a href="https://youtu.be/LLVKo2Tj__E" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep00b" data-audio="ep00b" data-src="culture_audio/ep00b.mp3" data-ep="EPISODE 00-B" data-region="전국 공통" data-title="이탈리아 전역 마트·정육·채소·쌀·치즈 번역기" data-dur="03:18">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:18</span></span>
@@ -575,9 +651,23 @@
     <span class="ch-year">TOSCANA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,412자 · 약 3분 22초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:17</span></span>
+    <span class="ep-meta">영상 8:33 · 오디오 03:17 · 1,412자</span>
     <button class="copy-btn" data-epcopy="ep01">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP01">
+    <div class="cv-frame" data-vid="zFFP-idTuRM" data-vtitle="[이탈리아 문화 EP01] 평생 공동체 콘트라다와 무염 빵, 친타 세네세">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP01] 평생 공동체 콘트라다와 무염 빵, 친타 세네세">
+        <img class="cv-th" src="https://i.ytimg.com/vi/zFFP-idTuRM/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/zFFP-idTuRM/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP01 · 토스카나</span>
+        <span class="cv-dur">영상 8:33</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 시에나로</button><button type="button" class="cv-chb" data-cvstart="35"><b>00:35</b>CH 01 17개 콘트라다 — 평생 공동체</button><button type="button" class="cv-chb" data-cvstart="109"><b>01:49</b>CH 02 토스카나초와 겨울 중세 돌집</button><button type="button" class="cv-chb" data-cvstart="177"><b>02:57</b>CH 03 오르비에토 — 우물과 두오모, 발도르차</button><button type="button" class="cv-chb" data-cvstart="284"><b>04:44</b>CH 04 무염 빵 · 피엔차 치즈, 그리고 피치</button><button type="button" class="cv-chb" data-cvstart="375"><b>06:15</b>CH 05 친타 세네세, 겨울 장바구니</button></div>
+    <div class="cv-links"><a href="https://youtu.be/zFFP-idTuRM" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep01" data-audio="ep01" data-src="culture_audio/ep01.mp3" data-ep="EPISODE 01" data-region="토스카나 · 오르비에토·시에나·발도르차" data-title="평생 공동체 콘트라다와 무염 빵, 친타 세네세" data-dur="03:17">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:17</span></span>
@@ -639,9 +729,23 @@
     <span class="ch-year">FIRENZE</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,459자 · 약 3분 28초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:25</span></span>
+    <span class="ep-meta">영상 8:00 · 오디오 03:25 · 1,459자</span>
     <button class="copy-btn" data-epcopy="ep02">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP02">
+    <div class="cv-frame" data-vid="fw9XLqY9nN8" data-vtitle="[이탈리아 문화 EP02] 올트라르노 진짜 공방, 와인 창, 실패 없는 정육점">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP02] 올트라르노 진짜 공방, 와인 창, 실패 없는 정육점">
+        <img class="cv-th" src="https://i.ytimg.com/vi/fw9XLqY9nN8/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fw9XLqY9nN8/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP02 · 피렌체</span>
+        <span class="cv-dur">영상 8:00</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 피렌체로</button><button type="button" class="cv-chb" data-cvstart="29"><b>00:29</b>CH 01 올트라르노 — 진짜 공방 골목</button><button type="button" class="cv-chb" data-cvstart="135"><b>02:15</b>CH 02 부케테 델 비노와 캄파닐리즈모</button><button type="button" class="cv-chb" data-cvstart="222"><b>03:42</b>CH 03 비스테카 알라 피오렌티나</button><button type="button" class="cv-chb" data-cvstart="335"><b>05:35</b>CH 04 살루미와 스키아차타, 칸투치</button><button type="button" class="cv-chb" data-cvstart="392"><b>06:32</b>CH 05 겨울 채소와 판차넬라</button></div>
+    <div class="cv-links"><a href="https://youtu.be/fw9XLqY9nN8" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep02" data-audio="ep02" data-src="culture_audio/ep02.mp3" data-ep="EPISODE 02" data-region="피렌체" data-title="올트라르노 진짜 공방, 와인 창, 그리고 실패 없는 정육점" data-dur="03:25">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:25</span></span>
@@ -705,9 +809,23 @@
     <span class="ch-year">EMILIA-ROMAGNA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,372자 · 약 3분 16초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:11</span></span>
+    <span class="ep-meta">영상 8:28 · 오디오 03:11 · 1,372자</span>
     <button class="copy-btn" data-epcopy="ep03">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP03">
+    <div class="cv-frame" data-vid="DOxK4TSWBw4" data-vtitle="[이탈리아 문화 EP03] 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP03] 62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕">
+        <img class="cv-th" src="https://i.ytimg.com/vi/DOxK4TSWBw4/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DOxK4TSWBw4/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP03 · 에밀리아-로마냐</span>
+        <span class="cv-dur">영상 8:28</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 볼로냐로</button><button type="button" class="cv-chb" data-cvstart="32"><b>00:32</b>CH 01 포르티치 — 62킬로미터의 지붕</button><button type="button" class="cv-chb" data-cvstart="152"><b>02:32</b>CH 02 세 개의 별명과 모터 밸리</button><button type="button" class="cv-chb" data-cvstart="238"><b>03:58</b>CH 03 파르미지아노·모르타델라·프로슈토</button><button type="button" class="cv-chb" data-cvstart="320"><b>05:20</b>CH 04 발사믹 — 라벨을 읽는 법</button><button type="button" class="cv-chb" data-cvstart="399"><b>06:39</b>CH 05 잠포네·코테키노와 겨울 장바구니</button></div>
+    <div class="cv-links"><a href="https://youtu.be/DOxK4TSWBw4" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep03" data-audio="ep03" data-src="culture_audio/ep03.mp3" data-ep="EPISODE 03" data-region="에밀리아-로마냐 · 볼로냐·모데나" data-title="62km 포르티치 회랑, 모터 밸리, 그리고 마트 끝판왕" data-dur="03:11">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:11</span></span>
@@ -775,9 +893,23 @@
     <span class="ch-year">ABRUZZO</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,273자 · 약 3분 2초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 02:53</span></span>
+    <span class="ep-meta">영상 8:22 · 오디오 02:53 · 1,273자</span>
     <button class="copy-btn" data-epcopy="ep04">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP04">
+    <div class="cv-frame" data-vid="vg10MrR_bWs" data-vtitle="[이탈리아 문화 EP04] 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP04] 펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니">
+        <img class="cv-th" src="https://i.ytimg.com/vi/vg10MrR_bWs/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/vg10MrR_bWs/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP04 · 아브루초</span>
+        <span class="cv-dur">영상 8:22</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 아브루초로</button><button type="button" class="cv-chb" data-cvstart="37"><b>00:37</b>CH 01 펠릿 난로와 산악 마을의 겨울</button><button type="button" class="cv-chb" data-cvstart="97"><b>01:37</b>CH 02 트란수만차 — 양 떼가 그은 길</button><button type="button" class="cv-chb" data-cvstart="216"><b>03:36</b>CH 03 산악 도로와 일요일 점심</button><button type="button" class="cv-chb" data-cvstart="272"><b>04:32</b>CH 04 아로스티치니 — 양꼬치 한 줄</button><button type="button" class="cv-chb" data-cvstart="352"><b>05:52</b>CH 05 키타라 파스타, 야생 치커리, 사프란</button></div>
+    <div class="cv-links"><a href="https://youtu.be/vg10MrR_bWs" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep04" data-audio="ep04" data-src="culture_audio/ep04.mp3" data-ep="EPISODE 04" data-region="아브루초 · 팔롬바로·파라 산 마르티노·로카스칼레냐" data-title="펠릿 난로 산악 마을의 겨울 리듬과 아로스티치니" data-dur="02:53">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">02:53</span></span>
@@ -844,9 +976,23 @@
     <span class="ch-year">PUGLIA · MATERA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,342자 · 약 3분 12초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:05</span></span>
+    <span class="ep-meta">영상 7:43 · 오디오 03:05 · 1,342자</span>
     <button class="copy-btn" data-epcopy="ep05">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP05">
+    <div class="cv-frame" data-vid="hlqR3IE2mvg" data-vtitle="[이탈리아 문화 EP05] 하얀 석회 골목·트룰리 단열·문밖 의자, 칼로 다진 살시차">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP05] 하얀 석회 골목·트룰리 단열·문밖 의자, 칼로 다진 살시차">
+        <img class="cv-th" src="https://i.ytimg.com/vi/hlqR3IE2mvg/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/hlqR3IE2mvg/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP05 · 풀리아 · 마테라</span>
+        <span class="cv-dur">영상 7:43</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 풀리아로</button><button type="button" class="cv-chb" data-cvstart="36"><b>00:36</b>CH 01 칼체 — 하얀 골목의 과학</button><button type="button" class="cv-chb" data-cvstart="101"><b>01:41</b>CH 02 트룰리와 사시 — 마른 돌의 건축</button><button type="button" class="cv-chb" data-cvstart="181"><b>03:01</b>CH 03 문밖 의자와 그로탈리에 공예</button><button type="button" class="cv-chb" data-cvstart="253"><b>04:13</b>CH 04 살시차 아 푼타 디 콜텔로와 부라타</button><button type="button" class="cv-chb" data-cvstart="312"><b>05:12</b>CH 05 포르넬로 프론토·봄베타·겨울 장바구니</button></div>
+    <div class="cv-links"><a href="https://youtu.be/hlqR3IE2mvg" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep05" data-audio="ep05" data-src="culture_audio/ep05.mp3" data-ep="EPISODE 05" data-region="풀리아 &amp; 마테라" data-title="하얀 석회 골목·트룰리 단열·문밖 의자 문화, 그리고 칼로 다진 살시차" data-dur="03:05">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:05</span></span>
@@ -915,9 +1061,23 @@
     <span class="ch-year">COSTIERA AMALFITANA</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,448자 · 약 3분 27초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 03:19</span></span>
+    <span class="ep-meta">영상 7:25 · 오디오 03:19 · 1,448자</span>
     <button class="copy-btn" data-epcopy="ep06">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP06">
+    <div class="cv-frame" data-vid="lwSc8vNdaa0" data-vtitle="[이탈리아 문화 EP06] 절벽 마른 돌담·커브 경적 신호·카드놀이, 그리고 콜라투라">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP06] 절벽 마른 돌담·커브 경적 신호·카드놀이, 그리고 콜라투라">
+        <img class="cv-th" src="https://i.ytimg.com/vi/lwSc8vNdaa0/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lwSc8vNdaa0/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP06 · 아말피·소렌토</span>
+        <span class="cv-dur">영상 7:25</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 아말피 해안으로</button><button type="button" class="cv-chb" data-cvstart="35"><b>00:35</b>CH 01 절벽 위 계단 밭과 마른 돌담</button><button type="button" class="cv-chb" data-cvstart="103"><b>01:43</b>CH 02 소렌토 인타르시오와 SS163 커브 경적</button><button type="button" class="cv-chb" data-cvstart="176"><b>02:56</b>CH 03 1월 비수기 바의 카드놀이</button><button type="button" class="cv-chb" data-cvstart="233"><b>03:53</b>CH 04 콜라투라와 페스케리아</button><button type="button" class="cv-chb" data-cvstart="321"><b>05:21</b>CH 05 레몬·치즈·그라냐노 파스타</button></div>
+    <div class="cv-links"><a href="https://youtu.be/lwSc8vNdaa0" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep06" data-audio="ep06" data-src="culture_audio/ep06.mp3" data-ep="EPISODE 06" data-region="아말피·소렌토 해안" data-title="절벽 마른 돌담·커브 경적 생존 신호·비수기 카드놀이, 그리고 콜라투라" data-dur="03:19">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">03:19</span></span>
@@ -982,9 +1142,23 @@
     <span class="ch-year">NAPOLI</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,296자 · 약 3분 5초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 02:59</span></span>
+    <span class="ep-meta">영상 7:17 · 오디오 02:59 · 1,296자</span>
     <button class="copy-btn" data-epcopy="ep07">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP07">
+    <div class="cv-frame" data-vid="YQQpNxOcWiA" data-vtitle="[이탈리아 문화 EP07] 바소·프레세페·손짓·벨라 피구라, 살시차 에 프리아렐리">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP07] 바소·프레세페·손짓·벨라 피구라, 살시차 에 프리아렐리">
+        <img class="cv-th" src="https://i.ytimg.com/vi/YQQpNxOcWiA/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YQQpNxOcWiA/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP07 · 나폴리·캄파니아</span>
+        <span class="cv-dur">영상 7:17</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 6개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 나폴리로</button><button type="button" class="cv-chb" data-cvstart="34"><b>00:34</b>CH 01 바소와 파나로 — 골목이 거실</button><button type="button" class="cv-chb" data-cvstart="102"><b>01:42</b>CH 02 프레세페 작업실과 마라도나 벽화</button><button type="button" class="cv-chb" data-cvstart="168"><b>02:48</b>CH 03 카페 소스페소 — 커피 한 잔의 규칙</button><button type="button" class="cv-chb" data-cvstart="240"><b>04:00</b>CH 04 살시차 에 프리아렐리와 트라키에</button><button type="button" class="cv-chb" data-cvstart="318"><b>05:18</b>CH 05 겨울 채소와 모차렐라</button></div>
+    <div class="cv-links"><a href="https://youtu.be/YQQpNxOcWiA" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep07" data-audio="ep07" data-src="culture_audio/ep07.mp3" data-ep="EPISODE 07" data-region="나폴리·캄파니아" data-title="바소·프레세페·손짓·벨라 피구라, 그리고 살시차 에 프리아렐리" data-dur="02:59">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">02:59</span></span>
@@ -1048,9 +1222,23 @@
     <span class="ch-year">ROMA · VATICANO</span>
   </div>
   <div class="ep-bar">
-    <span class="ep-meta">1,767자 · 약 4분 12초 (420자/분)<span class="ep-audio-badge" title="나레이션 오디오 길이">🎧 04:07</span></span>
+    <span class="ep-meta">영상 9:02 · 오디오 04:07 · 1,767자</span>
     <button class="copy-btn" data-epcopy="ep08">대본 복사</button>
   </div>
+  <div class="cvid" data-cvid="EP08">
+    <div class="cv-frame" data-vid="bJZTvTbigNM" data-vtitle="[이탈리아 문화 EP08] 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역">
+      <button type="button" class="cv-fac" aria-label="문화 도슨트 영상 재생 — [이탈리아 문화 EP08] 나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역">
+        <img class="cv-th" src="https://i.ytimg.com/vi/bJZTvTbigNM/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bJZTvTbigNM/hqdefault.jpg'">
+        <span class="cv-tag">CULTURE DOCENT · EP08 · 로마·바티칸</span>
+        <span class="cv-dur">영상 9:02</span>
+        <span class="cv-play"><i aria-hidden="true">▶</i><span>영상 재생</span></span>
+      </button>
+    </div>
+    <div class="cv-ch-label">챕터 7개 — 누르면 해당 시각부터 재생</div>
+    <div class="cv-ch"><button type="button" class="cv-chb" data-cvstart="0"><b>00:00</b>오프닝 — 로마로, 그리고 귀국까지</button><button type="button" class="cv-chb" data-cvstart="41"><b>00:41</b>CH 01 나소네와 산피에트리니 — 로마의 물과 돌</button><button type="button" class="cv-chb" data-cvstart="123"><b>02:03</b>CH 02 고양이 보호법과 로마네스코</button><button type="button" class="cv-chb" data-cvstart="181"><b>03:01</b>CH 03 바티칸 성당과 줄 서는 법</button><button type="button" class="cv-chb" data-cvstart="256"><b>04:16</b>CH 04 겨울 로마 장바구니 — 푼타렐레와 브로콜레티</button><button type="button" class="cv-chb" data-cvstart="344"><b>05:44</b>CH 05 아바키오 로마노와 코다 알라 바치나라</button><button type="button" class="cv-chb" data-cvstart="412"><b>06:52</b>CH 06 귀국 캐리어 — 검역 규칙</button></div>
+    <div class="cv-links"><a href="https://youtu.be/bJZTvTbigNM" target="_blank" rel="noopener">YouTube 앱에서 열기 ↗</a><a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">재생목록 · 문화 도슨트 10편 ↗</a></div>
+  </div>
+  <div class="aud-cap"><b>🎧 오디오만 듣기 (v2 대본 음성)</b><span>영상은 v3 대본 기준 · 이 MP3는 v2 대본 음성 · 오프라인 보조용</span></div>
   <div class="aud" id="audio-ep08" data-audio="ep08" data-src="culture_audio/ep08.mp3" data-ep="EPISODE 08" data-region="로마·바티칸 &amp; 귀국 캐리어" data-title="나소네·산피에트리니·고양이 보호법, 그리고 귀국 검역" data-dur="04:07">
     <button type="button" class="aud-btn" aria-label="재생" aria-pressed="false">▶ 재생</button>
     <span class="aud-time"><span class="aud-cur">00:00</span> / <span class="aud-dur">04:07</span></span>
@@ -1134,10 +1322,11 @@
 </section>
 
 <footer>
-  <div>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트 v2 — 10개 에피소드(전국 공통 2편 + 권역 8편) · 나레이션 15,007자 · 예상 약 36분 (35:44, 420자/분 기준).</div>
+  <div>이탈리아 2027 · 2층 생활·마트·식재료 문화 도슨트 — 10개 에피소드(전국 공통 2편 + 권역 8편) · 나레이션 15,007자 · 영상 10편 실측 81:37 · 나레이션 오디오 10편 실측 34:17.</div>
+  <div>문화 도슨트 영상: <a href="https://www.youtube.com/playlist?list=PLASEaQrOdF6M" target="_blank" rel="noopener">YouTube · 이탈리아 2027 · 문화 도슨트 (10편, 일부 공개)</a> — 영상(v3 대본)과 아래 MP3 나레이션(v2 대본 음성)은 대본 판본이 달라 문장이 조금 다릅니다.</div>
   <div>이미지는 모두 Wikimedia Commons의 퍼블릭 도메인·CC 라이선스 사진이며, 생성형 AI 이미지는 쓰지 않았습니다. 각 사진 아래에 작가·라이선스를 적었습니다. 특정 숙소·연락처·예약 정보는 담지 않았습니다.</div>
   <div>나레이션 음성은 ElevenLabs Italy2027-DocuNarrator-v4(eleven_v4)로 합성한 10편 · 실측 34:17 · 64kbps mono 24kHz MP3 16.5MB.</div>
-  <div>자매 문서: <a href="./index.html">역사 다큐 대본 v5</a></div>
+  <div>자매 문서: <a href="./index.html">역사 다큐 대본 v5</a> · <a href="../it27-fxycw30b/index.html">이탈리아 2027 여행 웹 (역사 49 + 문화 10 = 59편)</a></div>
 </footer>
 
 <div class="mp" id="miniPlayer" role="region" aria-label="나레이션 미니 플레이어" aria-hidden="true">
@@ -1313,6 +1502,7 @@
       if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = st; } catch (e) {} }
     }
     function playScene(id, autoplay) {
+      if (window.__cStopVideo) window.__cStopVideo();
       var b = byId[id]; if (!b) return;
       if (cur === id && au.getAttribute('src')) {
         if (au.paused) {
@@ -1508,6 +1698,77 @@
     }
     applyRate();
     applyAuto();
+
+    // full stop (used when a YouTube culture film starts)
+    window.__cStopAudio = function () {
+      try { au.pause(); } catch (e) {}
+      if (cur) resetBar(cur);
+      cur = null;
+      au.removeAttribute('src');
+      try { au.load(); } catch (e) {}
+      mp.classList.remove('on');
+      mp.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('has-mp');
+      setMediaState('none');
+    };
+  })();
+
+  // ================= culture docent YouTube player (10 eps · youtube-nocookie · single active iframe) =================
+  (function () {
+    var frames = Array.prototype.slice.call(document.querySelectorAll('.cv-frame'));
+    if (!frames.length) return;
+    function clearFrame(f) {
+      var ifr = f.querySelector('iframe');
+      if (ifr) { try { ifr.src = 'about:blank'; } catch (e) {} ifr.remove(); }
+      f.classList.remove('playing');
+      var fac = f.querySelector('.cv-fac'); if (fac) fac.style.display = '';
+    }
+    function stopAll() {
+      frames.forEach(clearFrame);
+      var ons = document.querySelectorAll('.cv-chb.on');
+      for (var i = 0; i < ons.length; i++) ons[i].classList.remove('on');
+    }
+    function mount(frame, startSec, btn) {
+      if (window.__cStopAudio) window.__cStopAudio();
+      frames.forEach(function (f) { if (f !== frame) clearFrame(f); });
+      clearFrame(frame);
+      var vid = frame.dataset.vid;
+      var ifr = document.createElement('iframe');
+      var src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0';
+      if (startSec) src += '&start=' + encodeURIComponent(startSec);
+      ifr.src = src;
+      ifr.title = frame.dataset.vtitle || 'Culture docent';
+      ifr.dataset.yt = vid;
+      ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      ifr.setAttribute('allowfullscreen', '');
+      ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.appendChild(ifr);
+      frame.classList.add('playing');
+      var fac = frame.querySelector('.cv-fac'); if (fac) fac.style.display = 'none';
+      var ons = document.querySelectorAll('.cv-chb.on');
+      for (var i = 0; i < ons.length; i++) ons[i].classList.remove('on');
+      if (btn) btn.classList.add('on');
+    }
+    frames.forEach(function (f) {
+      var fac = f.querySelector('.cv-fac');
+      if (fac) fac.addEventListener('click', function () { mount(f, 0, null); });
+    });
+    var chbs = document.querySelectorAll('.cv-chb');
+    for (var i = 0; i < chbs.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var box = b.closest('.cvid'); if (!box) return;
+          var f = box.querySelector('.cv-frame'); if (!f) return;
+          mount(f, parseInt(b.dataset.cvstart, 10) || 0, b);
+        });
+      })(chbs[i]);
+    }
+    // an audio bar always stops the mounted film
+    var abtns = document.querySelectorAll('.aud .aud-btn');
+    for (var j = 0; j < abtns.length; j++) {
+      abtns[j].addEventListener('click', function () { stopAll(); }, true);
+    }
+    window.__cStopVideo = stopAll;
   })();
 </script>
 
