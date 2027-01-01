@@ -1114,6 +1114,13 @@ html.bigtext .dl-b{flex:1 1 auto;min-width:0}
   html.bigtext .lgrps.en .lgi-row{grid-template-columns:56px minmax(0,1fr)}
 }
 
+/* ════ it27 × COOK·27 — 컨텍스트 직결 칩 (일정 · 숙소 · 먹거리 → 숙소 요리) ════ */
+.ck-go{grid-column:2;grid-row:3;justify-self:start;display:inline-flex;align-items:center;height:24px;margin-top:5px;padding:0 9px;border-radius:999px;border:1px solid var(--hair);background:var(--chip);color:var(--tx);font-size:10.5px;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;cursor:pointer}
+.ck-go:hover{background:var(--chipHover)}
+html.bigtext .ck-go{font-size:12px;height:26px}
+.dish[hidden]{display:none}
+.foodlist[hidden],.fbar-row[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1445,7 +1452,7 @@ function applyDeepDay(){
       selectStage(si, true); openDrawer('itinerary'); focusDay(si, di, false); return;
     }
   }
-  if (DEEPLINK) return;
+  if (DEEPLINK || QS.get('tab')) return;
   const t = todayTarget();
   if (t.inTrip){
     URL_LOCK = true;
@@ -2296,6 +2303,9 @@ function syncURL(){
       else if (STATE.stage === null){ u.searchParams.delete('stage'); u.searchParams.delete('stop'); }
       else { u.searchParams.set('stage', STATE.stage); u.searchParams.set('stop', STATE.stop); u.searchParams.delete('s'); u.searchParams.delete('d'); u.searchParams.delete('day'); }
     }
+    if (u.searchParams.has('tab')){ if (STATE.drawer && DRAWERS[STATE.drawer] && STATE.drawer !== 'place') u.searchParams.set('tab', STATE.drawer); else u.searchParams.delete('tab'); }
+    if (u.searchParams.has('fg')) u.searchParams.set('fg', foodG || 'all');
+    if (u.searchParams.has('cooktab')) u.searchParams.set('cooktab', (window.COOK27 && window.COOK27.tabKey) ? window.COOK27.tabKey() : 'recipes');
     history.replaceState(null, '', u);
   } catch (e) {}
 }
@@ -2641,7 +2651,8 @@ function renderItinerary(){
               if (it.b === 'must') bdg += '<span class="bg b-must">' + tr('필수', 'Must') + '</span>';
               else if (it.b === 'opt') bdg += '<span class="bg b-opt">' + tr('선택', 'Optional') + '</span>';
               if (it.res) bdg += '<span class="bg b-res">' + tr('예약', 'Booked') + '</span>';
-              const inner = (bdg ? '<span class="lgbd">' + bdg + '</span>' : '') + '<span class="lix">' + it.x + '</span>' + (it.d ? '<span class="lid">' + it.d + '</span>' : '');
+              const inner = (bdg ? '<span class="lgbd">' + bdg + '</span>' : '') + '<span class="lix">' + it.x + '</span>' + (it.d ? '<span class="lid">' + it.d + '</span>' : '')
+                + (cookShopHit(it, g) ? '<span class="ck-go" role="button" tabindex="0" data-cook-go="cart">' + tr('요리 장보기', 'Cook List') + '</span>' : '');
               const cls = 'lgi-row' + (it.b === 'must' ? ' must' : it.b === 'opt' ? ' opt' : '') + (it.res ? ' res' : '');
               if (sidx >= 0) h += '<button type="button" class="' + cls + '" data-stop="' + sidx + '">' + inner + '</button>';
               else h += '<div class="' + cls + '">' + inner + '</div>';
@@ -2759,6 +2770,7 @@ function renderStays(){
     if (qurl) h += '<a class="act2 solid" href="' + qurl + '" target="_blank" rel="noopener">Google Maps ↗</a>';
     h += '<button type="button" class="act2" data-place-go="' + esc(l.place) + '">' + tr('지도에서 보기', 'Show on map') + '</button>';
     if (addr) h += '<button type="button" class="act2" data-copy="' + esc(addr) + '" data-clabel="' + esc(tr('주소', 'address')) + '">' + tr('주소 복사', 'Copy address') + '</button>';
+    if (COOK_KITCHEN[l.place]) h += '<button type="button" class="act2 cook-act" data-cook-go="pan">' + tr('숙소 요리 · 원팬', 'Home Cook · One-pan') + '</button>';
     h += '</div></article>';
   });
   return h;
@@ -2769,7 +2781,7 @@ function syncFoodBar(){
   $$('#drBody [data-fs]').forEach(b => { const on = b.dataset.fs === foodS; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
 }
 function renderFood(){
-  const groups = [['all', tr('전체', 'All')], ['food', tr('먹거리', 'Food')], ['wine', tr('와인', 'Wine')], ['grape', tr('포도 품종', 'Grape')], ['liquor', tr('리큐르', 'Liqueurs')]];
+  const groups = [['all', tr('전체', 'All')], ['food', tr('먹거리', 'Food')], ['wine', tr('와인', 'Wine')], ['grape', tr('포도 품종', 'Grape')], ['liquor', tr('리큐르', 'Liqueurs')], ['cook', tr('숙소 요리', 'Home Cook')]];
   let h = '<div class="fbar"><div class="seg" role="group" aria-label="' + esc(tr('종류', 'Kind')) + '">'
     + groups.map(g => '<button type="button" class="' + (foodG === g[0] ? 'on' : '') + '" data-fg="' + g[0] + '" aria-pressed="' + (foodG === g[0]) + '">' + g[1] + '</button>').join('')
     + '</div>';
@@ -2790,12 +2802,20 @@ function renderFood(){
       + '<div class="dish-acts">'
       + (f.p && p ? '<button type="button" class="act2" data-place-go="' + esc(f.p) + '">' + tr('지도에서 보기', 'Show on map') + '</button>' : '')
       + (qurl ? '<a class="act2" href="' + qurl + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '')
+      + (COOK_BRIDGE[id] ? '<button type="button" class="act2 cook-act" data-cook-go="recipe" data-cook-r="' + COOK_BRIDGE[id] + '">' + tr('이 재료로 숙소 요리 →', 'Cook this at home →') + '</button>' : '')
       + '</div></div></article>';
   });
   h += '</div>';
+  h += '<div class="cook-root" id="cookRoot" hidden></div>';
   return h;
 }
 function applyFood(){
+  const cook = foodG === 'cook';
+  const fl = document.querySelector('#drBody .foodlist'), fr = document.querySelector('#drBody .fbar-row'), cr = document.getElementById('cookRoot');
+  if (fl) fl.hidden = cook;
+  if (fr) fr.hidden = cook;
+  if (cr) cr.hidden = !cook;
+  if (cook){ ensureCook(); return; }
   let n = 0, tot = 0;
   $$('#drBody .dish').forEach(c => {
     tot++;
@@ -2803,6 +2823,56 @@ function applyFood(){
     c.hidden = !on; if (on) n++;
   });
   const cnt = document.getElementById('foodCount'); if (cnt) cnt.textContent = n + ' / ' + tot;
+}
+
+/* ── COOK·27 지연 로드 · 3대 컨텍스트 직결 ── */
+const COOK_BRIDGE = { pecorino: 'r14', cacio: 'r14', balsamico: 'r20' };        /* 먹거리 품목 → 레시피(자연 매칭만) */
+const COOK_KITCHEN = { rosanto: 1, pontone: 1 };                              /* 주방 보유 숙소 전량 */
+const COOK_SHOP_P = { super_ao: 1, pane_companatico: 1, conad_city_montagnana: 1, mercato_erbe: 1 };
+function cookShopHit(it, g){
+  if (COOK_SHOP_P[it.p]) return true;
+  return /장보기|[Gg]rocer|Carrefour|까르푸|식재료/.test(String(it.x || '') + ' ' + String(it.d || '') + ' ' + String(g && g.x || ''));
+}
+let COOK_LOADING = null, COOK_CMD = null;
+window.__it27cook = { lang: () => LANG, toast: (m, ms) => showToast(m, ms || 1500), copy: t => copyText(t, '') };
+function loadCook(){
+  if (window.COOK27) return Promise.resolve();
+  if (COOK_LOADING) return COOK_LOADING;
+  COOK_LOADING = new Promise((res, rej) => {
+    if (!document.getElementById('cookCss')){ const l = document.createElement('link'); l.id = 'cookCss'; l.rel = 'stylesheet'; l.href = 'cook/cook.css'; document.head.appendChild(l); }
+    const s1 = document.createElement('script'); s1.src = 'cook/cook-data.js';
+    s1.onload = () => { const s2 = document.createElement('script'); s2.src = 'cook/cook-module.js'; s2.onload = () => res(); s2.onerror = () => rej(new Error('module')); document.head.appendChild(s2); };
+    s1.onerror = () => rej(new Error('data')); document.head.appendChild(s1);
+  }).catch(e => { COOK_LOADING = null; throw e; });
+  return COOK_LOADING;
+}
+function ensureCook(){
+  const root = document.getElementById('cookRoot'); if (!root) return;
+  const cmd = COOK_CMD; COOK_CMD = null;
+  const go = () => { const r = document.getElementById('cookRoot'); if (!r || !window.COOK27) return; window.COOK27.mount(r); if (cmd) window.COOK27.show(cmd); };
+  if (window.COOK27){ go(); return; }
+  loadCook().then(go).catch(() => { showToast(tr('숙소 요리 모듈을 불러오지 못했습니다', 'Could not load the cooking guide')); });
+}
+function goCook(kind, arg){
+  COOK_CMD = kind === 'recipe' ? { recipe: arg } : kind === 'pan' ? { filter: 't:pan' } : kind === 'swap' ? { swapCat: '전체' } : kind === 'recipes' ? { view: 'recipes' } : kind === 'cart' ? { view: 'shop' } : { view: kind || 'recipes' };
+  foodG = 'cook';
+  if (STATE.drawer !== 'food'){ openDrawer('food'); return; }
+  syncFoodBar(); applyFood();
+}
+function applyDeepTab(){
+  const t = QS.get('tab'); if (!t || !DRAWERS[t] || t === 'place') return;
+  if (t === 'food'){
+    const fg = QS.get('fg'); if (fg && ['all', 'food', 'wine', 'grape', 'liquor', 'cook'].indexOf(fg) >= 0) foodG = fg;
+    if (foodG === 'cook'){
+      const ct = QS.get('cooktab');
+      if (ct === 'swap') COOK_CMD = { swapCat: '전체' };
+      else if (ct === 'tech') COOK_CMD = { view: 'tech' };
+      else if (ct === 'pan') COOK_CMD = { filter: 't:pan' };
+      else if (ct === 'cart' || ct === 'shop') COOK_CMD = { view: 'shop' };
+      else if (ct === 'recipes') COOK_CMD = { view: 'recipes' };
+    }
+  }
+  openDrawer(t);
 }
 
 function renderPass(){
@@ -3038,7 +3108,14 @@ function bindEvents(){
     if (ap){ toggleAudio(ap.dataset.aplay); return; }
   });
   const drBody = document.getElementById('drBody');
+  drBody.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const kg = e.target.closest && e.target.closest('.ck-go[data-cook-go]'); if (!kg) return;
+    e.preventDefault(); goCook(kg.dataset.cookGo, kg.dataset.cookR || '');
+  });
   drBody.addEventListener('click', e => {
+    const cg = e.target.closest('[data-cook-go]');
+    if (cg){ goCook(cg.dataset.cookGo, cg.dataset.cookR || ''); return; }
     const el = e.target.closest('[data-stop],[data-place-go],[data-gostage],[data-ovstage],[data-ovall],[data-ovjump],[data-jump],[data-fg],[data-fs],[data-lb-src],[data-mk],[data-ms]');
     if (!el) return;
     const ds = el.dataset;
@@ -3120,6 +3197,7 @@ function init(){
   window.addEventListener('offline', () => { updateOffline(); syncTopH(); });
   registerSW();
   try { applyDeepDay(); } catch (e) {}
+  try { applyDeepTab(); } catch (e) {}
   window.__READY = true;
   setTimeout(() => { window.__READY = true; }, 600);
 }
