@@ -2779,6 +2779,12 @@ function renderStays(){
 function syncFoodBar(){
   $$('#drBody [data-fg]').forEach(b => { const on = b.dataset.fg === foodG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   $$('#drBody [data-fs]').forEach(b => { const on = b.dataset.fs === foodS; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  const seg = document.querySelector('#drBody .seg'), onb = seg && seg.querySelector('button.on');
+  if (seg && onb){ const sr = seg.getBoundingClientRect(), br = onb.getBoundingClientRect(); if (br.left < sr.left) seg.scrollLeft -= (sr.left - br.left) + 6; else if (br.right > sr.right) seg.scrollLeft += (br.right - sr.right) + 6; }
+}
+function scrollSegToOn(){
+  const seg = document.querySelector('#drBody .seg'), onb = seg && seg.querySelector('button.on');
+  if (seg && onb){ const sr = seg.getBoundingClientRect(), br = onb.getBoundingClientRect(); if (br.left < sr.left) seg.scrollLeft -= (sr.left - br.left) + 6; else if (br.right > sr.right) seg.scrollLeft += (br.right - sr.right) + 6; }
 }
 function renderFood(){
   const groups = [['all', tr('전체', 'All')], ['food', tr('먹거리', 'Food')], ['wine', tr('와인', 'Wine')], ['grape', tr('포도 품종', 'Grape')], ['liquor', tr('리큐르', 'Liqueurs')], ['cook', tr('숙소 요리', 'Home Cook')]];
@@ -2810,6 +2816,7 @@ function renderFood(){
   return h;
 }
 function applyFood(){
+  scrollSegToOn();
   const cook = foodG === 'cook';
   const fl = document.querySelector('#drBody .foodlist'), fr = document.querySelector('#drBody .fbar-row'), cr = document.getElementById('cookRoot');
   if (fl) fl.hidden = cook;
