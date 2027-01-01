@@ -195,6 +195,7 @@ html.drawer-open .scrim{opacity:1;pointer-events:auto}
   border:1px solid var(--hair);box-shadow:var(--shadow);transform:translateX(-14px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .22s}
 .drawer.on{transform:none;opacity:1;pointer-events:auto}
 .drawer[hidden]{display:none}
+.dr-grab{display:none}
 .dr-head{display:flex;align-items:baseline;gap:10px;padding:18px 20px 13px;border-bottom:1px solid var(--hair2);flex:none}
 .dr-head h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
 .dr-sub{font-size:10.5px;letter-spacing:.1em;color:var(--tx3);text-transform:uppercase;font-variant-numeric:tabular-nums}
@@ -767,13 +768,19 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 @media (max-width:640px){
   .topbar{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .18s}
   .drawer{transition:top .26s cubic-bezier(.22,1,.36,1),border-radius .24s,transform .28s cubic-bezier(.22,1,.36,1),opacity .22s}
+  /* ── pull-down 닫기: 드래그 핸들(36×4 pill) + overscroll 봉쇄 ── */
+  .dr-grab{display:flex;align-items:center;justify-content:center;flex:none;height:18px;margin:6px auto 0;padding:0;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  .dr-grab i{display:block;width:36px;height:4px;border-radius:999px;background:var(--hair);transition:background .18s}
+  .dr-grab:active i,html.pull-drag .dr-grab i{background:var(--tx3)}
+  .drawer,.dr-body{overscroll-behavior-y:contain}
+  html.drawer-full .dr-grab{height:auto;min-height:18px;margin-top:0;padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:2px;opacity:.35}
   html.drawer-full .topbar{transform:translateY(calc(-100% - 48px));opacity:0;pointer-events:none}
   html.drawer-full .topbar>*{pointer-events:none}
   html.drawer-full .drawer{top:0;border-radius:0;border-top:0}
   html.drawer-full.offline .drawer{top:28px}
   html.bigtext.drawer-full.offline .drawer{top:30px}
   html.drawer-full .dr-body{padding-top:0}
-  html.drawer-full .dr-head{padding-top:max(12px,calc(10px + env(safe-area-inset-top,0px)));padding-bottom:9px;cursor:pointer}
+  html.drawer-full .dr-head{padding-top:8px;padding-bottom:9px;cursor:pointer}
   html.drawer-full .dr-head .dr-x{cursor:pointer}
   html.drawer-full .fbar{padding-bottom:2px;gap:4px}
   html.drawer-full .fbar.cook{padding-bottom:0}
@@ -1226,6 +1233,7 @@ html.bigtext .ck-go{font-size:12px;height:26px}
 
 <div class="scrim" id="scrim"></div>
 <section class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drTitle" hidden>
+  <div class="dr-grab" id="drGrab" aria-hidden="true"><i></i></div>
   <div class="dr-head"><h2 id="drTitle">일정</h2><span class="dr-sub" id="drSub"></span><button class="dr-x" id="drClose" type="button" aria-label="닫기">×</button></div>
   <div class="dr-body" id="drBody"></div>
 </section>
@@ -2492,6 +2500,108 @@ function checkDrawerFull(){
   else if (st <= 2) applyDrawerFull(false);
 }
 function queueDrawerFullCheck(){ if (FULL_SHEET.raf) return; FULL_SHEET.raf = requestAnimationFrame(checkDrawerFull); }
+/* ── 모바일 pull-down-to-close: 기본 바텀시트에서 한 번 더 아래로 당기면 닫힘(지도 전면 복귀) ── */
+const PULL = { tracking: false, committed: false, startX: 0, startY: 0, startT: 0, lastY: 0, lastT: 0, samples: [], dy: 0, atTop: false, fromHead: false, fromGrab: false, wasFull: false, timer: 0 };
+let PULL_SUPPRESS = 0;
+const PULL_CLOSE_PX = 96, PULL_FLICK_PX = 44, PULL_FLICK_V = 0.55;
+function pullInlineReset(){
+  clearTimeout(PULL.timer); PULL.timer = 0;
+  const d = document.getElementById('drawer'), sc = document.getElementById('scrim');
+  if (d){ d.style.transition = ''; d.style.transform = ''; }
+  if (sc) sc.style.opacity = '';
+  document.documentElement.classList.remove('pull-drag');
+}
+function pullVelocity(now){
+  const s = PULL.samples; if (!s.length) return 0;
+  let ref = s[0];
+  for (let i = s.length - 1; i >= 0; i--){ if (s[i].t >= now - 100) ref = s[i]; else break; }
+  const dt = now - ref.t; if (dt < 1) return 0;
+  return (PULL.lastY - ref.y) / dt;   /* px/ms · 최근 100ms 구간 */
+}
+function bindPullClose(){
+  const dr = document.getElementById('drawer'), body = document.getElementById('drBody'), scrim = document.getElementById('scrim');
+  if (!dr || !body) return;
+  const isHoriz = t => !!(t && t.closest && t.closest('.seg, .sstrip, .ck-chips, .ck-sub, .pitem, input, textarea, select'));
+  dr.addEventListener('touchstart', e => {
+    PULL.tracking = false; PULL.committed = false;
+    if (e.touches.length !== 1) return;
+    if (!MQ_FULL.matches || !STATE.drawer) return;
+    if (document.querySelector('.cook-sheet.on, .lb.on')) return;   /* 상위 오버레이 열림 — 드로어 제스처 금지 */
+    const t = e.touches[0], tg = e.target;
+    if (tg && tg.closest && tg.closest('.dr-x')) return;             /* × 버튼은 즉시 클릭 */
+    const fromGrab = !!(tg && tg.closest && tg.closest('.dr-grab'));
+    const fromHead = fromGrab || !!(tg && tg.closest && tg.closest('.dr-head'));
+    if (!fromHead && isHoriz(tg)) return;                            /* 가로 스크롤 우선 */
+    const now = performance.now();
+    PULL.tracking = true; PULL.committed = false;
+    PULL.startX = t.clientX; PULL.startY = t.clientY; PULL.startT = now;
+    PULL.lastY = t.clientY; PULL.lastT = now;
+    PULL.samples = [{ y: t.clientY, t: now }];
+    PULL.dy = 0;
+    PULL.atTop = body.scrollTop <= 1;
+    PULL.fromGrab = fromGrab; PULL.fromHead = fromHead;
+    PULL.wasFull = document.documentElement.classList.contains('drawer-full');
+  }, { passive: true });
+  dr.addEventListener('touchmove', e => {
+    if (!PULL.tracking) return;
+    if (e.touches.length !== 1){ PULL.tracking = false; PULL.committed = false; return; }
+    const t = e.touches[0], now = performance.now();
+    const dx = t.clientX - PULL.startX, dy = t.clientY - PULL.startY;
+    PULL.lastY = t.clientY; PULL.lastT = now;
+    PULL.samples.push({ y: t.clientY, t: now }); if (PULL.samples.length > 16) PULL.samples.shift();
+    if (dy < -24){ PULL.tracking = false; return; }                  /* 위로 스크롤 — 기존 흐름에 맡김 */
+    if (!PULL.committed){
+      const adx = Math.abs(dx);
+      let go = false;
+      if (PULL.fromHead && !PULL.wasFull) go = dy > 6 && dy > adx * 1.15;
+      else if (PULL.fromGrab && PULL.wasFull) go = dy > 6 && dy > adx * 1.15;   /* 핸들은 풀페이지에서도 끌린다 */
+      else if (!PULL.fromHead) go = !PULL.wasFull && PULL.atTop && body.scrollTop <= 1 && dy > 10 && dy > adx * 1.35;
+      if (!go){ if (adx > 36) PULL.tracking = false; return; }
+      PULL.committed = true;
+      clearTimeout(PULL.timer); PULL.timer = 0;
+      document.documentElement.classList.add('pull-drag');
+    }
+    if (e.cancelable) e.preventDefault();                            /* Chrome pull-to-refresh 원천 차단 */
+    const d = Math.max(0, dy);
+    PULL.dy = d;
+    dr.style.transition = 'none';
+    dr.style.transform = 'translate3d(0,' + d + 'px,0)';
+    if (scrim) scrim.style.opacity = String(Math.max(0, 1 - d / (window.innerHeight * 0.55)));
+  }, { passive: false });
+  const finish = e => {
+    if (!PULL.tracking) return;
+    const wasCommitted = PULL.committed;
+    const cancelled = !!(e && e.type === 'touchcancel');
+    PULL.tracking = false; PULL.committed = false;
+    if (!wasCommitted){ return; }
+    const now = performance.now();
+    if (e && e.changedTouches && e.changedTouches.length){ PULL.lastY = e.changedTouches[0].clientY; PULL.lastT = now; }
+    const dy = PULL.dy, vy = pullVelocity(now);
+    const shouldClose = !cancelled && (dy > PULL_CLOSE_PX || (vy > PULL_FLICK_V && dy > PULL_FLICK_PX));
+    PULL_SUPPRESS = now + 360;                                       /* 유령 click 차단 */
+    document.documentElement.classList.remove('pull-drag');
+    if (shouldClose){
+      dr.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1)';
+      dr.style.transform = 'translate3d(0,100%,0)';
+      if (scrim) scrim.style.opacity = '0';
+      PULL.timer = setTimeout(() => {
+        dr.style.transition = '';
+        closeDrawer();                                               /* 지도 전면 복귀 + drawer-full 리셋 */
+        dr.style.transform = 'translate3d(0,100%,0)';                /* .on 해제 뒤에도 화면 밖 유지 */
+        if (scrim) scrim.style.opacity = '';
+        PULL.timer = setTimeout(pullInlineReset, 320);
+      }, 220);
+    } else {
+      dr.style.transition = 'transform .24s cubic-bezier(.22,1,.36,1)';
+      dr.style.transform = 'translate3d(0,0,0)';
+      if (scrim) scrim.style.opacity = '';
+      PULL.timer = setTimeout(pullInlineReset, 240);
+    }
+  };
+  dr.addEventListener('touchend', finish, { passive: true });
+  dr.addEventListener('touchcancel', finish, { passive: true });
+  document.addEventListener('click', e => { if (performance.now() < PULL_SUPPRESS){ e.stopPropagation(); e.preventDefault(); } }, true);
+}
 function updateChrome(){
   const wmT = document.getElementById('wmTitle'), wmS = document.getElementById('wmSub'), wmSt = document.getElementById('wmStage');
   if (wmT) wmT.textContent = tr('이탈리아 2027', 'Italy 2027');
@@ -3110,6 +3220,10 @@ function openDrawer(name){
   if (!DRAWERS[name]) return;
   STATE.drawer = name;
   const d = document.getElementById('drawer');
+  clearTimeout(PULL.timer); PULL.timer = 0;
+  d.style.transition = ''; d.style.transform = '';
+  const sc0 = document.getElementById('scrim'); if (sc0) sc0.style.opacity = '';
+  document.documentElement.classList.remove('pull-drag');
   d.hidden = false;
   requestAnimationFrame(() => d.classList.add('on'));
   document.documentElement.classList.add('drawer-open');
@@ -3212,6 +3326,7 @@ function bindEvents(){
     try { b.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' }); } catch (err) { b.scrollTop = 0; }
   });
   drBody.addEventListener('scroll', queueDrawerFullCheck, { passive: true });
+  bindPullClose();
   try { const onMq = () => { if (!MQ_FULL.matches) resetDrawerFull(); else queueDrawerFullCheck(); }; if (MQ_FULL.addEventListener) MQ_FULL.addEventListener('change', onMq); else if (MQ_FULL.addListener) MQ_FULL.addListener(onMq); } catch (e) {}
   const dp = document.getElementById('dockPhoto');
   dp.addEventListener('click', () => openLb(dp.dataset.lbSrc || document.getElementById('dockImg').getAttribute('src'), document.getElementById('dockImg').alt));
@@ -3303,6 +3418,10 @@ window.__QA = {
   fullSheet: () => {
     const dr = document.getElementById('drawer'), tb = document.querySelector('.topbar'), bd = document.getElementById('drBody');
     return { on: document.documentElement.classList.contains('drawer-full'), top: dr ? Math.round(dr.getBoundingClientRect().top) : null, topbarBottom: tb ? Math.round(tb.getBoundingClientRect().bottom) : null, topH: topHpx(), scrollTop: bd ? Math.round(bd.scrollTop) : 0, sh: bd ? bd.scrollHeight : 0, ch: bd ? bd.clientHeight : 0, locked: performance.now() < FULL_SHEET.lockUntil };
+  },
+  pull: () => {
+    const dr = document.getElementById('drawer'), sc = document.getElementById('scrim'), gr = document.getElementById('drGrab');
+    return { tracking: PULL.tracking, committed: PULL.committed, dy: Math.round(PULL.dy), wasFull: PULL.wasFull, fromHead: PULL.fromHead, fromGrab: PULL.fromGrab, suppress: performance.now() < PULL_SUPPRESS, transform: dr ? dr.style.transform : '', transition: dr ? dr.style.transition : '', scrim: sc ? sc.style.opacity : '', grab: gr ? Math.round(gr.getBoundingClientRect().height) : 0, grabDisplay: gr ? getComputedStyle(gr).display : '', grabOpacity: gr ? getComputedStyle(gr).opacity : '' };
   }
 };
 init();

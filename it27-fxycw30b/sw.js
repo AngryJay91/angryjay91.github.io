@@ -1,6 +1,6 @@
 /* it27 field offline cache — app shell precache + runtime cache (tiles/images LRU)
    배포마다 VER만 교체하면 새 캐시로 갈아탄다. */
-const VER = 'it27-v3-fullsheet-11e17f42';
+const VER = 'it27-v4-pullclose-7e3b0537';
 const SHELL = VER + '-shell';
 const IMGC = VER + '-img';
 const TILEC = VER + '-tiles';
