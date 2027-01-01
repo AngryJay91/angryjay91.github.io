@@ -6,10 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" id="themeColor" content="#0C0E11">
-<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=(q==='light'||q==='dark')?q:localStorage.getItem('it27_theme');var t=s==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='dark'?'#0C0E11':'#EFECE5');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=(q==='light'||q==='dark')?q:localStorage.getItem('it27_theme');var t=s==='light'?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var ff=localStorage.getItem('it27_font');if(ff==='big')document.documentElement.classList.add('bigtext');var m=document.getElementById('themeColor');if(m)m.setAttribute('content',t==='dark'?'#0C0E11':'#EFECE5');}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <title>이탈리아 2027 · 1.13–1.29 · 5인 16박 17일</title>
 <meta name="description" id="metaDesc" content="2027년 1월 13일–29일, 로마 인아웃 16박 17일. 라디코파니·피렌체·몬타냐나·로카스칼레냐·모노폴리·아말피·나폴리·로마. 일정·숙소·먹거리·지도.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C0E11'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23F6F0E2'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/pwa-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이탈리아 2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -765,6 +769,351 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
   .ovjump{gap:5px}
   .ovjump .act2{padding:0 8px;font-size:11px}
 }
+
+
+/* ════════════════════════════════════════════════════════════════
+   Field UX — 오늘 칩 · A+ · tel: · 주차 지도 · 오프라인
+   ════════════════════════════════════════════════════════════════ */
+.st-row{display:flex;align-items:center;gap:12px}
+.today-chip{appearance:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:var(--tx);font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:.05em;line-height:1;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 8px 20px -14px rgba(0,0,0,.55)}
+.today-chip:hover{background:var(--chip)}
+.today-chip b{font-weight:700}
+.today-chip .tc-sub{font-weight:500;color:var(--tx2);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.today-chip .tc-dot{width:5px;height:5px;border-radius:50%;background:var(--warn);flex:none;box-shadow:0 0 0 3px var(--warnBg)}
+.font-tog{appearance:none;background:none;border:0;width:28px;height:28px;border-radius:999px;cursor:pointer;color:var(--tx);display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:10.5px;font-weight:700;letter-spacing:-.02em;line-height:1;flex:none}
+.font-tog:hover{background:var(--chip)}
+.font-tog[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-tx)}
+.offbar{display:none;position:fixed;z-index:940;left:50%;top:8px;transform:translateX(-50%);align-items:center;gap:6px;height:20px;padding:0 10px;border-radius:999px;background:var(--glass);border:1px solid var(--hair);color:var(--tx2);font-size:10px;font-weight:600;letter-spacing:.05em;white-space:nowrap;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.offbar::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--warn);flex:none}
+html.offline .offbar{display:inline-flex}
+html.offline .topbar{top:34px}
+.dtag{align-self:flex-start;display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:999px;background:var(--btn-bg);color:var(--btn-tx);font-style:normal;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:3px}
+details.day.is-today{border-color:var(--tx3)}
+.lgpt{flex:1 1 auto}
+.lgpm{flex:none;display:inline-flex;align-items:center;gap:3px;height:24px;margin-top:-2px;padding:0 8px;border-radius:999px;border:1px solid var(--hair);color:var(--tx2);font-size:10px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap;text-decoration:none}
+.lgpm:hover{color:var(--tx);background:var(--chip)}
+.lgpm .ar{font-size:10px;opacity:.75}
+a.telx{color:inherit;text-decoration:underline;text-decoration-color:var(--tx3);text-decoration-thickness:1px;text-underline-offset:2px;white-space:nowrap}
+a.telx:hover,a.telx:active{color:var(--tx);text-decoration-color:var(--tx)}
+.spv-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.spv-phone{display:block;color:var(--tx);text-decoration:underline;text-decoration-color:var(--tx3);text-decoration-thickness:1px;text-underline-offset:2px}
+.spv-acts{display:inline-flex;align-items:center;gap:5px}
+.spv-act{appearance:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--tx);font-family:inherit;font-size:10px;font-weight:600;letter-spacing:.03em;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.spv-act:hover{background:var(--chip)}
+.spv-act.call{background:var(--btn-bg);color:var(--btn-tx);border-color:transparent}
+.spv-act.call:hover{opacity:.9;background:var(--btn-bg)}
+.pklots li{display:flex;flex-direction:column;gap:4px}
+.pklots li>.lotbtn{align-self:stretch}
+.lot-tel{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--hair);color:var(--tx);font-size:10.5px;font-weight:600;letter-spacing:.02em;line-height:1;text-decoration:none;white-space:nowrap}
+.lot-tel:hover{background:var(--chip)}
+/* 기존(7acf414) 미세 넘침 2건 보정 — 모바일 마감일 날짜열 · 641–1100 EN 구간 헤더 날짜 */
+@media (max-width:640px){ .dl .dl-d{width:68px} }
+@media (min-width:641px) and (max-width:1100px){ .dr-stage{flex-wrap:wrap} .dr-stage .ds-d{white-space:normal;text-align:right;margin-left:auto} }
+@media (max-width:640px){
+  .st-row{grid-area:step;width:100%;gap:8px}
+  .st-row .stepper{flex:1 1 auto;width:auto;justify-content:space-between;gap:0}
+  .today-chip{height:24px;padding:0 8px;font-size:10px;gap:4px}
+  .m-mini .font-tog{width:24px;height:24px;font-size:10px}
+  .pillbar .font-tog{display:none}
+  html.offline .topbar{top:34px}
+}
+
+/* ════ A+ 큰 글씨 모드 (자동 생성: 기존 CSS font-size → 최소 12px·본문 14.5~16.5px) ════ */
+html.bigtext body{font-size:16.5px}
+html.bigtext .wordmark .wm{font-size:16.5px}
+html.bigtext .wordmark small{font-size:12px}
+html.bigtext .stepper button{font-size:12px}
+html.bigtext .pitem{font-size:14.5px}
+html.bigtext .pitem.budget .ar,html.bigtext .pitem.culture .ar{font-size:13px}
+html.bigtext .lang button{font-size:13px}
+html.bigtext .theme-tog{font-size:15.5px}
+html.bigtext .dock-photo span{font-size:12px}
+html.bigtext .dock-kick{font-size:12px}
+html.bigtext .h1{font-size:clamp(21px,2.0vw,30px)}
+html.bigtext .sub{font-size:16.5px}
+html.bigtext .dock-next{font-size:16.5px}
+html.bigtext .dock-acts{font-size:13px}
+html.bigtext .dact{font-size:13px}
+html.bigtext .dact.nav{font-size:17px}
+html.bigtext .btn-dir{font-size:15.5px}
+html.bigtext .pv b{font-size:13px}
+html.bigtext .pv span{font-size:12px}
+html.bigtext .credit{font-size:12px}
+html.bigtext .dr-head h2{font-size:21px}
+html.bigtext .dr-sub{font-size:12px}
+html.bigtext .dr-x{font-size:17px}
+html.bigtext .dr-search{font-size:15.5px}
+html.bigtext .chip2{font-size:13px}
+html.bigtext .chipcount{font-size:12px}
+html.bigtext .dr-h{font-size:12px}
+html.bigtext .dr-stage .ds-num{font-size:12px}
+html.bigtext .dr-stage .ds-t{font-size:17px}
+html.bigtext .dr-stage .ds-d{font-size:12px}
+html.bigtext details.day>summary::after{font-size:17px}
+html.bigtext .d-date{font-size:12px}
+html.bigtext .d-title{font-size:15.5px}
+html.bigtext .leg{font-size:15px}
+html.bigtext .leg .lt{font-size:14.5px}
+html.bigtext .leg .ld{font-size:13px}
+html.bigtext .leg.hdr{font-size:13px}
+html.bigtext .lgt-t{font-size:12px}
+html.bigtext .lgt-2 .lgt-d{font-size:12px}
+html.bigtext .lgh .lgx{font-size:15.5px}
+html.bigtext .gcnt{font-size:12px}
+html.bigtext .lgh .lgd{font-size:13px}
+html.bigtext .lgi-row{font-size:15px}
+html.bigtext .bg{font-size:12px}
+html.bigtext .bg.b-res{font-size:12px}
+html.bigtext .lgi-row .lid{font-size:13px}
+html.bigtext .wnote{font-size:13px}
+html.bigtext .wgrp-h{font-size:12px}
+html.bigtext .wgrp li{font-size:13px}
+html.bigtext .lgpk{font-size:12px}
+html.bigtext .lgpt{font-size:13px}
+html.bigtext .lgfl{font-size:12px}
+html.bigtext .frow{font-size:14.5px}
+html.bigtext .frow-a{font-size:14.5px}
+html.bigtext .frow-m{font-size:14.5px}
+html.bigtext .frow-m b{font-size:14.5px}
+html.bigtext .frow-m i{font-size:13px}
+@media (max-width:420px){
+html.bigtext .lgt-t{font-size:12px}
+}
+html.bigtext details.notes{font-size:13px}
+html.bigtext details.notes>summary{font-size:12px}
+html.bigtext .nk{font-size:12px}
+html.bigtext .note p{font-size:14.5px}
+html.bigtext .stay-when{font-size:12px}
+html.bigtext .stay h3{font-size:16.5px}
+html.bigtext .stay .where{font-size:13px}
+html.bigtext .spk{font-size:12px}
+html.bigtext .spv{font-size:13px}
+html.bigtext .spv-btn em{font-size:12px}
+html.bigtext .stay-line{font-size:13px}
+html.bigtext .stay-more>summary{font-size:13px}
+html.bigtext .stay-more-b{font-size:13px}
+html.bigtext .stay-parkline{font-size:13px}
+html.bigtext .stay-facts{font-size:14.5px}
+html.bigtext .stay-note{font-size:14.5px}
+html.bigtext .act2{font-size:13px}
+html.bigtext .pkbox{font-size:13px}
+html.bigtext .seg button{font-size:13px}
+html.bigtext .sstrip .chip2{font-size:13px}
+html.bigtext .dk{font-size:12px}
+html.bigtext .dish h3{font-size:16px}
+html.bigtext .dish .rg{font-size:12px}
+html.bigtext .dish p{font-size:13px}
+html.bigtext .dish-acts .act2{font-size:12px}
+html.bigtext .drep{font-size:12px}
+html.bigtext .pass-code{font-size:20px}
+html.bigtext .pass-route{font-size:12px}
+html.bigtext .pass-times{font-size:15.5px}
+html.bigtext .pass-dur{font-size:12px}
+html.bigtext .pass-cities{font-size:13px}
+html.bigtext .pass-facts{font-size:12px}
+html.bigtext .pass-stub .ps-air{font-size:18px}
+html.bigtext .pass-stub .ps-cab{font-size:12px}
+html.bigtext .pass-stub .ps-pax{font-size:12px}
+html.bigtext .pnr-pax{font-size:13px}
+html.bigtext .pnr-k{font-size:12px}
+html.bigtext .pnr-code{font-size:19px}
+html.bigtext .pnr-cp{font-size:12px}
+html.bigtext .pnr-amt{font-size:14.5px}
+html.bigtext .cl{font-size:12px}
+html.bigtext .vtag{font-size:12px}
+html.bigtext .vt-t b{font-size:16px}
+html.bigtext .vt-t span{font-size:12px}
+html.bigtext .vt-when{font-size:14.5px}
+html.bigtext .vt-when span{font-size:13px}
+html.bigtext .kv2{font-size:14.5px}
+html.bigtext .kv2 dt{font-size:13px}
+html.bigtext .vroute{font-size:13px}
+html.bigtext .c2-t{font-size:16.5px}
+html.bigtext .c2-s{font-size:13px}
+html.bigtext .pkline{font-size:13px}
+html.bigtext .price{font-size:14.5px}
+html.bigtext .price .pu{font-size:13px}
+html.bigtext .fineprint{font-size:13px}
+html.bigtext .memo .mk{font-size:12px}
+html.bigtext .memo p{font-size:13px}
+html.bigtext .lrow{font-size:14.5px}
+html.bigtext .lrow .ln{font-size:12px}
+html.bigtext .lrow .lt .ls{font-size:13px}
+html.bigtext .lrow .lb{font-size:12px}
+html.bigtext .ost-head b{font-size:16.5px}
+html.bigtext .ost-head .ds-num{font-size:12px}
+html.bigtext .ost-d{font-size:12px}
+html.bigtext .ost-it{font-size:12px}
+html.bigtext .olede{font-size:14.5px}
+html.bigtext .oaltnote{font-size:13px}
+html.bigtext .dl{font-size:14.5px}
+html.bigtext .dl .dl-d em{font-size:12px}
+html.bigtext .dl .dl-b span{font-size:13px}
+html.bigtext details.pkblk>summary{font-size:15px}
+html.bigtext details.pkblk>summary i{font-size:12px}
+html.bigtext .pknote{font-size:13px}
+html.bigtext .lotbtn{font-size:13px}
+html.bigtext .lotbtn span{font-size:13px}
+html.bigtext .mf-scroll .chip2{font-size:13px}
+html.bigtext .mhub-f .chipcount{font-size:12px}
+html.bigtext .mhub-s .chip2{font-size:13px}
+html.bigtext .vopen{font-size:12px}
+html.bigtext .vopen i{font-size:13px}
+html.bigtext .lb-x{font-size:20px}
+html.bigtext .toast{font-size:15px}
+html.bigtext .dbadge{font-size:12px}
+html.bigtext .d3-lede{font-size:13px}
+html.bigtext .v3d-tag{font-size:12px}
+html.bigtext .v3d-dur{font-size:12px}
+html.bigtext .v3d-play{font-size:13px}
+html.bigtext .v3d-play i{font-size:12px}
+html.bigtext .v3d-t{font-size:16px}
+html.bigtext .v3d-s{font-size:13px}
+html.bigtext .v3d-open{font-size:13px}
+html.bigtext .v3d-aud{font-size:13px}
+html.bigtext .v3d-aud .va-ic{font-size:12px}
+html.bigtext .v3d-aud .va-d{font-size:12px}
+html.bigtext .vs-ic{font-size:12px}
+html.bigtext .vs-x b{font-size:14.5px}
+html.bigtext .vs-m i{font-size:12px}
+html.bigtext .vs-b{font-size:12px}
+html.bigtext details.docday>summary{font-size:14.5px}
+html.bigtext details.docday>summary em{font-size:12px}
+html.bigtext details.docday>summary::after{font-size:16.5px}
+html.bigtext details.docall>summary,html.bigtext details.docep>summary{font-size:14.5px}
+html.bigtext details.docall>summary em,html.bigtext details.docep>summary em{font-size:12px}
+html.bigtext details.docall>summary::after,html.bigtext details.docep>summary::after{font-size:16.5px}
+html.bigtext details.docep>summary{font-size:13px}
+html.bigtext details.docep>summary span{font-size:12px}
+html.bigtext .cv-t{font-size:16px}
+html.bigtext .cv-sub{font-size:13px}
+html.bigtext .cv-open{font-size:13px}
+html.bigtext .cv-ic{font-size:12px}
+html.bigtext .cv-x b{font-size:14.5px}
+html.bigtext .cv-s{font-size:12px}
+html.bigtext .cv-d{font-size:12px}
+html.bigtext .cv-tag{font-size:12px}
+html.bigtext .cv-dur{font-size:12px}
+html.bigtext .cv-play{font-size:13px}
+html.bigtext .cv-play i{font-size:12px}
+html.bigtext .cv-foot .cv-open{font-size:12px}
+html.bigtext .cvx-pl{font-size:13px}
+html.bigtext .cvx-now .cnow-l{font-size:13px}
+html.bigtext .cvx-now .cnow{font-size:13px}
+html.bigtext .cvx-ep{font-size:12px}
+html.bigtext .cvx-reg{font-size:12px}
+html.bigtext .cvx-dur{font-size:12px}
+html.bigtext .cvx-t{font-size:16.5px}
+html.bigtext .cvx-s{font-size:13px}
+html.bigtext .cch{font-size:12px}
+html.bigtext .cb-l{font-size:12px}
+html.bigtext .cb-v{font-size:14.5px}
+html.bigtext .cb-track.zero::after{font-size:12px}
+html.bigtext .cb-cap{font-size:12px}
+html.bigtext .cb-stop b{font-size:13px}
+html.bigtext .cb-stop span{font-size:12px}
+html.bigtext .cb-legend span{font-size:12px}
+html.bigtext .wchip b{font-size:15.5px}
+html.bigtext .wchip .wm{font-size:13px}
+html.bigtext .wchip em{font-size:12px}
+html.bigtext .wchip .wcp{font-size:12px}
+html.bigtext .qk{font-size:12px}
+@media (max-width:400px){
+html.bigtext .qk{font-size:12px}
+}
+@media (max-width:640px){
+html.bigtext .wordmark .wm{font-size:15.5px}
+html.bigtext .wordmark small{font-size:12px}
+html.bigtext .m-mini .lang button{font-size:12px}
+html.bigtext .m-mini .theme-tog{font-size:14.5px}
+html.bigtext .stepper button{font-size:12px}
+html.bigtext .pitem{font-size:13px}
+html.bigtext .dock-photo span{font-size:12px}
+html.bigtext .dock-kick{font-size:12px}
+html.bigtext .h1{font-size:19px}
+html.bigtext .sub{font-size:15px}
+html.bigtext .dock-next{font-size:15px}
+html.bigtext .dock-acts{font-size:12px}
+html.bigtext .dact{font-size:12px}
+html.bigtext .dact.nav{font-size:15.5px}
+html.bigtext .credit{font-size:12px}
+html.bigtext .dr-head h2{font-size:19px}
+html.bigtext .pass-stub .ps-air{font-size:16.5px}
+html.bigtext .pass-code{font-size:18px}
+}
+@media (max-width:420px){
+html.bigtext .pitem{font-size:12px}
+html.bigtext .ovjump .act2{font-size:13px}
+}
+
+/* ── A+ 큰 글씨 모드: 터치 타깃 38~40px · 그리드 폭 보정 ── */
+html.bigtext .act2{height:40px;padding:0 14px}
+html.bigtext .chip2{height:40px;padding:0 14px}
+html.bigtext .seg button{height:40px;padding:0 13px}
+html.bigtext .sstrip .chip2{height:38px;padding:0 12px}
+html.bigtext .mf-scroll .chip2,html.bigtext .mhub-s .chip2{height:38px;padding:0 12px}
+html.bigtext .spv-act{height:38px;padding:0 13px}
+html.bigtext .spv-btn em{padding:3px 8px}
+html.bigtext .dr-search{height:44px}
+html.bigtext .dr-x{width:40px;height:40px}
+html.bigtext .dact{height:38px;padding:0 12px}
+html.bigtext .dact.nav{width:38px}
+html.bigtext .pitem{height:40px}
+html.bigtext .pillbar{height:44px}
+html.bigtext .theme-tog,html.bigtext .font-tog{width:40px;height:40px}
+html.bigtext .lang button{height:40px}
+html.bigtext .m-mini .lang button{height:36px}
+html.bigtext .m-mini .theme-tog,html.bigtext .m-mini .font-tog{width:36px;height:36px}
+html.bigtext .m-mini{height:40px}
+html.bigtext .today-chip{height:38px;padding:0 12px}
+html.bigtext .lgpm{height:38px;padding:0 12px;margin-top:0}
+html.bigtext .lot-tel{height:38px;padding:0 12px;font-size:13px}
+html.bigtext .lgpm{font-size:12.5px}
+html.bigtext .lgpm .ar{font-size:12px}
+html.bigtext .dtag{font-size:12px;height:20px;padding:0 8px}
+html.bigtext .spv-act{font-size:13px}
+html.bigtext .today-chip{font-size:12.5px}
+html.bigtext .font-tog{font-size:13px}
+html.bigtext .offbar{font-size:12px}
+html.bigtext .lgpk{width:20px;height:20px}
+html.bigtext .frow{padding:9px 2px 9px 1px}
+html.bigtext .frow-a{width:38px;height:38px}
+html.bigtext .lotbtn{padding:10px 11px}
+html.bigtext .vopen{height:38px;padding:0 12px}
+html.bigtext details.day>summary{padding:12px 38px 11px 14px}
+html.bigtext details.notes>summary,html.bigtext details.docday>summary,html.bigtext details.pkblk>summary,html.bigtext .stay-more>summary{padding-top:10px;padding-bottom:8px}
+html.bigtext .lgrp{grid-template-columns:46px minmax(0,1fr);column-gap:8px}
+html.bigtext .lgrp::before{left:45.5px}
+html.bigtext .lgt{padding-right:8px}
+html.bigtext .lgi-row{grid-template-columns:44px minmax(0,1fr);padding-top:9px;padding-bottom:9px}
+html.bigtext .lgrps.en .lgi-row{grid-template-columns:58px minmax(0,1fr)}
+html.bigtext .lgh{padding-top:12px;padding-bottom:4px}
+html.bigtext .offbar{height:24px;padding:0 12px}
+html.bigtext .toast{top:104px}
+html.bigtext .dr-stage{flex-wrap:wrap}
+html.bigtext .dr-stage .ds-d{white-space:normal;margin-left:auto;text-align:right;min-width:0}
+html.bigtext .dl{flex-wrap:wrap}
+html.bigtext .dl .dl-d{width:auto;flex:none}
+html.bigtext .dl-b{flex:1 1 auto;min-width:0}
+@media (min-width:641px) and (max-width:1100px){
+  html.bigtext .pitem{font-size:13px;padding:0 8px}
+  html.bigtext .theme-tog,html.bigtext .font-tog{width:38px;height:38px}
+}
+@media (max-width:640px){
+  html.bigtext .offbar{top:6px}
+  html.bigtext .topbar{row-gap:10px}
+  html.bigtext .pillbar{height:42px}
+  html.bigtext .stepper button{min-width:24px;padding-top:8px;padding-bottom:8px;min-height:38px}
+  html.bigtext .today-chip{height:36px;padding:0 10px;font-size:12px}
+  html.bigtext .m-mini .font-tog{font-size:12px}
+  html.bigtext .offbar{font-size:12px}
+  html.bigtext .toast{top:132px}
+  html.bigtext .lgrp{grid-template-columns:48px minmax(0,1fr)}
+  html.bigtext .lgrp::before{left:47.5px}
+  html.bigtext .lgi-row{grid-template-columns:42px minmax(0,1fr)}
+  html.bigtext .lgrps.en .lgi-row{grid-template-columns:56px minmax(0,1fr)}
+}
+
 </style>
 </head>
 <body>
@@ -773,6 +1122,7 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
 <div class="shade" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="topscrim" aria-hidden="true"></div>
+<div class="offbar" id="offbar" role="status" aria-live="polite"></div>
 
 <header class="topbar">
   <button class="wordmark" id="wordmark" type="button" aria-label="전체 코스 보기">
@@ -785,9 +1135,12 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
     <button class="theme-tog" type="button" data-theme-btn aria-label="다크 · 라이트 테마 전환"><span class="tt-ic tt-sun" aria-hidden="true">☀️</span><span class="tt-ic tt-moon" aria-hidden="true">🌙</span></button>
+    <button class="font-tog" type="button" data-font-btn aria-pressed="false" aria-label="큰 글씨 모드"><span aria-hidden="true">A+</span></button>
   </div>
   <div class="top-ctl">
-    <nav class="stepper" id="stepper" aria-label="구간 선택">
+    <div class="st-row">
+      <button class="today-chip" id="todayChip" type="button" aria-label="오늘 일정으로 이동"><b>오늘</b></button>
+      <nav class="stepper" id="stepper" aria-label="구간 선택">
       <button type="button" data-s="0">00</button>
       <button type="button" data-s="1">01</button>
       <button type="button" data-s="2">02</button>
@@ -797,7 +1150,8 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
       <button type="button" data-s="6">06</button>
       <button type="button" data-s="7">07</button>
       <button type="button" data-s="8">08</button>
-    </nav>
+      </nav>
+    </div>
     <div class="pillbar" id="pillbar" role="toolbar" aria-label="메뉴">
       <div class="pgroup">
         <button class="pitem" id="tabItin" type="button" data-tab="itinerary" aria-pressed="false">일정</button>
@@ -809,6 +1163,7 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
         <a class="pitem budget ko-only" href="budget.html" aria-label="결제 가계부">가계부 <span class="ar" aria-hidden="true">↗</span></a>
       </div>
       <span class="pdiv" aria-hidden="true"></span>
+      <button class="font-tog" type="button" data-font-btn aria-pressed="false" aria-label="큰 글씨 모드"><span aria-hidden="true">A+</span></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -941,6 +1296,65 @@ const hasHangul = s => /[\uac00-\ud7a3]/.test(s);
 const textW = (s, fs) => String(s || '').length * (hasHangul(s) ? fs * 1.02 : fs * 0.76);
 const mapsUrl = q => { q = String(q || '').trim(); return q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : ''; };
 
+/* ── 현장: 전화번호 → tel: 직통, 주차 안내 → Google Maps 직통 ── */
+const TEL_RE = /\+39[\s\u00a0]?\d(?:[\s\u00a0]?\d){8,9}\b/g;
+const telHref = s => 'tel:+39' + String(s || '').replace(/\D/g, '').replace(/^39/, '');
+function enhancePhones(root){
+  if (!root || !document.createTreeWalker) return;
+  const skip = el => { for (let n = el; n && n !== root; n = n.parentNode){ if (n.nodeType === 1 && (n.tagName === 'A' || n.tagName === 'BUTTON' || n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.classList.contains('no-tel'))) return true; } return false; };
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+  nodes.forEach(tn => {
+    const s = tn.nodeValue || ''; if (s.indexOf('+39') < 0) return;
+    const el = tn.parentElement; if (!el || skip(el)) return;
+    TEL_RE.lastIndex = 0; if (!TEL_RE.test(s)) return; TEL_RE.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0, m;
+    while ((m = TEL_RE.exec(s))){
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      const a = document.createElement('a'); a.className = 'telx'; a.href = telHref(m[0]); a.textContent = m[0].trim();
+      frag.appendChild(a); last = m.index + m[0].length;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    tn.parentNode.replaceChild(frag, tn);
+  });
+}
+/* 일정 ‘P’ 주차 안내 행 23개 중 실제 시설·주소가 식별되는 21개 행만 직통(키 = 구간-일-묶음 인덱스).
+   4-0-1(팔롬바로 숙소 인근 공영 주차) · 5-0-2(모노폴리 숙소 앞 도로)는 고유 시설이 없어 제외. */
+const PARK_LINK = {
+  '1-0-1': 'Parcheggio Campo della Fiera Orvieto',
+  '1-0-2': 'Parcheggio via Antese Radicofani',
+  '2-0-1': 'Parcheggio Via degli Archi Pienza',
+  '2-0-2': 'Parcheggio 1 Montepulciano Piazza Don Minzoni',
+  '2-0-3': 'Parcheggio Villa Costanza Firenze',
+  '3-0-1': 'Parcheggio Piazza VIII Agosto Bologna',
+  '3-1-1': 'Parcheggio Funivia Malcesine Monte Baldo',
+  '4-0-0': 'Sorgenti del Fiume Verde Via Isla Fara San Martino',
+  '5-0-0': 'Parcheggio Castello di Roccascalegna',
+  '5-0-1': 'Parcheggio Marco Polo Polignano a Mare',
+  '5-1-1': 'Parcheggio Ex Foro Boario Lecce',
+  '5-1-2': "Parcheggio Sant'Antonio Otranto",
+  '6-0-0': 'Parcheggio Piazzale Biagio Miraglia Alberobello',
+  '6-0-1': 'Parcheggio Via Lucana Matera',
+  '6-1-1': 'Garage Mandara Positano',
+  '6-1-2': 'Parcheggio Achille Lauro Sorrento',
+  '6-1-3': 'Parking Zeus Pompei',
+  '7-0-0': 'Parcheggio Matteotti Caserta',
+  '7-0-1': 'Wanda Bleisure Vomero Napoli',
+  '7-1-0': 'Parcheggio Via dei Papiri Ercolanesi Ercolano',
+  '8-0-0': 'Via della Giuliana 68, 00195 Roma RM, Italy'
+};
+function parkLinkHTML(si, di, gi){
+  const q = PARK_LINK[si + '-' + di + '-' + gi]; if (!q) return '';
+  return '<a class="lgpm" href="' + mapsUrl(q) + '" target="_blank" rel="noopener" aria-label="Google Maps — ' + esc(q) + '">' + esc(tr('지도', 'Map')) + ' <span class="ar" aria-hidden="true">↗</span></a>';
+}
+const TEL_ONE = /\+39[\s\u00a0]?\d(?:[\s\u00a0]?\d){8,9}\b/;
+function lotTelHTML(l){
+  const m = (String(l.f || '') + ' ' + String(l.t || '')).match(TEL_ONE);
+  if (!m) return '';
+  const num = m[0].trim();
+  return '<a class="lot-tel" href="' + telHref(num) + '" aria-label="' + esc(tr('전화 걸기', 'Call') + ' — ' + num) + '">' + esc(tr('통화', 'Call')) + ' ' + esc(num) + '</a>';
+}
+
 /* watermark-risky photos never shown as hero/dock (keys stay untouched) */
 const WM = new Set(['osteria_orsa', 'stoppani', 'pagani', 'monopoli', 'monopoli_mia', 'pitigliano', 'gallipoli', 'ai_4_venti', 'wanda']);
 const FALLBACK = { osteria_orsa: 'firenze', stoppani: 'due_torri', pagani: 'modena', monopoli: 'polignano', monopoli_mia: 'polignano', pitigliano: 'cascate', gallipoli: 'otranto', ai_4_venti: 'bologna', wanda: 'napoli' };
@@ -954,6 +1368,117 @@ const KIND_KO = { air: '공항', stay: '숙소', city: '도시', site: '스팟',
 const KIND_EN = { air: 'Airport', stay: 'Stay', city: 'City', site: 'Highlight', wine: 'Food & wine', shop: 'Shopping', car: 'Car hire', alt: 'Alternative', park: 'Parking', kid: 'Kids' };
 const kind = k => (LANG === 'en' ? KIND_EN : KIND_KO)[k] || k;
 const ZOOM_P = { air: 9.5, stay: 12.5, city: 11, site: 12, wine: 13, shop: 12.5, car: 13, alt: 10.5, park: 13, kid: 12 };
+
+/* ── 현장 사용성: 오늘 점프 (Europe/Rome) · 큰 글씨(A+) · 오프라인 ── */
+const DEEPLINK = ['stage', 'stop', 's', 'd', 'day'].some(k => QS.get(k) != null && QS.get(k) !== '');
+let URL_LOCK = false;
+const TRIP_START = '2027-01-13', TRIP_END = '2027-01-29';
+const ymdNum = s => { const p = String(s || '').split('-').map(Number); return (p.length === 3 && p[0] && p[1] && p[2]) ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN; };
+const ymdMD = s => { const p = String(s || '').split('-').map(Number); return p[1] + '/' + p[2]; };
+function romeToday(){
+  const q = QS.get('today');
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const o = {}; parts.forEach(p => { o[p.type] = p.value; });
+    if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+  } catch (e) {}
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+const TODAY_STR = romeToday();
+function todayTarget(){
+  const t = ymdNum(TODAY_STR), a = ymdNum(TRIP_START), b = ymdNum(TRIP_END);
+  if (t >= a && t <= b){
+    let hit = null;
+    STAGES.forEach((s, si) => (s.days || []).forEach((d, di) => {
+      const x0 = ymdNum(d.d0), x1 = ymdNum(d.d1);
+      if (!isNaN(x0) && x0 <= t && t <= (isNaN(x1) ? x0 : x1)) hit = { si: si, di: di };
+    }));
+    if (hit) return { inTrip: true, si: hit.si, di: hit.di, label: '', sub: ymdMD(TODAY_STR), dday: 0 };
+  }
+  const first = { si: 1, di: 0 };   /* 기간 외 → 01 라디코파니 1일차 */
+  if (t < a){ const n = Math.round((a - t) / 86400000); return { inTrip: false, si: first.si, di: first.di, label: 'D-' + n, sub: '· ' + ymdMD(TRIP_START), dday: n }; }
+  const n2 = Math.round((t - b) / 86400000);
+  return { inTrip: false, si: first.si, di: first.di, label: 'D+' + n2, sub: '· 01', dday: -n2 };
+}
+function updateTodayChip(){
+  const chip = document.getElementById('todayChip'); if (!chip) return;
+  const t = todayTarget(); const s = STAGES[t.si]; const d = s && s.days ? s.days[t.di] : null;
+  if (!s) return;
+  if (t.inTrip){
+    chip.innerHTML = '<i class="tc-dot" aria-hidden="true"></i><b>' + esc(tr('오늘', 'Today')) + '</b><span class="tc-sub">' + esc(ymdMD(TODAY_STR)) + '</span>';
+    chip.setAttribute('aria-label', tr('오늘 일정으로 이동', 'Go to today') + ' — ' + s.num + ' ' + s.title + (d ? ' · ' + d.title : ''));
+  } else {
+    chip.innerHTML = '<b>' + esc(t.label) + '</b><span class="tc-sub">' + esc(t.sub) + '</span>';
+    chip.setAttribute('aria-label', tr('첫날 일정으로 이동', 'Go to day one') + ' — ' + s.num + ' ' + s.title + ' ' + tr((t.di + 1) + '일차', 'day ' + (t.di + 1)));
+  }
+  chip.classList.toggle('live', !!t.inTrip);
+}
+function focusDay(si, di, smooth){
+  const body = document.getElementById('drBody'); if (!body) return false;
+  const det = body.querySelector('details.day[data-day="' + si + '-' + di + '"]'); if (!det) return false;
+  $$('details.day', body).forEach(d => { d.open = (d === det); });
+  const sec = body.querySelector('.it-stage[data-sist="' + si + '"]') || det;
+  const top = sec.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 4;
+  try { body.scrollTo({ top: Math.max(0, top), behavior: (smooth && !REDUCE) ? 'smooth' : 'auto' }); } catch (e) { body.scrollTop = Math.max(0, top); }
+  return true;
+}
+function goToday(instant){
+  const t = todayTarget();
+  URL_LOCK = true;
+  selectStage(t.si, true);
+  URL_LOCK = false;
+  openDrawer('itinerary');
+  focusDay(t.si, t.di, !instant);
+}
+function applyDeepDay(){
+  const qd = QS.get('d') || QS.get('day');
+  if (qd){
+    let si = -1, di = -1; const m = /^(\d+)-(\d+)$/.exec(qd);
+    if (m){ si = +m[1]; di = +m[2]; }
+    else if (/^\d{4}-\d{2}-\d{2}$/.test(qd)){
+      const t = ymdNum(qd);
+      STAGES.forEach((s, i) => (s.days || []).forEach((d, j) => { const x0 = ymdNum(d.d0), x1 = ymdNum(d.d1); if (!isNaN(x0) && x0 <= t && t <= (isNaN(x1) ? x0 : x1)){ si = i; di = j; } }));
+    }
+    if (si >= 0 && STAGES[si] && STAGES[si].days && STAGES[si].days[di]){
+      selectStage(si, true); openDrawer('itinerary'); focusDay(si, di, false); return;
+    }
+  }
+  if (DEEPLINK) return;
+  const t = todayTarget();
+  if (t.inTrip){
+    URL_LOCK = true;
+    selectStage(t.si, true);
+    URL_LOCK = false;
+    openDrawer('itinerary');
+    focusDay(t.si, t.di, false);
+  }
+}
+function setFont(big, initial){
+  big = !!big;
+  document.documentElement.classList.toggle('bigtext', big);
+  if (!initial){ try { localStorage.setItem('it27_font', big ? 'big' : 'normal'); } catch (e) {} }
+  $$('[data-font-btn]').forEach(b => b.setAttribute('aria-pressed', String(big)));
+  syncTopH(); scheduleLabels();
+}
+function updateOffline(){
+  const off = !navigator.onLine;
+  document.documentElement.classList.toggle('offline', off);
+  const b = document.getElementById('offbar');
+  if (b) b.textContent = off ? tr('오프라인 · 저장된 사본', 'Offline · saved copy') : '';
+}
+function registerSW(){
+  window.__SW = { reg: null, ready: false, controlled: false };
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (!(location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) return;
+    if (navigator.serviceWorker.controller) window.__SW.controlled = true;
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(reg => { window.__SW.reg = reg; return navigator.serviceWorker.ready; })
+      .then(() => { window.__SW.ready = true; window.__SW.controlled = !!navigator.serviceWorker.controller; }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { window.__SW.controlled = !!(navigator.serviceWorker && navigator.serviceWorker.controller); });
+  } catch (e) {}
+}
 
 /* ── state + derived indexes ── */
 const STATE = { stage: null, stop: 0, place: null, drawer: null, mediaPlace: null };
@@ -1763,16 +2288,22 @@ function syncURL(){
     const u = new URL(location.href);
     if (u.searchParams.has('lang')) u.searchParams.set('lang', LANG);
     if (u.searchParams.has('theme')) u.searchParams.set('theme', THEME);
-    if (STATE.stage === null){ u.searchParams.delete('stage'); u.searchParams.delete('stop'); }
-    else { u.searchParams.set('stage', STATE.stage); u.searchParams.set('stop', STATE.stop); }
+    if (URL_LOCK){ /* 오늘 자동 점프·오늘 칩: URL에 고정하지 않는다 */
+      u.searchParams.delete('stage'); u.searchParams.delete('stop'); u.searchParams.delete('s'); u.searchParams.delete('d'); u.searchParams.delete('day');
+    } else {
+      const hadDL = u.searchParams.has('stage') || u.searchParams.has('stop') || u.searchParams.has('s') || u.searchParams.has('d') || u.searchParams.has('day');
+      if (!hadDL){ /* 딥링크가 아닌 일반 탐색은 URL에 굳히지 않는다 — 다음 로드에서 ‘오늘’이 우선 */ }
+      else if (STATE.stage === null){ u.searchParams.delete('stage'); u.searchParams.delete('stop'); }
+      else { u.searchParams.set('stage', STATE.stage); u.searchParams.set('stop', STATE.stop); u.searchParams.delete('s'); u.searchParams.delete('d'); u.searchParams.delete('day'); }
+    }
     history.replaceState(null, '', u);
   } catch (e) {}
 }
-function selectStage(si){
+function selectStage(si, instant){
   si = Math.max(0, Math.min(STAGES.length - 1, si));
   STATE.place = null; STATE.stage = si;
   const f = stageFirstStop(si); if (f >= 0) STATE.stop = f;
-  fitStage(si, true);
+  fitStage(si, !instant);
   drawRoutes(); updateDock(); updateChrome(); scheduleLabels(); syncURL();
 }
 function selectStop(i, mode){
@@ -1920,6 +2451,7 @@ function updateChrome(){
     const s = STAGES[+b.dataset.s];
     b.setAttribute('aria-label', s ? s.num + ' ' + s.title : b.textContent);
   });
+  updateTodayChip(); updateOffline();
   syncTopH();
   $$('#pillbar [data-tab]').forEach(b => {
     const on = STATE.drawer === b.dataset.tab;
@@ -1962,6 +2494,7 @@ function applyStatic(){
   };
   Object.keys(aria).forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('aria-label', LANG === 'en' ? aria[id][1] : aria[id][0]); });
   $$('[data-theme-btn]').forEach(b => b.setAttribute('aria-label', LANG === 'en' ? 'Switch dark / light theme' : '다크 · 라이트 테마 전환'));
+  $$('[data-font-btn]').forEach(b => b.setAttribute('aria-label', LANG === 'en' ? 'Large text mode' : '큰 글씨 모드'));
 }
 
 /* ── theme + language ── */
@@ -2067,20 +2600,22 @@ function foodChipHTML(f){
 function renderItinerary(){
   const tot = totalLegs();
   let h = '<input class="dr-search" id="itSearch" type="search" placeholder="' + esc(tr('장소 · 일정 검색', 'Search places & plans')) + '" autocomplete="off" aria-label="' + esc(tr('검색', 'Search')) + '">';
+  const TDAY = todayTarget();
   h += '<div class="dr-chips" id="itJump">' + STAGES.map(s => '<button type="button" class="chip2' + (STATE.stage === s.id ? ' on' : '') + '" data-jump="' + s.id + '">' + s.num + '</button>').join('') + '<span class="chipcount" id="itCount">' + tot + '</span></div>';
   STAGES.forEach((s, si) => {
     h += '<section class="it-stage" data-sist="' + si + '">';
     h += '<div class="dr-stage" data-jst="' + si + '"><span class="ds-num">' + s.num + '</span><span class="ds-t">' + esc(s.title) + '</span><span class="ds-d">' + esc(s.date) + ' · ' + esc(s.nights) + '</span></div>';
     s.days.forEach((day, di) => {
       const open = STATE.stage === si;
+      const isToday = TDAY.inTrip && TDAY.si === si && TDAY.di === di;
       const dv = DOC3D.find(v => v.day === si + '-' + di);
       const dvd = dv ? DOCS_BY_ID[dv.audioId] : null;
       const dsc = docAudioForDay(si, di);
       const dbadge = dvd ? '<em class="dbadge">' + esc(tr('3D 다큐', '3D doc')) + ' ' + esc(dvd.dur) + '</em>' : (dsc.length ? '<em class="dbadge">' + esc(docCountTx(dsc.length)) + '</em>' : '');
-      h += '<details class="day"' + (open ? ' open' : '') + ' data-day="' + si + '-' + di + '"><summary><span class="d-date">' + esc(day.date) + dbadge + '</span><span class="d-title">' + esc(day.title) + '</span></summary><div class="daybody">';
+      h += '<details class="day' + (isToday ? ' is-today' : '') + '"' + (open ? ' open' : '') + ' data-day="' + si + '-' + di + '"><summary>' + (isToday ? '<em class="dtag">' + esc(tr('오늘', 'Today')) + '</em>' : '') + '<span class="d-date">' + esc(day.date) + dbadge + '</span><span class="d-title">' + esc(day.title) + '</span></summary><div class="daybody">';
       h += '<div class="legs lgrps' + (LANG === 'en' ? ' en' : '') + '">';
       { let li = 0;
-        (day.groups || []).forEach(g => {
+        (day.groups || []).forEach((g, gi) => {
           const gidx = STOP_LEG[si][di] ? STOP_LEG[si][di][li] : -1; li++;
           let nm = 0, no = 0;
           (g.items || []).forEach(it => { if (it.b === 'must') nm++; else if (it.b === 'opt') no++; });
@@ -2121,7 +2656,7 @@ function renderItinerary(){
             wb += inf.map(warnNoteHTML).join('');
             h += '<div class="lgws">' + wb + '</div>';
           }
-          if (g.park) h += '<div class="lgp"><span class="lgpk" aria-hidden="true">P</span><span class="lgpt">' + g.park + '</span></div>';
+          if (g.park) h += '<div class="lgp"><span class="lgpk" aria-hidden="true">P</span><span class="lgpt">' + g.park + '</span>' + parkLinkHTML(si, di, gi) + '</div>';
           if (g.food && g.food.length) h += '<div class="lgf"><div class="lgfl">' + FOOD_SVG + '<span>' + tr('맛집', 'Dining') + '</span></div><div class="flist">' + g.food.map(foodChipHTML).join('') + '</div></div>';
           h += '</div></section>';
         });
@@ -2185,7 +2720,17 @@ const STAY_SPEC = {"pietreta": {"ko": {"cells": [["체크인 / 아웃", "15:00�
 function specCellHTML(c){
   const wide = c[4] === 'w' ? ' wide' : '';
   let h = '<div class="spc' + wide + '"><span class="spk">' + esc(c[0]) + '</span>';
-  if (c[2]) h += '<button type="button" class="spv spv-btn" data-copy="' + esc(c[2]) + '" data-clabel="' + esc(c[3] || c[0]) + '"><span>' + esc(c[1]) + '</span><em>' + esc(tr('복사', 'Copy')) + '</em></button>';
+  if (c[2]){
+    const isTel = /^\+39\d{8,11}$/.test(String(c[2]));
+    if (isTel){
+      const lab = esc(tr('전화 걸기', 'Call') + ' — ' + c[1]);
+      h += '<div class="spv-row"><a class="spv spv-phone" href="tel:' + esc(c[2]) + '" aria-label="' + lab + '"><span>' + esc(c[1]) + '</span></a>'
+        + '<span class="spv-acts"><a class="spv-act call" href="tel:' + esc(c[2]) + '" aria-label="' + lab + '">' + esc(tr('통화', 'Call')) + '</a>'
+        + '<button type="button" class="spv-act" data-copy="' + esc(c[2]) + '" data-clabel="' + esc(c[3] || c[0]) + '">' + esc(tr('복사', 'Copy')) + '</button></span></div>';
+    } else {
+      h += '<button type="button" class="spv spv-btn" data-copy="' + esc(c[2]) + '" data-clabel="' + esc(c[3] || c[0]) + '"><span>' + esc(c[1]) + '</span><em>' + esc(tr('복사', 'Copy')) + '</em></button>';
+    }
+  }
   else h += '<span class="spv">' + esc(c[1]) + '</span>';
   return h + '</div>';
 }
@@ -2402,7 +2947,7 @@ function renderOverview(){
     h += '<details class="pkblk"><summary><span class="ds-num">' + s.num + '</span> ' + esc(s.title) + ' <i>' + b.lots.length + '</i></summary><div class="pkbody">'
       + (b.note ? '<p class="pknote">' + b.note + '</p>' : '')
       + (b.pnote ? '<p class="pknote">' + b.pnote + '</p>' : '')
-      + '<ul class="pklots">' + b.lots.map(l => '<li><button type="button" class="lotbtn" data-place-go="' + esc(l.k) + '"><b>' + esc(l.n) + '</b><i>' + esc(l.f) + '</i><span>' + esc(l.t) + '</span></button></li>').join('') + '</ul></div></details>';
+      + '<ul class="pklots">' + b.lots.map(l => '<li><button type="button" class="lotbtn" data-place-go="' + esc(l.k) + '"><b>' + esc(l.n) + '</b><i>' + esc(l.f) + '</i><span>' + esc(l.t) + '</span></button>' + lotTelHTML(l) + '</li>').join('') + '</ul></div></details>';
   });
   return h;
 }
@@ -2429,6 +2974,7 @@ function fillDrawer(name){
   body.innerHTML = dv.render();
   body.scrollTop = 0;
   if (dv.after) dv.after();
+  enhancePhones(body);
 }
 function openDrawer(name){
   if (!DRAWERS[name]) return;
@@ -2473,6 +3019,10 @@ function bindEvents(){
     if (lg){ setLang(lg.dataset.lang); return; }
     const th = e.target.closest('[data-theme-btn]');
     if (th){ setTheme(THEME === 'dark' ? 'light' : 'dark'); return; }
+    const fb = e.target.closest('[data-font-btn]');
+    if (fb){ setFont(!document.documentElement.classList.contains('bigtext')); return; }
+    const tj = e.target.closest('#todayChip');
+    if (tj){ goToday(false); return; }
     const tab = e.target.closest('[data-tab]');
     if (tab){ toggleDrawer(tab.dataset.tab); return; }
     const vs = e.target.closest('[data-vscene]');
@@ -2549,7 +3099,7 @@ function init(){
   applyTiles();
   buildPins();
 
-  const qs = QS.get('stop'), qst = QS.get('stage');
+  const qs = QS.get('stop'), qst = (QS.get('stage') != null ? QS.get('stage') : QS.get('s'));
   let initMode = 'overview';
   if (qs != null && /^\d+$/.test(qs) && STOPS[+qs]){ STATE.stop = Math.min(+qs, STOPS.length - 1); STATE.stage = STOPS[STATE.stop].si; initMode = 'stop'; }
   else if (qst != null && /^\d+$/.test(qst) && STAGES[+qst]){ STATE.stage = +qst; const f = stageFirstStop(+qst); STATE.stop = f >= 0 ? f : 0; initMode = 'stage'; }
@@ -2563,6 +3113,13 @@ function init(){
   bindEvents();
   map.on('zoomend moveend', () => { drawRoutes(); scheduleLabels(); });
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleLabels()); } catch (e) {}
+  /* 현장 사용성: 큰 글씨 초기 상태 · 오프라인 표시 · SW · 오늘 자동 점프 */
+  setFont(document.documentElement.classList.contains('bigtext'), true);
+  updateOffline();
+  window.addEventListener('online', () => { updateOffline(); syncTopH(); });
+  window.addEventListener('offline', () => { updateOffline(); syncTopH(); });
+  registerSW();
+  try { applyDeepDay(); } catch (e) {}
   window.__READY = true;
   setTimeout(() => { window.__READY = true; }, 600);
 }
@@ -2585,7 +3142,15 @@ window.__QA = {
   cultureTab: () => ({ filter: CULT_FILTER, cards: $$('.cvx-card').length, shown: $$('.cvx-card').filter(c => !c.hidden).length, iframes: $$('.cvx-frame iframe').length, src: (() => { const f = $('.cvx-frame iframe'); return f ? f.getAttribute('src') : null; })() }),
   openCulture: ep => { if (ep) CULT_JUMP = ep; openDrawer('culture'); },
   closeDrawer: () => closeDrawer(),
-  goOverview: () => goOverview()
+  goOverview: () => goOverview(),
+  today: () => { const t = todayTarget(); const chip = document.getElementById('todayChip'); const det = document.querySelector('#drBody details.day.is-today'); return { str: TODAY_STR, inTrip: t.inTrip, si: t.si, di: t.di, chip: chip ? chip.textContent.trim() : '', chipAria: chip ? chip.getAttribute('aria-label') : '', stage: STATE.stage, drawer: STATE.drawer, todayDay: det ? det.dataset.day : null, openDays: $$('#drBody details.day').filter(d => d.open).map(d => d.dataset.day), scrollTop: Math.round((document.getElementById('drBody') || {}).scrollTop || 0) }; },
+  goToday: i => goToday(i !== false),
+  font: () => ({ big: document.documentElement.classList.contains('bigtext'), stored: (() => { try { return localStorage.getItem('it27_font'); } catch (e) { return null; } })(), pressed: $$('[data-font-btn]').map(b => b.getAttribute('aria-pressed')) }),
+  setFont: b => setFont(b, false),
+  sw: () => ({ supported: 'serviceWorker' in navigator, ready: !!(window.__SW && window.__SW.ready), controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller) }),
+  tels: () => $$('#drBody a[href^="tel:"]').map(a => ({ h: a.getAttribute('href'), t: a.textContent.trim() })),
+  parks: () => $$('#drBody .lgp').map(r => { const a = r.querySelector('a.lgpm'); return { txt: r.querySelector('.lgpt') ? r.querySelector('.lgpt').textContent.trim() : '', href: a ? a.getAttribute('href') : null }; }),
+  offline: () => ({ cls: document.documentElement.classList.contains('offline'), onLine: navigator.onLine, bar: (document.getElementById('offbar') || {}).textContent || '' })
 };
 init();
 })();
