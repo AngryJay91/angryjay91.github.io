@@ -763,6 +763,23 @@ details.docep[open]>summary{border-bottom:1px solid var(--hair2)}
   .kv2{grid-template-columns:60px 1fr}
   .dl .dl-d{width:56px}
 }
+/* ── 모바일 풀페이지 시트: .dr-body 를 내리면 바텀시트가 상단 바를 덮고 화면 끝까지 확장 (html.drawer-full) ── */
+@media (max-width:640px){
+  .topbar{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .18s}
+  .drawer{transition:top .26s cubic-bezier(.22,1,.36,1),border-radius .24s,transform .28s cubic-bezier(.22,1,.36,1),opacity .22s}
+  html.drawer-full .topbar{transform:translateY(calc(-100% - 48px));opacity:0;pointer-events:none}
+  html.drawer-full .topbar>*{pointer-events:none}
+  html.drawer-full .drawer{top:0;border-radius:0;border-top:0}
+  html.drawer-full.offline .drawer{top:28px}
+  html.bigtext.drawer-full.offline .drawer{top:30px}
+  html.drawer-full .dr-body{padding-top:0}
+  html.drawer-full .dr-head{padding-top:max(12px,calc(10px + env(safe-area-inset-top,0px)));padding-bottom:9px;cursor:pointer}
+  html.drawer-full .dr-head .dr-x{cursor:pointer}
+  html.drawer-full .fbar{padding-bottom:2px;gap:4px}
+  html.drawer-full .fbar.cook{padding-bottom:0}
+  html.drawer-full .fbar .seg{padding:1px}
+  html.drawer-full:not(.bigtext) .fbar .seg button{height:24px}
+}
 @media (max-width:420px){
   .pitem{padding:0 6px;font-size:10.5px}
   .stepper button{min-width:22px}
@@ -2311,6 +2328,7 @@ function syncURL(){
 }
 function selectStage(si, instant){
   si = Math.max(0, Math.min(STAGES.length - 1, si));
+  resetDrawerFull();
   STATE.place = null; STATE.stage = si;
   const f = stageFirstStop(si); if (f >= 0) STATE.stop = f;
   fitStage(si, !instant);
@@ -2345,6 +2363,7 @@ function showPlace(k, fly){
   drawRoutes(); updateDock(); updateChrome(); scheduleLabels(); syncURL();
 }
 function goOverview(){
+  resetDrawerFull();
   STATE.stage = null; STATE.place = null;
   fitOverview(true);
   drawRoutes(); updateDock(); updateChrome(); scheduleLabels(); syncURL();
@@ -2438,9 +2457,41 @@ function updateDock(){
 
 function syncTopH(){
   const h = document.querySelector('.topbar'); if (!h) return;
-  const b = Math.round(h.getBoundingClientRect().bottom) + 8;
+  /* html.drawer-full 이면 .topbar 가 translateY 로 밀려 rect.bottom 이 음수가 된다 → 레이아웃 값(top+offsetHeight)으로 계산 */
+  const ct = parseFloat(getComputedStyle(h).top) || 0;
+  const b = Math.round(ct + h.offsetHeight) + 8;
   document.documentElement.style.setProperty('--topH', Math.max(96, Math.min(b, 230)) + 'px');
 }
+/* ── 모바일 풀페이지 시트 (히스테리시스 + 짧은 콘텐츠 가드 + 바운스 루프 0) ── */
+const MQ_FULL = window.matchMedia ? matchMedia('(max-width:640px)') : { matches: false };
+const FULL_SHEET = { on: false, lockUntil: 0, skipUntil: 0, raf: 0, timer: 0 };
+function topHpx(){ const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topH')); return isFinite(v) ? v : 122; }
+function drawerFullAllowed(){
+  if (!MQ_FULL.matches || !STATE.drawer) return false;
+  const body = document.getElementById('drBody'); if (!body) return false;
+  /* 짧은 드로어 가드(>96) + 확장분(topH)을 빼고도 스크롤 여유가 남아야 scrollTop 클램프(진입→0→이탈 루프)가 없다 */
+  return (body.scrollHeight - body.clientHeight) > Math.max(96, topHpx() + 64);
+}
+function applyDrawerFull(on){
+  on = !!on && MQ_FULL.matches;
+  if (FULL_SHEET.on === on) return;
+  FULL_SHEET.on = on;
+  document.documentElement.classList.toggle('drawer-full', on);
+  FULL_SHEET.lockUntil = performance.now() + 380;
+}
+function resetDrawerFull(){ if (FULL_SHEET.on || document.documentElement.classList.contains('drawer-full')) applyDrawerFull(false); }
+function checkDrawerFull(){
+  FULL_SHEET.raf = 0;
+  const now = performance.now();
+  if (now < FULL_SHEET.skipUntil) return;   /* 서브탭 전환 등 프로그램 스크롤 무시 */
+  if (now < FULL_SHEET.lockUntil){ clearTimeout(FULL_SHEET.timer); FULL_SHEET.timer = setTimeout(queueDrawerFullCheck, Math.ceil(FULL_SHEET.lockUntil - now) + 20); return; }
+  if (!MQ_FULL.matches || !STATE.drawer){ resetDrawerFull(); return; }
+  const body = document.getElementById('drBody'); if (!body) return;
+  const st = body.scrollTop;
+  if (!FULL_SHEET.on){ if (st > 28 && drawerFullAllowed()) applyDrawerFull(true); }
+  else if (st <= 2) applyDrawerFull(false);
+}
+function queueDrawerFullCheck(){ if (FULL_SHEET.raf) return; FULL_SHEET.raf = requestAnimationFrame(checkDrawerFull); }
 function updateChrome(){
   const wmT = document.getElementById('wmTitle'), wmS = document.getElementById('wmSub'), wmSt = document.getElementById('wmStage');
   if (wmT) wmT.textContent = tr('이탈리아 2027', 'Italy 2027');
@@ -2819,6 +2870,7 @@ function applyFood(){
   scrollSegToOn();
   const cook = foodG === 'cook';
   const fl = document.querySelector('#drBody .foodlist'), fr = document.querySelector('#drBody .fbar-row'), cr = document.getElementById('cookRoot');
+  const fb = document.querySelector('#drBody .fbar'); if (fb) fb.classList.toggle('cook', cook);
   if (fl) fl.hidden = cook;
   if (fr) fr.hidden = cook;
   if (cr) cr.hidden = !cook;
@@ -2841,7 +2893,7 @@ function cookShopHit(it, g){
   return /장보기|[Gg]rocer|Carrefour|까르푸|식재료/.test(String(it.x || '') + ' ' + String(it.d || '') + ' ' + String(g && g.x || ''));
 }
 let COOK_LOADING = null, COOK_CMD = null;
-window.__it27cook = { lang: () => LANG, toast: (m, ms) => showToast(m, ms || 1500), copy: t => copyText(t, '') };
+window.__it27cook = { lang: () => LANG, toast: (m, ms) => showToast(m, ms || 1500), copy: t => copyText(t, ''), keepSheet: () => { FULL_SHEET.skipUntil = performance.now() + 450; } };
 function loadCook(){
   if (window.COOK27) return Promise.resolve();
   if (COOK_LOADING) return COOK_LOADING;
@@ -3044,6 +3096,7 @@ const DRAWERS = {
 };
 function fillDrawer(name){
   const dv = DRAWERS[name]; if (!dv) return;
+  resetDrawerFull();
   stopAllVideo(); stopAudio();
   document.getElementById('drTitle').textContent = dv.title();
   document.getElementById('drSub').textContent = dv.sub();
@@ -3068,6 +3121,7 @@ function closeDrawer(){
   stopAllVideo(); stopAudio();
   STATE.drawer = null;
   STATE.mediaPlace = null;
+  resetDrawerFull();
   const d = document.getElementById('drawer');
   d.classList.remove('on');
   document.documentElement.classList.remove('drawer-open');
@@ -3149,6 +3203,16 @@ function bindEvents(){
   });
   document.getElementById('drClose').addEventListener('click', closeDrawer);
   document.getElementById('scrim').addEventListener('click', closeDrawer);
+  /* 풀페이지 시트에서 dr-head(제목·부제) 탭 → 맨 위로 복귀(지도·상단 바 재호출). 닫기 × 는 기존대로 닫기 */
+  const drHead = document.querySelector('#drawer .dr-head');
+  if (drHead) drHead.addEventListener('click', e => {
+    if (!document.documentElement.classList.contains('drawer-full')) return;
+    if (e.target.closest('#drClose')) return;
+    const b = document.getElementById('drBody'); if (!b) return;
+    try { b.scrollTo({ top: 0, behavior: REDUCE ? 'auto' : 'smooth' }); } catch (err) { b.scrollTop = 0; }
+  });
+  drBody.addEventListener('scroll', queueDrawerFullCheck, { passive: true });
+  try { const onMq = () => { if (!MQ_FULL.matches) resetDrawerFull(); else queueDrawerFullCheck(); }; if (MQ_FULL.addEventListener) MQ_FULL.addEventListener('change', onMq); else if (MQ_FULL.addListener) MQ_FULL.addListener(onMq); } catch (e) {}
   const dp = document.getElementById('dockPhoto');
   dp.addEventListener('click', () => openLb(dp.dataset.lbSrc || document.getElementById('dockImg').getAttribute('src'), document.getElementById('dockImg').alt));
   document.getElementById('actItin').addEventListener('click', () => openDrawer('itinerary'));
@@ -3169,7 +3233,7 @@ function bindEvents(){
     if (Date.now() - tt < 700 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6){ stepStop(dx < 0 ? 1 : -1); }
   }, { passive: true });
   let rz = 0;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { syncTopH(); scheduleLabels(); }, 160); });
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { syncTopH(); scheduleLabels(); if (!MQ_FULL.matches) resetDrawerFull(); else queueDrawerFullCheck(); }, 160); });
 }
 
 /* ── init ── */
@@ -3235,7 +3299,11 @@ window.__QA = {
   sw: () => ({ supported: 'serviceWorker' in navigator, ready: !!(window.__SW && window.__SW.ready), controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller) }),
   tels: () => $$('#drBody a[href^="tel:"]').map(a => ({ h: a.getAttribute('href'), t: a.textContent.trim() })),
   parks: () => $$('#drBody .lgp').map(r => { const a = r.querySelector('a.lgpm'); return { txt: r.querySelector('.lgpt') ? r.querySelector('.lgpt').textContent.trim() : '', href: a ? a.getAttribute('href') : null }; }),
-  offline: () => ({ cls: document.documentElement.classList.contains('offline'), onLine: navigator.onLine, bar: (document.getElementById('offbar') || {}).textContent || '' })
+  offline: () => ({ cls: document.documentElement.classList.contains('offline'), onLine: navigator.onLine, bar: (document.getElementById('offbar') || {}).textContent || '' }),
+  fullSheet: () => {
+    const dr = document.getElementById('drawer'), tb = document.querySelector('.topbar'), bd = document.getElementById('drBody');
+    return { on: document.documentElement.classList.contains('drawer-full'), top: dr ? Math.round(dr.getBoundingClientRect().top) : null, topbarBottom: tb ? Math.round(tb.getBoundingClientRect().bottom) : null, topH: topHpx(), scrollTop: bd ? Math.round(bd.scrollTop) : 0, sh: bd ? bd.scrollHeight : 0, ch: bd ? bd.clientHeight : 0, locked: performance.now() < FULL_SHEET.lockUntil };
+  }
 };
 init();
 })();

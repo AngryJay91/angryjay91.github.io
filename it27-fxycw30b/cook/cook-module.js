@@ -430,6 +430,8 @@ function renderView(){
 function scrollCookTop(){
   var dr = document.getElementById('drBody'), top = document.getElementById('ckTop');
   if (!dr || !top) return;
+  /* 서브탭 전환은 프로그램 스크롤 — it27 풀페이지 시트가 이걸 '아래로 스크롤'로 오인해 확장하지 않게 잠금 */
+  try { if (bridge.keepSheet) bridge.keepSheet(); } catch (e) {}
   var y = top.getBoundingClientRect().top - dr.getBoundingClientRect().top + dr.scrollTop;
   try { dr.scrollTo({ top: Math.max(0, y), behavior: 'auto' }); } catch (e) { dr.scrollTop = Math.max(0, y); }
 }
