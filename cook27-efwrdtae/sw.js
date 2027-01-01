@@ -1,5 +1,5 @@
 /* cook27 offline cache — app shell + 20 photos precache, runtime for fonts */
-const VER = 'cook27-v1-40832b6f';
+const VER = 'cook27-v1-e1b5a640';
 const CACHE = VER + '-shell';
 const RUNTIME = VER + '-rt';
 const BASE = new URL('./', self.location.href).href;
