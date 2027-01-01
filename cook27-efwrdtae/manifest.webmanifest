@@ -1,0 +1,27 @@
+{
+ "name": "cook27 · 이탈리아 재료 한식 퓨전 20",
+ "short_name": "cook27",
+ "description": "이탈리아 마트 재료로 만드는 한식 퓨전 20종 — 5인/2인 스케일러, 치환표, 장보기, 공법",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#0C0E11",
+ "theme_color": "#0C0E11",
+ "icons": [
+  {
+   "src": "./img/pwa-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./img/pwa-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
